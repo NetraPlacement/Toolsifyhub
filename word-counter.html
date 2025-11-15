@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online word counter tool. Count words, characters, sentences, and paragraphs instantly. Perfect for writers, students, and professionals. No sign-up required.">
+    <meta name="keywords" content="word counter, character counter, online word count, word frequency, text analysis, writing tool, word count checker, paragraph counter, sentence counter">
+    <title>Free Online Word Counter Tool | Count Words & Characters | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/word-counter.html" />
+    <meta property="og:title" content="Free Online Word Counter | Count Words & Characters Instantly">
+    <meta property="og:description" content="Accurate word counter and character counter tool. Perfect for writers, students, and content creators. Get detailed text analysis instantly.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/word-counter.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/word-counter.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">Word Counter</a></li>
+                    <li><a href="character-counter.html">Character Counter</a></li>
+                    <li><a href="grammar-checker.html">Grammar Checker</a></li>
+                    <li><a href="remove-extra-space.html">Space Remover</a></li>
+                    <li><a href="split-pdf.html">PDF Tools</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="word-counter-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Free Online Word Counter Tool</h1>
+                <p class="subtitle">Count words, characters, sentences, and paragraphs in your text. Perfect for writers, students, and content creators.</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="#">Writing Tools</a> &gt; <span>Word Counter</span>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <div class="word-counter-container">
+                    <div class="input-section">
+                        <div class="toolbar">
+                            <button id="clearBtn" class="btn" title="Clear Text"><i class="fas fa-eraser"></i> Clear</button>
+                            <button id="pasteBtn" class="btn" title="Paste Text"><i class="fas fa-paste"></i> Paste</button>
+                            <div class="file-upload">
+                                <input type="file" id="fileInput" accept=".txt,.doc,.docx,.pdf">
+                                <button class="btn" id="uploadBtn"><i class="fas fa-upload"></i> Upload File</button>
+                            </div>
+                        </div>
+                        
+                        <div class="text-input-container">
+                            <textarea id="textInput" placeholder="Type or paste your text here..." rows="12"></textarea>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="countBtn" class="btn btn-primary"><i class="fas fa-calculator"></i> Count Words</button>
+                            <button id="copyBtn" class="btn" title="Copy to Clipboard"><i class="far fa-copy"></i> Copy Text</button>
+                            <button id="downloadBtn" class="btn" title="Download Text"><i class="fas fa-download"></i> Download</button>
+                        </div>
+                    </div>
+                    
+                    <div class="results-section">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-value" id="wordCount">0</div>
+                                <div class="stat-label">Words</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="charCount">0</div>
+                                <div class="stat-label">Characters</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="charNoSpaceCount">0</div>
+                                <div class="stat-label">Characters (no spaces)</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="sentenceCount">0</div>
+                                <div class="stat-label">Sentences</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="paragraphCount">0</div>
+                                <div class="stat-label">Paragraphs</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="readingTime">0</div>
+                                <div class="stat-label">Reading Time (minutes)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="advanced-stats">
+                            <h3>Advanced Text Analysis</h3>
+                            <div class="advanced-grid">
+                                <div class="advanced-stat">
+                                    <div class="stat-title">Average Word Length</div>
+                                    <div class="stat-value" id="avgWordLength">0</div>
+                                </div>
+                                <div class="advanced-stat">
+                                    <div class="stat-title">Average Sentence Length</div>
+                                    <div class="stat-value" id="avgSentenceLength">0</div>
+                                </div>
+                                <div class="advanced-stat">
+                                    <div class="stat-title">Keyword Density</div>
+                                    <div class="stat-value" id="keywordDensity">0%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="word-frequency">
+                                <h4>Most Common Words</h4>
+                                <div id="wordFrequency">
+                                    <p class="no-data">Enter text to see word frequency</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Unique Features Section -->
+                <div class="unique-features">
+                    <h2>Unique Features of Our Word Counter</h2>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3>Advanced Text Analysis</h3>
+                            <p>Get detailed insights including word frequency, average word length, and reading level.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-import"></i>
+                            </div>
+                            <h3>Multiple File Support</h3>
+                            <p>Upload and analyze text from various file formats including TXT, DOC, DOCX, and PDF.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Mobile-Friendly</h3>
+                            <p>Works perfectly on all devices - desktop, tablet, and mobile phones.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Privacy Focused</h3>
+                            <p>Your text is processed in the browser and never sent to our servers.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SEO Content -->
+                <article class="seo-content">
+                    <h2>Why Use Our Word Counter Tool?</h2>
+                    <p>Whether you're a writer, student, blogger, or content creator, our word counter provides valuable insights into your writing. Here's why our tool stands out:</p>
+                    
+                    <h3>Accurate Word and Character Counting</h3>
+                    <p>Our advanced algorithm provides precise word and character counts, including spaces and without spaces. This is particularly useful for meeting specific requirements for essays, articles, social media posts, and more.</p>
+                    
+                    <h3>Comprehensive Text Analysis</h3>
+                    <p>Beyond simple word counting, our tool offers in-depth analysis including:</p>
+                    <ul>
+                        <li>Sentence and paragraph counts</li>
+                        <li>Average word and sentence length</li>
+                        <li>Reading time estimation</li>
+                        <li>Keyword density analysis</li>
+                        <li>Word frequency distribution</li>
+                    </ul>
+                    
+                    <h3>Ideal for Various Use Cases</h3>
+                    <div class="use-cases">
+                        <div class="use-case">
+                            <h4><i class="fas fa-pen-fancy"></i> Content Writers</h4>
+                            <p>Ensure your articles meet word count requirements and maintain optimal keyword density for SEO.</p>
+                        </div>
+                        <div class="use-case">
+                            <h4><i class="fas fa-graduation-cap"></i> Students</h4>
+                            <p>Check essay lengths and analyze your writing style for academic assignments.</p>
+                        </div>
+                        <div class="use-case">
+                            <h4><i class="fas fa-bullhorn"></i> Social Media Managers</h4>
+                            <p>Perfect your character-limited posts for platforms like Twitter, Facebook, and Instagram.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>How to Use Our Word Counter</h3>
+                    <ol>
+                        <li>Type or paste your text into the text area above</li>
+                        <li>Upload a file (TXT, DOC, DOCX, or PDF) using the upload button</li>
+                        <li>View instant word count and character count results</li>
+                        <li>Analyze the advanced statistics to improve your writing</li>
+                        <li>Copy or download your analyzed text as needed</li>
+                    </ol>
+                    
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq">
+                        <div class="faq-item">
+                            <h4>Is there a limit to how much text I can analyze?</h4>
+                            <p>Our tool can handle large documents, but for optimal performance, we recommend analyzing texts under 100,000 words at a time.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Is my text stored on your servers?</h4>
+                            <p>No, all text processing happens directly in your browser. We don't store or transmit your text to our servers.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Can I use this tool for multiple languages?</h4>
+                            <p>Yes, our word counter works with any language that uses spaces between words.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools to simplify your digital life.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="word-counter.html">Word Counter</a></li>
+                        <li><a href="split-pdf.html">PDF Tools</a></li>
+                        <li><a href="#">Student Tools</a></li>
+                        <li><a href="#">Calculators</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/word-counter.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIFF to JPG/PNG Converter - ToolsifyHub</title>
+    <meta name="description" content="Free online tool to convert TIFF images to JPG or PNG format. High-quality conversion with no file size limits.">
+    <meta name="keywords" content="tiff to jpg, tiff to png, convert tiff, image converter, tiff converter">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.ico">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/all-tools.css">
+    <link rel="stylesheet" href="css/tiff-converter.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Toolsify<span>Hub</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="tool-header">
+            <h1>TIFF to JPG/PNG Converter</h1>
+            <p>Convert your TIFF images to high-quality JPG or PNG format in seconds</p>
+        </div>
+        
+        <div class="converter-container">
+            <!-- Upload Section -->
+            <div class="upload-section" id="upload-area">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Drag & Drop Your TIFF Images Here</h3>
+                <p>or</p>
+                <label for="file-input" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i> Select Files
+                </label>
+                <input type="file" id="file-input" accept=".tif,.tiff,image/tiff" multiple>
+                <p class="file-types">Supports: .tif, .tiff (Max file size: 50MB)</p>
+            </div>
+            
+            <!-- File List -->
+            <div class="file-list" id="file-list">
+                <!-- Files will be listed here -->
+            </div>
+            
+            <!-- Conversion Options -->
+            <div class="conversion-options">
+                <h3><i class="fas fa-cog"></i> Conversion Options</h3>
+                
+                <div class="options-grid">
+                    <div class="option-group">
+                        <label for="format">Output Format:</label>
+                        <select id="format" class="form-control">
+                            <option value="jpg">JPG (Best for photos)</option>
+                            <option value="png">PNG (Lossless quality)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group" id="quality-group">
+                        <label for="quality">Quality: <span id="quality-value">80%</span></label>
+                        <input type="range" id="quality" min="10" max="100" value="80" class="form-control">
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="remove-background" class="checkbox-label">
+                            <input type="checkbox" id="remove-background">
+                            <span>Remove background (for PNG)</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="convert-btn" class="btn btn-primary" disabled>
+                        <i class="fas fa-sync-alt"></i> Convert All
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="results-section" id="results-section">
+                <h3><i class="fas fa-download"></i> Converted Files</h3>
+                <div class="results-grid" id="results-grid">
+                    <!-- Converted files will be shown here -->
+                </div>
+                
+                <div class="bulk-actions">
+                    <button id="download-all" class="btn btn-primary" disabled>
+                        <i class="fas fa-download"></i> Download All as ZIP
+                    </button>
+                    <button id="clear-results" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear Results
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Info Section -->
+        <section class="info-section">
+            <h2>About TIFF Format</h2>
+            <p>TIFF (Tagged Image File Format) is a high-quality image format that's commonly used for storing images with many colors, such as digital photos. While TIFF files offer excellent quality, they tend to be quite large in size. Converting TIFF to JPG or PNG can significantly reduce file size while maintaining good quality.</p>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                    </div>
+                    <h3>Reduce File Size</h3>
+                    <p>Convert large TIFF files to smaller JPG or PNG formats without significant quality loss.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Web Friendly</h3>
+                    <p>JPG and PNG are widely supported by all web browsers and devices, making them ideal for online use.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Faster Loading</h3>
+                    <p>Smaller file sizes mean faster page load times and better website performance.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Privacy Focused</h3>
+                    <p>All conversions happen in your browser. Your images are never uploaded to any server.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What is the difference between JPG and PNG?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>JPG is a lossy format that's great for photographs and images with many colors, as it can significantly reduce file size. PNG is a lossless format that's better for images with text, line art, or transparency. Choose JPG for photos and PNG for graphics with transparency.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Is there a file size limit?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>The maximum file size is 50MB per image. For larger files, consider using specialized desktop software.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Is this service free to use?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, our TIFF to JPG/PNG converter is completely free to use with no hidden charges or watermarks.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Are my files secure?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! All conversions happen directly in your browser. Your files are never uploaded to our servers, ensuring complete privacy and security.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ToolsifyHub</h3>
+                    <p>Your one-stop destination for free online tools to make your digital life easier.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="webp-converter.html">WebP Converter</a></li>
+                        <li><a href="avif-converter.html">AVIF Converter</a></li>
+                        <li><a href="tiff-converter.html">TIFF Converter</a></li>
+                        <li><a href="bmp-converter.html">BMP Converter</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolsifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+    <script src="js/tiff-converter.js" defer></script>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

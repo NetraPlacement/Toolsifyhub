@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Resizer - Resize, Scale & Optimize Images Online | ToolsifyHub</title>
+    <meta name="description" content="Free online image resizer tool to resize, scale, and optimize your images for web and social media. Supports JPG, PNG, GIF, WebP, and more. No installation required!" />
+    <meta name="keywords" content="image resizer, resize image, image scaler, photo resizer, image optimizer, online image editor, webp converter, jpg resizer, png resizer, social media image resizer" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://toolsifyhub.com/image-resizer" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.ico">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Main CSS -->
+    <!-- <link rel="stylesheet" href="css/all-tools.css"> -->
+    <link rel="stylesheet" href="css/image-resizer.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Toolsify<span>Hub</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="tool-header">
+            <h1>Image Resizer</h1>
+            <p>Resize, scale, and optimize your images for web and social media</p>
+        </div>
+        
+        <div class="resizer-container">
+            <!-- Upload Section -->
+            <div class="upload-section" id="upload-area">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Drag & Drop Your Images Here</h3>
+                <p>or</p>
+                <label for="file-input" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i> Select Images
+                </label>
+                <input type="file" id="file-input" accept="image/*" multiple>
+                <p class="file-types">Supports: JPG, PNG, GIF, BMP, TIFF, WEBP, HEIC</p>
+            </div>
+            
+            <!-- Main Content Area -->
+            <div class="resizer-content" id="resizer-content" style="display: none;">
+                <div class="resizer-layout">
+                    <!-- Left Panel - Preview -->
+                    <div class="preview-panel">
+                        <div class="image-container">
+                            <img id="image-preview" src="" alt="Preview">
+                            <div class="image-info">
+                                <span id="original-dimensions"></span>
+                                <span id="original-size"></span>
+                            </div>
+                        </div>
+                        <div class="preview-controls">
+                            <button id="zoom-in" class="btn-icon" title="Zoom In">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button id="zoom-out" class="btn-icon" title="Zoom Out">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button id="reset-zoom" class="btn-icon" title="Reset Zoom">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <div class="zoom-level">100%</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Panel - Controls -->
+                    <div class="control-panel">
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="resize">Resize</button>
+                            <button class="tab-btn" data-tab="crop">Crop</button>
+                            <button class="tab-btn" data-tab="adjust">Adjust</button>
+                        </div>
+                        
+                        <div class="tab-content active" id="resize-tab">
+                            <div class="form-group">
+                                <label>Resize Mode</label>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline active" data-resize-mode="percentage">Percentage</button>
+                                    <button class="btn btn-sm btn-outline" data-resize-mode="dimensions">Dimensions</button>
+                                    <button class="btn btn-sm btn-outline" data-resize-mode="preset">Preset</button>
+                                </div>
+                            </div>
+                            
+                            <div id="percentage-controls" class="resize-controls">
+                                <div class="form-group">
+                                    <label for="scale-percentage">Scale: <span id="scale-value">100</span>%</label>
+                                    <input type="range" id="scale-percentage" min="1" max="500" value="100">
+                                </div>
+                            </div>
+                            
+                            <div id="dimensions-controls" class="resize-controls" style="display: none;">
+                                <div class="form-group">
+                                    <label>Dimensions (px)</label>
+                                    <div class="dimension-inputs">
+                                        <input type="number" id="resize-width" placeholder="Width" min="1">
+                                        <span class="dimension-separator">×</span>
+                                        <input type="number" id="resize-height" placeholder="Height" min="1">
+                                        <button id="lock-aspect-ratio" class="btn-icon" title="Maintain aspect ratio">
+                                            <i class="fas fa-link"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="preset-controls" class="resize-controls" style="display: none;">
+                                <div class="form-group">
+                                    <label>Preset Sizes</label>
+                                    <div class="preset-grid">
+                                        <button class="preset-btn" data-width="120" data-height="120">
+                                            <i class="fas fa-user"></i>
+                                            <span>Profile</span>
+                                            <small>120×120</small>
+                                        </button>
+                                        <button class="preset-btn" data-width="1200" data-height="630">
+                                            <i class="fas fa-newspaper"></i>
+                                            <span>Blog Header</span>
+                                            <small>1200×630</small>
+                                        </button>
+                                        <button class="preset-btn" data-width="1080" data-height="1080">
+                                            <i class="fab fa-instagram"></i>
+                                            <span>Instagram</span>
+                                            <small>1080×1080</small>
+                                        </button>
+                                        <button class="preset-btn" data-width="1200" data-height="675">
+                                            <i class="fab fa-facebook"></i>
+                                            <span>Facebook Post</span>
+                                            <small>1200×675</small>
+                                        </button>
+                                        <button class="preset-btn" data-width="150" data-height="150">
+                                            <i class="fab fa-spotify"></i>
+                                            <span>Album Art</span>
+                                            <small>150×150</small>
+                                        </button>
+                                        <button class="preset-btn" data-width="1280" data-height="720">
+                                            <i class="fab fa-youtube"></i>
+                                            <span>YouTube Thumbnail</span>
+                                            <small>1280×720</small>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="resize-method">Resize Method</label>
+                                <select id="resize-method" class="form-control">
+                                    <option value="lanczos3">Lanczos3 (High Quality)</option>
+                                    <option value="lanczos2">Lanczos2</option>
+                                    <option value="hermite">Hermite</option>
+                                    <option value="bilinear">Bilinear</option>
+                                    <option value="nearest">Nearest Neighbor</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="background-color">Background Color</label>
+                                <div class="color-picker-container">
+                                    <input type="color" id="background-color" value="#ffffff">
+                                    <input type="text" id="color-hex" value="#ffffff" maxlength="7">
+                                    <button id="transparent-bg" class="btn btn-sm">Transparent</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="crop-tab">
+                            <div class="form-group">
+                                <label>Crop Mode</label>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline active" data-crop-mode="free">Free</button>
+                                    <button class="btn btn-sm btn-outline" data-crop-mode="fixed-ratio">Fixed Ratio</button>
+                                    <button class="btn btn-sm btn-outline" data-crop-mode="fixed-size">Fixed Size</button>
+                                </div>
+                            </div>
+                            
+                            <div id="crop-ratio-controls" class="crop-controls">
+                                <div class="form-group">
+                                    <label>Ratio</label>
+                                    <select id="aspect-ratio" class="form-control">
+                                        <option value="free">Free</option>
+                                        <option value="1:1">Square (1:1)</option>
+                                        <option value="4:3">Standard (4:3)</option>
+                                        <option value="16:9">Widescreen (16:9)</option>
+                                        <option value="3:2">Photo (3:2)</option>
+                                        <option value="2:3">Portrait (2:3)</option>
+                                        <option value="9:16">Story (9:16)</option>
+                                        <option value="custom">Custom</option>
+                                    </select>
+                                </div>
+                                
+                                <div id="custom-ratio-container" style="display: none;">
+                                    <div class="form-group">
+                                        <label>Custom Ratio</label>
+                                        <div class="ratio-inputs">
+                                            <input type="number" id="ratio-width" placeholder="Width" min="1" value="1">
+                                            <span class="ratio-separator">:</span>
+                                            <input type="number" id="ratio-height" placeholder="Height" min="1" value="1">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="crop-size-controls" class="crop-controls">
+                                <div class="form-group">
+                                    <label>Dimensions (px)</label>
+                                    <div class="dimension-inputs">
+                                        <input type="number" id="crop-width" placeholder="Width" min="1">
+                                        <span class="dimension-separator">×</span>
+                                        <input type="number" id="crop-height" placeholder="Height" min="1">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Position</label>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline" data-position="top-left">
+                                        <i class="fas fa-arrow-up-left"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" data-position="top">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" data-position="top-right">
+                                        <i class="fas fa-arrow-up-right"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" data-position="left">
+                                        <i class="fas fa-arrow-left"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline active" data-position="center">
+                                        <i class="fas fa-circle"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" data-position="right">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" data-position="bottom-left">
+                                        <i class="fas fa-arrow-down-left"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" data-position="bottom">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" data-position="bottom-right">
+                                        <i class="fas fa-arrow-down-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="adjust-tab">
+                            <div class="form-group">
+                                <label>Brightness: <span id="brightness-value">0</span></label>
+                                <input type="range" id="brightness" min="-100" max="100" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Contrast: <span id="contrast-value">0</span></label>
+                                <input type="range" id="contrast" min="-100" max="100" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Saturation: <span id="saturation-value">0</span></label>
+                                <input type="range" id="saturation" min="-100" max="100" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Sharpen: <span id="sharpen-value">0</span></label>
+                                <input type="range" id="sharpen" min="0" max="100" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Blur: <span id="blur-value">0</span>px</label>
+                                <input type="range" id="blur" min="0" max="20" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Rotation: <span id="rotation-value">0</span>°</label>
+                                <input type="range" id="rotation" min="0" max="360" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Flip</label>
+                                <div class="btn-group">
+                                    <button id="flip-horizontal" class="btn btn-sm btn-outline">
+                                        <i class="fas fa-arrows-alt-h"></i> Horizontal
+                                    </button>
+                                    <button id="flip-vertical" class="btn btn-sm btn-outline">
+                                        <i class="fas fa-arrows-alt-v"></i> Vertical
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Filters</label>
+                                <div class="filters-grid">
+                                    <button class="filter-btn" data-filter="none">
+                                        <div class="filter-preview"></div>
+                                        <span>None</span>
+                                    </button>
+                                    <button class="filter-btn" data-filter="grayscale">
+                                        <div class="filter-preview grayscale"></div>
+                                        <span>Grayscale</span>
+                                    </button>
+                                    <button class="filter-btn" data-filter="sepia">
+                                        <div class="filter-preview sepia"></div>
+                                        <span>Sepia</span>
+                                    </button>
+                                    <button class="filter-btn" data-filter="invert">
+                                        <div class="filter-preview invert"></div>
+                                        <span>Invert</span>
+                                    </button>
+                                    <button class="filter-btn" data-filter="vintage">
+                                        <div class="filter-preview vintage"></div>
+                                        <span>Vintage</span>
+                                    </button>
+                                    <button class="filter-btn" data-filter="black-white">
+                                        <div class="filter-preview black-white"></div>
+                                        <span>B&W</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="reset-btn" class="btn btn-outline">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                            <button id="apply-btn" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Apply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Output Options -->
+                <div class="output-options">
+                    <h3><i class="fas fa-download"></i> Export Options</h3>
+                    
+                    <div class="options-grid">
+                        <div class="form-group">
+                            <label for="output-format">Format</label>
+                            <select id="output-format" class="form-control">
+                                <option value="original">Original</option>
+                                <option value="jpeg">JPEG</option>
+                                <option value="png">PNG</option>
+                                <option value="webp">WebP</option>
+                                <option value="gif">GIF</option>
+                                <option value="bmp">BMP</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jpeg-quality">Quality: <span id="quality-value">80</span>%</label>
+                            <input type="range" id="jpeg-quality" min="1" max="100" value="80">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="output-dpi">DPI</label>
+                            <select id="output-dpi" class="form-control">
+                                <option value="72">72 (Web)</option>
+                                <option value="150">150 (Print - Draft)</option>
+                                <option value="300" selected>300 (Print - High Quality)</option>
+                                <option value="600">600 (Print - Professional)</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                            <div id="custom-dpi-container" style="display: none; margin-top: 10px;">
+                                <input type="number" id="custom-dpi" class="form-control" min="1" max="2400" value="300">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="output-prefix">File Name Prefix</label>
+                            <input type="text" id="output-prefix" class="form-control" placeholder="resized-">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="output-suffix">File Name Suffix</label>
+                        <input type="text" id="output-suffix" class="form-control" placeholder="-resized">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button id="download-btn" class="btn btn-primary btn-block">
+                            <i class="fas fa-download"></i> Download All
+                        </button>
+                        <div class="btn-group" style="width: 100%; margin-top: 10px;">
+                            <button id="save-settings" class="btn btn-outline" style="width: 50%;">
+                                <i class="fas fa-save"></i> Save Settings
+                            </button>
+                            <button id="load-settings" class="btn btn-outline" style="width: 50%;">
+                                <i class="fas fa-folder-open"></i> Load Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Batch Processing -->
+        <div class="batch-processing" id="batch-processing" style="display: none;">
+            <h3>Batch Processing</h3>
+            <div class="file-list" id="file-list">
+                <!-- Files will be listed here -->
+            </div>
+            <div class="batch-actions">
+                <button id="select-all" class="btn btn-sm btn-outline">
+                    <i class="fas fa-check-square"></i> Select All
+                </button>
+                <button id="deselect-all" class="btn btn-sm btn-outline">
+                    <i class="far fa-square"></i> Deselect All
+                </button>
+                <button id="remove-selected" class="btn btn-sm btn-outline">
+                    <i class="fas fa-trash"></i> Remove Selected
+                </button>
+                <button id="apply-to-selected" class="btn btn-sm btn-primary">
+                    <i class="fas fa-tasks"></i> Apply to Selected
+                </button>
+            </div>
+        </div>
+        
+        <!-- SEO Content -->
+        <section class="seo-content">
+            <h2>Free Online Image Resizer - Resize, Scale & Optimize Images</h2>
+            <p>Our free online image resizer makes it easy to resize, scale, and optimize your images for any purpose. Whether you need to resize images for social media, your website, or print, our tool provides professional-quality results with just a few clicks.</p>
+            
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Multiple Resize Options</strong>: Resize by percentage, exact dimensions, or choose from popular presets for social media and web.</li>
+                <li><strong>Advanced Cropping</strong>: Crop images with precision using freeform or fixed aspect ratios.</li>
+                <li><strong>Image Enhancement</strong>: Adjust brightness, contrast, saturation, and apply filters to enhance your images.</li>
+                <li><strong>Batch Processing</strong>: Resize multiple images at once to save time.</li>
+                <li><strong>Multiple Format Support</strong>: Save your images in JPG, PNG, WebP, GIF, or BMP formats.</li>
+                <li><strong>No Installation Required</strong>: Works directly in your web browser with no software installation needed.</li>
+            </ul>
+            
+            <h3>How to Resize an Image</h3>
+            <ol>
+                <li>Upload your image by dragging and dropping or clicking the upload button</li>
+                <li>Choose your desired resize method (percentage, dimensions, or preset)</li>
+                <li>Adjust any additional settings like quality or format if needed</li>
+                <li>Click "Apply" to see the changes</li>
+                <li>Download your resized image or continue editing</li>
+            </ol>
+            
+            <h3>Perfect for All Your Image Resizing Needs</h3>
+            <p>Our image resizer is perfect for:</p>
+            <ul>
+                <li><strong>Social Media</strong>: Optimize images for Instagram, Facebook, Twitter, and more</li>
+                <li><strong>Web Design</strong>: Resize images for your website or blog</li>
+                <li><strong>E-commerce</strong>: Prepare product images for your online store</li>
+                <li><strong>Print</strong>: Resize images for high-quality printing</li>
+                <li><strong>Email</strong>: Reduce image size for faster email delivery</li>
+            </ul>
+            
+            <h3>Why Choose Our Image Resizer?</h3>
+            <p>Unlike other online image resizers, our tool offers a comprehensive set of features while being completely free to use. Your images are processed directly in your browser, ensuring complete privacy and security. No images are uploaded to our servers, so you can be confident that your photos remain private.</p>
+            
+            <p>Try our image resizer today and experience the easiest way to resize and optimize your images online!</p>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <h3>Is there a limit to how many images I can resize?</h3>
+                <p>No, you can resize as many images as you like. Our tool is completely free to use with no limits on the number of images you can process.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>What image formats are supported?</h3>
+                <p>We support all major image formats including JPG, PNG, GIF, WebP, BMP, and TIFF. You can also save your resized images in any of these formats.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Are my images secure?</h3>
+                <p>Yes! Your images are processed directly in your web browser and are never uploaded to our servers. This ensures complete privacy and security for your images.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Can I resize multiple images at once?</h3>
+                <p>Yes, our batch processing feature allows you to upload and resize multiple images simultaneously, saving you time and effort.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>What's the maximum image size I can upload?</h3>
+                <p>You can upload images up to 50MB in size. For best performance, we recommend resizing images that are 20MB or smaller.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ToolsifyHub</h3>
+                    <p>Free online tools to make your life easier. No installation required. Use our tools directly in your browser.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="image-resizer.html">Image Resizer</a></li>
+                        <li><a href="jpg-to-png-converter.html">JPG to PNG Converter</a></li>
+                        <li><a href="webp-converter.html">WebP Converter</a></li>
+                        <li><a href="pdf-to-word.html">PDF to Word</a></li>
+                        <li><a href="compress-pdf.html">Compress PDF</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolsifyHub. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="js/image-resizer.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('.main-nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            if (!nav.contains(event.target) && !menuBtn.contains(event.target)) {
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

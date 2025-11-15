@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Random Number Generator tool. Generate random numbers within a range, with options for unique numbers, decimal precision, and more.">
+    <meta name="keywords" content="random number generator, number picker, random number, randomizer, unique numbers, number generator">
+    <meta name="author" content="ToolsifyHub">
+    <title>Random Number Generator - ToolsifyHub</title>
+    <link rel="stylesheet" href="css/random-number-generator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">ToolifyHub</a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    <header style="margin-top: 70px;">
+        <div class="container">
+            <h1>Random Number Generator</h1>
+            <p style="font-size: 1.2rem; color: #6c757d;">Generate random numbers with advanced options and unique features</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-container">
+            <div class="input-group">
+                <div class="form-group">
+                    <label for="min">Minimum Value:</label>
+                    <input type="number" id="min" value="1" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="max">Maximum Value:</label>
+                    <input type="number" id="max" value="100" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="count">How many numbers?</label>
+                    <input type="number" id="count" value="1" min="1" max="1000" class="form-control">
+                </div>
+            </div>
+
+            <div class="options-panel">
+                <h3>Advanced Options</h3>
+                <div class="options-grid">
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="unique" checked>
+                        <label for="unique">Unique numbers only</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="decimals">Decimal places:</label>
+                        <select id="decimals" class="form-control">
+                            <option value="0">0 (Integers)</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sort">Sort order:</label>
+                        <select id="sort" class="form-control">
+                            <option value="none">None</option>
+                            <option value="asc">Ascending</option>
+                            <option value="desc">Descending</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="generate" class="btn btn-primary">
+                    <i class="fas fa-random"></i> Generate Numbers
+                </button>
+                <button id="reset" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+
+            <div class="results">
+                <div class="results-header">
+                    <h3>Generated Numbers</h3>
+                    <button id="copy" class="btn btn-icon" title="Copy to clipboard">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+                <div id="output" class="output-box">
+                    <p class="placeholder">Your random numbers will appear here...</p>
+                </div>
+                <div class="stats" id="stats">
+                    <div class="stat">
+                        <span class="stat-label">Count:</span>
+                        <span id="count-display" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Sum:</span>
+                        <span id="sum-display" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Average:</span>
+                        <span id="avg-display" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-to-use">
+            <h2>How to Use the Random Number Generator</h2>
+            <ol>
+                <li>Enter the minimum and maximum values for your range</li>
+                <li>Specify how many random numbers you want to generate</li>
+                <li>Use the advanced options to customize the output</li>
+                <li>Click "Generate Numbers" to get your random numbers</li>
+                <li>Use the copy button to copy the numbers to your clipboard</li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ToolifyHub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/random-number-generator.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

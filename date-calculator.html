@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online date calculator. Calculate the difference between two dates, add or subtract days, months, or years from a date. Perfect for planning and scheduling.">
+    <meta name="keywords" content="date calculator, days between dates, add days to date, subtract dates, calendar calculator, date difference, business days calculator, workdays calculator">
+    <title>Free Date Calculator | Calculate Days Between Dates | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/date-calculator.html" />
+    <meta property="og:title" content="Free Date Calculator | Calculate Days Between Dates">
+    <meta property="og:description" content="Calculate the number of days between two dates, or add/subtract days, months, or years from a date. Perfect for planning events, deadlines, and schedules.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/date-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/date-calculator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="date-calculator.html" class="active">Date Calculator</a></li>
+                    <li><a href="word-counter.html">Writing Tools</a></li>
+                    <li><a href="split-pdf.html">PDF Tools</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="date-calculator-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Date Calculator</h1>
+                <p class="subtitle">Calculate the difference between dates, or add/subtract days, months, or years from a date</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="#">Calculators</a> &gt; <span>Date Calculator</span>
+                </div>
+            </div>
+            
+            <div class="tool-container">
+                <div class="date-calculator-container">
+                    <div class="calculation-type">
+                        <label>Calculation Type:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="calculationType" value="difference" checked> 
+                                Date Difference
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="calculationType" value="addSubtract"> 
+                                Add/Subtract Days
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-grid">
+                        <div class="calculator-inputs">
+                            <!-- Date Difference Section -->
+                            <div id="dateDifferenceSection">
+                                <h2><i class="far fa-calendar-alt"></i> Date Difference</h2>
+                                <div class="input-group">
+                                    <label for="startDate">Start Date:</label>
+                                    <input type="date" id="startDate" class="form-control">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="endDate">End Date:</label>
+                                    <input type="date" id="endDate" class="form-control">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" id="includeEndDate"> 
+                                        Include end date in calculation
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Add/Subtract Days Section -->
+                            <div id="addSubtractSection" style="display: none;">
+                                <h2><i class="far fa-calendar-plus"></i> Add/Subtract Days</h2>
+                                <div class="input-group">
+                                    <label for="operationDate">Start Date:</label>
+                                    <input type="date" id="operationDate" class="form-control">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Add/Subtract:</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <div style="flex: 1;">
+                                            <input type="number" id="daysToAdd" class="form-control" placeholder="Days">
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <input type="number" id="monthsToAdd" class="form-control" placeholder="Months">
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <input type="number" id="yearsToAdd" class="form-control" placeholder="Years">
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">Use negative numbers to subtract</small>
+                                </div>
+                            </div>
+                            
+                            <div class="button-group" style="margin-top: 20px;">
+                                <button id="calculateDate" class="btn btn-primary">
+                                    <i class="fas fa-calculator"></i> Calculate
+                                </button>
+                                <button id="resetDate" class="btn btn-secondary">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="date-results">
+                            <div id="dateResult" style="display: none;">
+                                <!-- Date Difference Results -->
+                                <div id="dateDifferenceResult">
+                                    <h2><i class="far fa-calendar-check"></i> Date Difference</h2>
+                                    <div class="date-result-large">
+                                        <span id="resultDays">--</span> days
+                                    </div>
+                                    
+                                    <div class="date-details">
+                                        <div class="date-detail-item">
+                                            <span class="date-detail-label">Weeks:</span>
+                                            <span class="date-detail-value" id="resultWeeks">--</span>
+                                        </div>
+                                        <div class="date-detail-item">
+                                            <span class="date-detail-label">Months:</span>
+                                            <span class="date-detail-value" id="resultMonths">--</span>
+                                        </div>
+                                        <div class="date-detail-item">
+                                            <span class="date-detail-label">Years:</span>
+                                            <span class="date-detail-value" id="resultYears">--</span>
+                                        </div>
+                                        <div class="date-detail-item">
+                                            <span class="date-detail-label">Workdays:</span>
+                                            <span class="date-detail-value" id="resultWorkdays">--</span>
+                                        </div>
+                                        <div class="date-detail-item">
+                                            <span class="date-detail-label">Weekdays (Mon-Fri):</span>
+                                            <span class="date-detail-value" id="resultWeekdays">--</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Add/Subtract Results -->
+                                <div id="dateOperationResult" style="display: none;">
+                                    <h2><i class="far fa-calendar-alt"></i> Result Date</h2>
+                                    <div class="date-result-large">
+                                        <div id="resultDate">--</div>
+                                        <div class="weekday-highlight" id="resultWeekday">--</div>
+                                        <div class="text-muted" id="resultDaysFromToday">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Calendar Preview -->
+                            <div id="calendarContainer" style="display: none; margin-top: 20px;">
+                                <div class="calendar-preview">
+                                    <div class="calendar-header">
+                                        <button id="prevMonth" class="btn btn-sm btn-outline-secondary">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <div id="calendarMonthYear">Month Year</div>
+                                        <button id="nextMonth" class="btn btn-sm btn-outline-secondary">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    <div id="calendarGrid" class="calendar-grid"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Initial State -->
+                            <div id="initialState" style="text-align: center; padding: 40px 0;">
+                                <div style="font-size: 3rem; color: #e9ecef; margin-bottom: 15px;">
+                                    <i class="far fa-calendar-alt"></i>
+                                </div>
+                                <h3>Date Calculator Ready</h3>
+                                <p class="text-muted">Enter your dates and click "Calculate" to see results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="unique-features">
+                    <h2>Why Use Our Date Calculator?</h2>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Lightning Fast</h3>
+                            <p>Get instant results with our high-performance date calculation engine.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Mobile Friendly</h3>
+                            <p>Works perfectly on all devices, from smartphones to desktops.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-lock"></i>
+                            <h3>100% Private</h3>
+                            <p>Your date calculations stay on your device - no data is sent to our servers.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>Multiple Formats</h3>
+                            <p>Supports various date formats and includes workday calculations.</p>
+                        </div>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="far fa-calendar-check"></i>
+                            </div>
+                            <h3>Date Difference</h3>
+                            <p>Easily calculate the number of days, weeks, months, or years between two dates, including or excluding the end date.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="far fa-calendar-plus"></i>
+                            </div>
+                            <h3>Add/Subtract Dates</h3>
+                            <p>Add or subtract days, months, or years from a specific date to find a future or past date.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3>Workday Calculation</h3>
+                            <p>Calculate business days between dates, perfect for project planning and deadline tracking.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <article class="seo-content">
+                    <h2>How to Use the Date Calculator</h2>
+                    <p>Our date calculator offers two main functions: calculating the difference between two dates, and adding or subtracting time from a specific date. Here's how to use each feature:</p>
+                    
+                    <h3>Calculating Date Difference</h3>
+                    <p>Find out exactly how much time has passed between two dates with our precise date difference calculator. Perfect for tracking project durations, counting down to events, or calculating age.</p>
+                    
+                    <ol class="steps">
+                        <li>
+                            <h4>Select Date Difference Mode</h4>
+                            <p>Ensure "Date Difference" is selected at the top of the calculator.</p>
+                        </li>
+                        <li>
+                            <h4>Enter Your Dates</h4>
+                            <p>Input your start and end dates using the date picker or by typing them in.</p>
+                        </li>
+                        <li>
+                            <h4>Include/Exclude End Date</h4>
+                            <p>Toggle whether to include the end date in the calculation (useful for counting days between dates).</p>
+                        </li>
+                        <li>
+                            <h4>View Results</h4>
+                            <p>See the difference displayed in days, weeks, months, and years, along with workday calculations.</p>
+                        </li>
+                    </ol>
+                    
+                    <h3>Adding or Subtracting Time</h3>
+                    <p>Need to know what the date will be 90 days from now? Or what date it was 6 months ago? Our add/subtract feature makes it easy.</p>
+                    
+                    <ol class="steps">
+                        <li>
+                            <h4>Select Add/Subtract Mode</h4>
+                            <p>Click on "Add/Subtract Days" at the top of the calculator.</p>
+                        </li>
+                        <li>
+                            <h4>Enter Your Start Date</h4>
+                            <p>Input your base date using the date picker.</p>
+                        </li>
+                        <li>
+                            <h4>Add or Subtract Time</h4>
+                            <p>Enter the number of days, months, or years to add (positive numbers) or subtract (negative numbers).</p>
+                        </li>
+                        <li>
+                            <h4>Get Your Result</h4>
+                            <p>See the calculated date along with the day of the week and a visual calendar.</p>
+                        </li>
+                    </ol>
+                    
+                    <div class="examples-grid">
+                        <div class="example">
+                            <h3><i class="fas fa-birthday-cake"></i> Birthday Countdown</h3>
+                            <p>Find out how many days until your next birthday or anniversary. Perfect for planning celebrations and sending timely wishes.</p>
+                        </div>
+                        <div class="example">
+                            <h3><i class="fas fa-briefcase"></i> Project Deadlines</h3>
+                            <p>Calculate working days between project start and end dates to better manage your schedule and deliverables.</p>
+                        </div>
+                        <div class="example">
+                            <h3><i class="fas fa-plane"></i> Travel Planning</h3>
+                            <p>Determine the exact date 90 days before your trip for visa applications or to calculate return dates.</p>
+                        </div>
+                        <div class="example">
+                            <h3><i class="fas fa-calendar-plus"></i> Subscription Tracking</h3>
+                            <p>Quickly find out when your subscription will renew by adding the subscription period to today's date.</p>
+                        </div>
+                    </div>
+                    
+                    <h2>Date Calculation Tips</h2>
+                    <ul class="feature-list">
+                        <li><strong>Keyboard Shortcuts:</strong> Press Tab to quickly move between date fields</li>
+                        <li><strong>Today's Date:</strong> Click the calendar icon to quickly select today's date</li>
+                        <li><strong>Quick Calculations:</strong> Use the arrow keys to increment or decrement date values</li>
+                        <li><strong>Mobile Friendly:</strong> The date picker adapts to your device for the best experience</li>
+                    </ul>
+                    
+                    <h2>Date Formats We Support</h2>
+                    <p>Our calculator accepts dates in multiple formats including:</p>
+                    <ul>
+                        <li>MM/DD/YYYY (e.g., 10/15/2023)</li>
+                        <li>DD-MM-YYYY (e.g., 15-10-2023)</li>
+                        <li>YYYY/MM/DD (e.g., 2023/10/15)</li>
+                        <li>Month name formats (e.g., October 15, 2023)</li>
+                    </ul>
+                        <li>
+                            <h4>Select "Date Difference"</h4>
+                            <p>Make sure the "Date Difference" option is selected at the top of the calculator.</p>
+                        </li>
+                        <li>
+                            <h4>Enter Start and End Dates</h4>
+                            <p>Use the date pickers to select your start and end dates. You can also type the dates in the format YYYY-MM-DD.</p>
+                        </li>
+                        <li>
+                            <h4>Choose Date Inclusion</h4>
+                            <p>Check the "Include end date in calculation" box if you want to count the end date in the total.</p>
+                        </li>
+                        <li>
+                            <h4>View Results</h4>
+                            <p>Click "Calculate" to see the difference between the dates in various units (days, weeks, months, years, workdays).</p>
+                        </li>
+                    </ol>
+                    
+                    <h3>Adding or Subtracting Time</h3>
+                    <ol class="steps">
+                        <li>
+                            <h4>Select "Add/Subtract Days"</h4>
+                            <p>Click on the "Add/Subtract Days" option at the top of the calculator.</p>
+                        </li>
+                        <li>
+                            <h4>Enter the Start Date</h4>
+                            <p>Select the date you want to perform calculations from using the date picker.</p>
+                        </li>
+                        <li>
+                            <h4>Enter Time to Add/Subtract</h4>
+                            <p>Input the number of days, months, or years you want to add or subtract. Use negative numbers to subtract time.</p>
+                        </li>
+                        <li>
+                            <h4>View Results</h4>
+                            <p>Click "Calculate" to see the resulting date, along with the day of the week and how far it is from today.</p>
+                        </li>
+                    </ol>
+                    
+                    <h2>Common Date Calculation Examples</h2>
+                    <p>Here are some common scenarios where our date calculator can be particularly useful:</p>
+                    
+                    <div class="examples-grid">
+                        <div class="example">
+                            <h3>Project Deadlines</h3>
+                            <p>Calculate how many working days are left until a project deadline to better manage your schedule.</p>
+                        </div>
+                        
+                        <div class="example">
+                            <h3>Event Planning</h3>
+                            <p>Determine how many weeks or months are left until a special event for proper planning.</p>
+                        </div>
+                        
+                        <div class="example">
+                            <h3>Age Calculation</h3>
+                            <p>Find out someone's exact age in years, months, and days by calculating from their birthdate.</p>
+                        </div>
+                        
+                        <div class="example">
+                            <h3>Subscription Management</h3>
+                            <p>Calculate when a subscription will expire by adding the subscription period to the start date.</p>
+                        </div>
+                    </div>
+                    
+                    <h2>Date Calculation Methods</h2>
+                    <p>Our date calculator uses precise calculations to ensure accurate results:</p>
+                    
+                    <h3>Days Between Dates</h3>
+                    <p>We calculate the exact number of days between two dates by converting both dates to timestamps, finding the difference in milliseconds, and converting that to days.</p>
+                    
+                    <h3>Adding/Subtracting Time</h3>
+                    <p>When adding or subtracting time, we account for varying month lengths and leap years to ensure accurate date calculations.</p>
+                    
+                    <h3>Workday Calculation</h3>
+                    <p>Workdays are calculated by counting all weekdays (Monday through Friday) between two dates, excluding weekends and optionally specified holidays.</p>
+                    
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq">
+                        <h3>How accurate is the date calculator?</h3>
+                        <p>Our date calculator is highly accurate, accounting for leap years, different month lengths, and time zone differences. It performs calculations based on the Gregorian calendar, which is the standard calendar used in most of the world.</p>
+                    </div>
+                    
+                    <div class="faq">
+                        <h3>Does the calculator account for time zones?</h3>
+                        <p>The calculator uses your device's local time zone by default. For absolute precision across time zones, we recommend using the same time zone for both start and end dates.</p>
+                    </div>
+                    
+                    <div class="faq">
+                        <h3>How are workdays calculated?</h3>
+                        <p>Workdays are calculated as Monday through Friday, excluding weekends. You can customize this to include or exclude specific days if needed in the advanced settings.</p>
+                    </div>
+                    
+                    <div class="faq">
+                        <h3>Can I calculate dates in the past?</h3>
+                        <p>Yes, our calculator works with any dates from 1 CE to 9999 CE. You can calculate differences between any two dates within this range.</p>
+                    </div>
+                    
+                    <div class="faq">
+                        <h3>Is there a limit to how many days I can add or subtract?</h3>
+                        <p>While there's no strict limit, extremely large date ranges (thousands of years) may not display correctly due to browser limitations. For most practical purposes, you won't encounter any issues.</p>
+                    </div>
+                    
+                    <h2>About Our Date Calculator</h2>
+                    <p>Our Date Calculator is part of ToolifyHub's suite of free online tools designed to make your life easier. Whether you're planning events, managing projects, or just curious about dates, our calculator provides accurate results instantly.</p>
+                    
+                    <p>All calculations are performed directly in your browser, ensuring your data remains private and secure. No information is stored on our servers, so you can use our calculator with complete confidence.</p>
+                    
+                    <p>If you have any feedback or feature requests, please don't hesitate to contact us. We're constantly improving our tools to better serve your needs.</p>
+                        
+                        <h3>Does the calculator account for time zones?</h3>
+                        <p>The calculator uses the local time zone of your device for all calculations. For precise time-zone specific calculations, you may need to adjust for your specific time zone.</p>
+                        
+                        <h3>Can I calculate working days only?</h3>
+                        <p>Yes, the calculator provides the number of workdays (Monday through Friday) between two dates in the results. This is particularly useful for business and project planning.</p>
+                        
+                        <h3>How far into the future or past can I calculate?</h3>
+                        <p>You can calculate dates from January 1, 1000 to December 31, 9999. This range should cover virtually all practical date calculation needs.</p>
+                        
+                        <h3>Does the calculator account for daylight saving time changes?</h3>
+                        <p>For date-only calculations, daylight saving time changes don't affect the results. The calculator focuses on calendar days rather than clock time.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools to make your digital life easier.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Calculator Tools</h4>
+                    <ul>
+                        <li><a href="date-calculator.html">Date Calculator</a></li>
+                        <li><a href="age-calculator.html">Age Calculator</a></li>
+                        <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                        <li><a href="#">Time Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="word-counter.html">Word Counter</a></li>
+                        <li><a href="character-counter.html">Character Counter</a></li>
+                        <li><a href="grammar-checker.html">Grammar Checker</a></li>
+                        <li><a href="merge-pdf.html">PDF Tools</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/date-calculator.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav').classList.toggle('active');
+        });
+        
+        // Set minimum date for date inputs to year 1000
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs.forEach(input => {
+                input.min = '1000-01-01';
+                input.max = '9999-12-31';
+            });
+        });
+    </script>
+</body>
+</html>

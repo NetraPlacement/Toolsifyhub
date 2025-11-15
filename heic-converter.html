@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online HEIC to JPG/PNG converter. Convert your HEIC/HEIF images to JPG or PNG format with high quality. Works on all devices, no software installation needed.">
+    <meta name="keywords" content="HEIC to JPG, HEIC to PNG, HEIF converter, convert HEIC, HEIC to JPEG, iPhone photos, iOS image converter">
+    <title>HEIC to JPG/PNG Converter | Free Online Tool | ToolsifyHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/heic-converter.css">
+    <link rel="canonical" href="https://toolsifyhub.com/heic-converter" />
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">ToolsifyHub</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="all-tools.html">All Tools</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="converter-section">
+            <div class="container">
+                <h1>HEIC to JPG/PNG Converter</h1>
+                <p class="subtitle">Convert your HEIC/HEIF images to JPG or PNG format with high quality</p>
+                
+                <div class="converter-box" id="dropZone">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drag & Drop HEIC files here</h3>
+                        <p>or</p>
+                        <label for="fileInput" class="btn btn-primary">Select Files</label>
+                        <input type="file" id="fileInput" accept=".heic,.heif,image/heic,image/heif" multiple style="display: none;">
+                    </div>
+                    
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <div class="preview-header">
+                            <h3>Selected Files</h3>
+                            <button id="clearAllBtn" class="btn btn-text">Clear All</button>
+                        </div>
+                        <div class="preview-list" id="previewList"></div>
+                        
+                        <div class="conversion-options">
+                            <div class="option">
+                                <label for="outputFormat">Output Format:</label>
+                                <div class="format-options">
+                                    <label class="format-option">
+                                        <input type="radio" name="format" value="jpg" checked>
+                                        <span>JPG</span>
+                                    </label>
+                                    <label class="format-option">
+                                        <input type="radio" name="format" value="png">
+                                        <span>PNG</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="option">
+                                <label for="qualityRange">Quality: <span id="qualityValue">90</span>%</label>
+                                <input type="range" id="qualityRange" min="1" max="100" value="90">
+                            </div>
+                            
+                            <div class="option" id="bgColorOption">
+                                <label for="bgColor">Background Color (for transparent PNGs):</label>
+                                <div class="color-picker">
+                                    <input type="color" id="bgColor" value="#ffffff">
+                                    <span>#FFFFFF</span>
+                                </div>
+                            </div>
+                            
+                            <div class="option">
+                                <input type="checkbox" id="preserveMetadata" checked>
+                                <label for="preserveMetadata">Preserve Metadata (EXIF)</label>
+                            </div>
+                        </div>
+                        
+                        <button id="convertBtn" class="btn btn-primary btn-convert">
+                            <i class="fas fa-sync-alt"></i> <span>Convert to <span id="outputFormatText">JPG</span></span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="download-section" id="downloadSection" style="display: none;">
+                    <h3>Converted Files</h3>
+                    <div class="download-list" id="downloadList"></div>
+                    <button id="downloadAllBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download All
+                    </button>
+                </div>
+                
+                <div class="browser-support">
+                    <h3>Supported Browsers</h3>
+                    <div class="browser-icons">
+                        <div class="browser">
+                            <i class="fab fa-chrome"></i>
+                            <span>Chrome</span>
+                        </div>
+                        <div class="browser">
+                            <i class="fab fa-firefox"></i>
+                            <span>Firefox</span>
+                        </div>
+                        <div class="browser">
+                            <i class="fab fa-safari"></i>
+                            <span>Safari</span>
+                        </div>
+                        <div class="browser">
+                            <i class="fab fa-edge"></i>
+                            <span>Edge</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2>About HEIC to JPG/PNG Conversion</h2>
+                <p>HEIC (High Efficiency Image Container) is the default image format for iOS devices. While it offers better compression than JPG, it's not as widely supported. Our free online converter lets you easily convert HEIC/HEIF files to the more universal JPG or PNG formats.</p>
+                
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-lock"></i>
+                        <h4>Privacy Focused</h4>
+                        <p>All conversions happen in your browser. Your images are never uploaded to any server.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h4>Fast Processing</h4>
+                        <p>Convert multiple HEIC files to JPG/PNG in seconds with our optimized converter.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Mobile Friendly</h4>
+                        <p>Works perfectly on all devices including iPhones, iPads, and Android phones.</p>
+                    </div>
+                </div>
+                
+                <div class="faq">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>How do I convert HEIC to JPG/PNG?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Simply drag and drop your HEIC files or click "Select Files" to upload. Choose your preferred output format (JPG or PNG), adjust the quality if needed, and click "Convert". Download your converted files when ready.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Is there a file size limit?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can convert HEIC files up to 20MB each. For larger files, consider using desktop software.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Are my images secure?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! All processing happens in your browser. Your images are never uploaded to any server, ensuring complete privacy.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>What's the difference between JPG and PNG?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>JPG is best for photos with many colors, while PNG is better for images with transparency or text. JPG files are usually smaller, but PNG offers better quality for certain types of images.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolsifyHub</h3>
+                    <p>Your one-stop solution for all online tools and utilities. Free, fast, and easy to use.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="heic-converter.html">HEIC to JPG/PNG</a></li>
+                        <li><a href="png-to-jpg-converter.html">PNG to JPG</a></li>
+                        <li><a href="jpg-to-png-converter.html">JPG to PNG</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolsifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- HEIC conversion library -->
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.3/dist/heic2any.min.js"></script>
+    <script src="js/heic-converter.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Toggle answer
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+                
+                // Toggle icon
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+                
+                // Close other open answers
+                document.querySelectorAll('.faq-question').forEach(q => {
+                    if (q !== question) {
+                        q.nextElementSibling.style.display = 'none';
+                        q.querySelector('i').classList.remove('fa-chevron-up');
+                        q.querySelector('i').classList.add('fa-chevron-down');
+                    }
+                });
+            });
+        });
+
+        // Update format text when radio button changes
+        document.querySelectorAll('input[name="format"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    document.getElementById('outputFormatText').textContent = this.value.toUpperCase();
+                    document.getElementById('bgColorOption').style.display = this.value === 'png' ? 'block' : 'none';
+                }
+            });
+        });
+
+        // Update color value display
+        const colorInput = document.getElementById('bgColor');
+        const colorValue = colorInput.nextElementSibling;
+        
+        colorInput.addEventListener('input', () => {
+            colorValue.textContent = colorInput.value.toUpperCase();
+        });
+    </script>
+</body>
+</html>

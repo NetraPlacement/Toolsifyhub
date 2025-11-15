@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online currency converter with live exchange rates. Convert between 180+ world currencies with our easy-to-use tool. Perfect for travelers, businesses, and financial calculations.">
+    <title>Currency Converter - Convert Any Currency Online | ToolsifyHub</title>
+    <link rel="canonical" href="https://toolsifyhub.com/currency-converter" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+    <link rel="stylesheet" href="css/currency-converter.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">Toolsify<span>Hub</span></a>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+        <main class="currency-converter-page">
+            <div class="container">
+                <div class="tool-header">
+                    <h1>Currency Converter</h1>
+                    <p class="subtitle">Convert between 180+ world currencies with live exchange rates</p>
+                    <div class="breadcrumb">
+                        <a href="index.html">Home</a> &gt; 
+                        <a href="all-tools.html">All Tools</a> &gt; 
+                        <span>Currency Converter</span>
+                    </div>
+                </div>
+
+                <div class="tool-container">
+                    <div class="converter-container">
+                        <div class="conversion-box">
+                            <div class="amount-input">
+                                <input type="number" id="amount" value="1" min="0" step="0.01" placeholder="Enter amount">
+                            </div>
+                            
+                            <div class="currency-selector">
+                                <div class="from-currency">
+                                    <select id="fromCurrency" class="currency-select">
+                                        <option value="USD">US Dollar (USD)</option>
+                                        <!-- More options will be populated by JavaScript -->
+                                    </select>
+                                </div>
+                                <button id="swapCurrencies" class="swap-btn" aria-label="Swap currencies">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                                <div class="to-currency">
+                                    <select id="toCurrency" class="currency-select">
+                                        <option value="EUR">Euro (EUR)</option>
+                                        <!-- More options will be populated by JavaScript -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="conversion-result">
+                                <div id="result" class="result-amount">
+                                    <div class="loading-spinner">
+                                        <div class="spinner"></div>
+                                        <span>Getting latest rates...</span>
+                                    </div>
+                                </div>
+                                <div id="lastUpdated" class="last-updated">
+                                    <i class="far fa-clock"></i> <span>Rates update in: <span id="updateTimer">--:--</span></span>
+                                </div>
+                            </div>
+
+                            <div class="conversion-actions">
+                                <button id="convertBtn" class="btn btn-primary">
+                                    <i class="fas fa-sync-alt"></i> Convert
+                                </button>
+                                <button id="favoriteBtn" class="btn btn-outline" title="Add to favorites">
+                                    <i class="far fa-star"></i>
+                                </button>
+                                <button id="historyBtn" class="btn btn-outline" title="View history">
+                                    <i class="fas fa-history"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="rate-info">
+                            <div class="rate-display">
+                                <span id="rateInfo">1 USD = 0.00 EUR</span>
+                                <button id="invertRate" class="btn-text" title="Invert rate">
+                                    <i class="fas fa-undo"></i>
+                                </button>
+                            </div>
+                            <div class="rate-change" id="rateChange">
+                                <i class="fas fa-arrow-up"></i> <span>+0.00% (24h)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="converter-features">
+                        <div class="feature-tabs">
+                            <button class="tab-btn active" data-tab="charts">
+                                <i class="fas fa-chart-line"></i> Charts
+                            </button>
+                            <button class="tab-btn" data-tab="favorites">
+                                <i class="fas fa-star"></i> Favorites
+                            </button>
+                            <button class="tab-btn" data-tab="history">
+                                <i class="fas fa-history"></i> History
+                            </button>
+                        </div>
+                        <div class="tab-content active" id="chartsTab">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h3>Exchange Rate History</h3>
+                                    <div class="chart-period">
+                                        <button class="period-btn active" data-period="7d">7d</button>
+                                        <button class="period-btn" data-period="1m">1m</button>
+                                        <button class="period-btn" data-period="3m">3m</button>
+                                        <button class="period-btn" data-period="1y">1y</button>
+                                    </div>
+                                </div>
+                                <div id="rateChart" class="chart">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-line"></i>
+                                        <p>Chart will appear here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content" id="favoritesTab">
+                            <div class="favorites-list">
+                                <div class="empty-state">
+                                    <i class="far fa-star"></i>
+                                    <h4>No favorites yet</h4>
+                                    <p>Click the star button to add currency pairs to your favorites</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content" id="historyTab">
+                            <div class="history-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-history"></i>
+                                    <h4>No conversion history</h4>
+                                    <p>Your conversion history will appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unique-features">
+                    <h2>Why Use Our Currency Converter?</h2>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Real-time Rates</h3>
+                            <p>Get the most up-to-date exchange rates updated every minute.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-globe"></i>
+                            <h3>180+ Currencies</h3>
+                            <p>Convert between all major world currencies and cryptocurrencies.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-history"></i>
+                            <h3>Historical Data</h3>
+                            <p>View exchange rate history with interactive charts.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Mobile Friendly</h3>
+                            <p>Works perfectly on all devices, from smartphones to desktops.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="seo-content">
+                    <h2>How to Use the Currency Converter</h2>
+                    <p>Our currency converter makes it easy to convert between different currencies with live exchange rates. Here's how to use it:</p>
+                    
+                    <h3>Basic Conversion</h3>
+                    <ol class="steps">
+                        <li>
+                            <h4>Enter the amount</h4>
+                            <p>Type or use the up/down arrows to enter the amount you want to convert in the input field.</p>
+                        </li>
+                        <li>
+                            <h4>Select currencies</h4>
+                            <p>Choose the source currency from the left dropdown and the target currency from the right dropdown.</p>
+                        </li>
+                        <li>
+                            <h4>View results</h4>
+                            <p>The converted amount will be displayed instantly. You can click the swap button to quickly reverse the conversion.</p>
+                        </li>
+                    </ol>
+
+                    <h3>Advanced Features</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Exchange Rate Charts</h4>
+                                <p>View historical exchange rate data with our interactive charts. Toggle between different time periods (7 days, 1 month, 3 months, 1 year) to see how rates have changed over time.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <h4>Favorites</h4>
+                                <p>Save your most frequently used currency pairs for quick access. Click the star button next to any conversion to add it to your favorites.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-history"></i>
+                            <div>
+                                <h4>Conversion History</h4>
+                                <p>Keep track of your recent conversions for easy reference. Your history is saved in your browser's local storage.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Understanding Exchange Rates</h2>
+                    <p>Exchange rates are constantly fluctuating based on the foreign exchange market. Our currency converter uses mid-market rates, which is the midpoint between the buy and sell rates of large-scale currency transactions in the global currency markets.</p>
+                    
+                    <p>Several factors can affect exchange rates, including:</p>
+                    <ul>
+                        <li>Interest rates set by central banks</li>
+                        <li>Inflation rates</li>
+                        <li>Economic stability and performance</li>
+                        <li>Political stability</li>
+                        <li>Market speculation</li>
+                        <li>Balance of trade</li>
+                        <li>Public debt levels</li>
+                    </ul>
+
+                    <div class="common-conversions">
+                        <h3>Common Currency Conversions</h3>
+                        <div class="conversion-grid">
+                            <div class="conversion-pair">
+                                <span>USD to EUR</span>
+                                <span class="rate">1 USD = 0.92 EUR</span>
+                            </div>
+                            <div class="conversion-pair">
+                                <span>EUR to USD</span>
+                                <span class="rate">1 EUR = 1.09 USD</span>
+                            </div>
+                            <div class="conversion-pair">
+                                <span>GBP to USD</span>
+                                <span class="rate">1 GBP = 1.27 USD</span>
+                            </div>
+                            <div class="conversion-pair">
+                                <span>USD to JPY</span>
+                                <span class="rate">1 USD = 151.23 JPY</span>
+                            </div>
+                            <div class="conversion-pair">
+                                <span>USD to CAD</span>
+                                <span class="rate">1 USD = 1.37 CAD</span>
+                            </div>
+                            <div class="conversion-pair">
+                                <span>AUD to USD</span>
+                                <span class="rate">1 AUD = 0.66 USD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq">
+                        <h3>How often are the exchange rates updated?</h3>
+                        <p>Our exchange rates are updated every minute to ensure you get the most accurate and up-to-date information. The "Last updated" timestamp shows when the rates were last refreshed.</p>
+                    </div>
+
+                    <div class="faq">
+                        <h3>Are there any fees for using this currency converter?</h3>
+                        <p>No, our currency converter is completely free to use. There are no hidden charges or fees. The rates shown are mid-market rates, which may differ from the rates offered by banks or currency exchange services.</p>
+                    </div>
+
+                    <div class="faq">
+                        <h3>Can I use this converter for business purposes?</h3>
+                        <p>Yes, our currency converter is suitable for both personal and business use. However, for critical business transactions, we recommend verifying the rates with your financial institution as exchange rates can change rapidly.</p>
+                    </div>
+
+                    <div class="faq">
+                        <h3>Do you support cryptocurrencies?</h3>
+                        <p>Yes, our currency converter supports major cryptocurrencies including Bitcoin (BTC), Ethereum (ETH), and others. You can convert between cryptocurrencies and traditional fiat currencies.</p>
+                    </div>
+
+                    <div class="faq">
+                        <h3>How accurate are the conversion results?</h3>
+                        <p>Our converter uses reliable data sources to provide accurate conversion results. However, please note that exchange rates fluctuate constantly, and the actual rate you receive from a bank or currency exchange may differ slightly due to fees and margins.</p>
+                    </div>
+
+                    <h2>About Our Currency Converter</h2>
+                    <p>Our Currency Converter is part of ToolifyHub's suite of free online tools designed to make your life easier. Whether you're traveling, shopping internationally, or conducting business across borders, our converter provides accurate and up-to-date exchange rate information.</p>
+                    
+                    <p>All calculations are performed directly in your browser, ensuring your data remains private and secure. No sensitive information is stored on our servers, so you can use our converter with complete confidence.</p>
+                    
+                    <p>If you have any feedback, feature requests, or encounter any issues, please don't hesitate to contact us. We're committed to continuously improving our tools to better serve your needs.</p>
+                </article>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+                            <li><a href="unit-converter.html">Unit Converter</a></li>
+                            <li><a href="currency-converter.html">Currency Converter</a></li>
+                            <li><a href="all-tools.html">View All Tools</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Connect With Us</h3>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; <span id="currentYear"></span> ToolsifyHub. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="js/currency-converter.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

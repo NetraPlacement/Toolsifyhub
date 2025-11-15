@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert PDF to Word documents online for free. Preserve formatting and layout while converting PDF to editable DOCX files. No registration required.">
+    <meta name="keywords" content="PDF to Word, PDF to DOCX, convert PDF to Word, PDF converter, edit PDF in Word, PDF to Word online, free PDF to Word">
+    <title>PDF to Word Converter - Convert PDF to Editable DOCX Online | ToolifyHub</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.toolsifyhub.com/pdf-to-word.html" />
+    <meta property="og:title" content="PDF to Word Converter - Convert PDF to Editable DOCX Online | ToolifyHub">
+    <meta property="og:description" content="Convert PDF files to editable Word documents (DOCX) while preserving formatting. Free online tool, no registration required.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/pdf-to-word.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pdf-to-word.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">PDF Tools</a></li>
+                    <li><a href="#">Student Tools</a></li>
+                    <li><a href="#">Calculators</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pdf-to-word-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>PDF to Word Converter</h1>
+                <p class="subtitle">Convert your PDF files to editable Word documents (DOCX) while preserving formatting. No email required, completely free!</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="./index.html">PDF Tools</a> &gt; <span>PDF to Word</span>
+                </div>
+            </div>
+
+            <!-- PDF to Word Converter Tool -->
+            <section class="converter-section">
+                <div class="converter-container">
+                    <div class="drop-area" id="dropArea">
+                        <div class="drop-content">
+                            <i class="fas fa-file-word"></i>
+                            <h3>Drop PDF file here</h3>
+                            <p>or</p>
+                            <button class="btn btn-primary" id="selectFileBtn">Select PDF File</button>
+                            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="conversion-options" id="conversionOptions">
+                        <h3>Conversion Options</h3>
+                        <div class="option-group">
+                            <label>
+                                <input type="checkbox" id="preserveFormatting" checked>
+                                Preserve formatting and layout
+                            </label>
+                            <label>
+                                <input type="checkbox" id="extractImages" checked>
+                                Extract images
+                            </label>
+                            <label>
+                                <input type="checkbox" id="recognizeText" checked>
+                                Recognize text in images (OCR)
+                            </label>
+                        </div>
+                        <div class="option-group">
+                            <label>Output Format:</label>
+                            <select id="outputFormat">
+                                <option value="docx" selected>DOCX (Word Document)</option>
+                                <option value="doc">DOC (Word 97-2003)</option>
+                                <option value="rtf">RTF (Rich Text Format)</option>
+                                <option value="txt">TXT (Plain Text)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-convert" id="convertBtn" disabled>
+                            <i class="fas fa-sync-alt"></i> Convert to Word
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-container" id="resultContainer" style="display: none;">
+                    <div class="result-success">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Conversion Complete!</h3>
+                        <p>Your PDF has been successfully converted to Word format.</p>
+                        
+                        <div class="file-info">
+                            <div class="file-icon">
+                                <i class="far fa-file-word"></i>
+                            </div>
+                            <div class="file-details">
+                                <div class="file-name" id="resultFileName">document.docx</div>
+                                <div class="file-size" id="resultFileSize">0 KB</div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-download" id="downloadBtn">
+                                <i class="fas fa-download"></i> Download Word File
+                            </button>
+                            <button class="btn btn-secondary" id="newConversionBtn">
+                                <i class="fas fa-redo"></i> New Conversion
+                            </button>
+                        </div>
+                        
+                        <div class="share-options">
+                            <p>Share your document:</p>
+                            <div class="share-buttons">
+                                <button class="btn-share"><i class="fas fa-envelope"></i> Email</button>
+                                <button class="btn-share"><i class="fab fa-google-drive"></i> Save to Drive</button>
+                                <button class="btn-share"><i class="fab fa-dropbox"></i> Save to Dropbox</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="how-it-works">
+                <h2>How to Convert PDF to Word in 3 Simple Steps</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Upload PDF File</h3>
+                            <p>Drag and drop your PDF file or click to browse your computer</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Convert to Word</h3>
+                            <p>Click "Convert to Word" to start the conversion process</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Download & Edit</h3>
+                            <p>Download your editable Word document and make changes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section class="features-section">
+                <h2>Why Choose Our PDF to Word Converter?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Secure & Private</h3>
+                        <p>Your files are automatically deleted from our servers after 1 hour. We don't store or share your documents.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Fast Conversion</h3>
+                        <p>Convert PDF to Word in seconds with our high-speed conversion engine, even for large files.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <h3>High Quality</h3>
+                        <p>Preserve fonts, images, and formatting with our advanced conversion technology.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Works Everywhere</h3>
+                        <p>Convert PDFs on any device - desktop, tablet, or mobile. No software installation needed.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <p class="section-subtitle">Find answers to common questions about PDF to Word conversion</p>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is it free to convert PDF to Word?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, our PDF to Word converter is completely free to use. You can convert as many files as you want without any limitations or watermarks.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I convert a PDF to an editable Word document?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Simply upload your PDF file, click "Convert to Word", and download the resulting DOCX file. The converted document will be fully editable in Microsoft Word or any compatible word processor.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Will the formatting be preserved during conversion?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our converter does an excellent job of preserving fonts, images, and formatting. However, complex layouts or scanned documents may require some manual adjustments after conversion.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is there a file size limit for conversion?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can convert PDF files up to 50MB in size. For larger files, consider splitting them into smaller parts before conversion.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Related Tools -->
+            <section class="related-tools">
+                <h2>Explore More PDF Tools</h2>
+                <p class="section-subtitle">Discover our collection of powerful PDF utilities to enhance your document workflow</p>
+                
+                <div class="tools-grid">
+                    <a href="merge-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-object-group"></i>
+                        </div>
+                        <h3>Merge PDF</h3>
+                        <p>Combine multiple PDFs into one file</p>
+                    </a>
+                    <a href="split-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3>Split PDF</h3>
+                        <p>Extract pages or split PDF into multiple files</p>
+                    </a>
+                    <a href="compress-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </div>
+                        <h3>Compress PDF</h3>
+                        <p>Reduce PDF file size while maintaining quality</p>
+                    </a>
+                    <a href="#" class="tool-card coming-soon">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3>PDF to JPG</h3>
+                        <p>Convert PDF pages to JPG images</p>
+                        <span class="badge">Coming Soon</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Loading Overlay -->
+        <div class="loading-container" id="loadingContainer" style="display: none;">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Converting PDF to Word...</h3>
+                <p id="conversionProgress">Processing your document</p>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools to make your work easier and more productive.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="merge-pdf.html">Merge PDF</a></li>
+                        <li><a href="split-pdf.html">Split PDF</a></li>
+                        <li><a href="compress-pdf.html">Compress PDF</a></li>
+                        <li><a href="pdf-to-word.html">PDF to Word</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx@7.1.0/build/index.min.js"></script>
+    <script src="js/pdf-to-word.js"></script>
+    <script>
+        // Initialize the PDF to Word converter
+        document.addEventListener('DOMContentLoaded', () => {
+            new PDFToWordConverter();
+            
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-question');
+            faqItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const parent = item.parentNode;
+                    parent.classList.toggle('active');
+                    
+                    // Close other open FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.parentNode.classList.contains('active')) {
+                            otherItem.parentNode.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('.nav');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                    mobileMenuBtn.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

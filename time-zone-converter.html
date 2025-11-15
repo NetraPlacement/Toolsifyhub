@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Time Zone Converter. Convert between any time zones, view time differences, and schedule meetings across time zones.">
+    <meta name="keywords" content="time zone converter, world clock, time difference, meeting planner, timezone map, international time">
+    <title>Time Zone Converter | World Clock & Meeting Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/time-zone-converter.css">
+    <link rel="canonical" href="https://toolsifyhub.com/time-zone-converter" />
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">ToolsifyHub</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="all-tools.html" class="nav-link">All Tools</a>
+                <a href="#" class="nav-link">Categories</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="header">
+        <div class="container">
+            <h1>Time Zone Converter</h1>
+            <p>Convert between time zones and schedule meetings worldwide</p>
+            <div id="current-time" class="current-time">Loading current time...</div>
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Time Zone Converter</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="converter-section">
+            <div class="container">
+                <div class="converter-box">
+                    <div class="time-inputs">
+                        <div class="time-input-group">
+                            <h3>From</h3>
+                            <div class="time-zone-selector">
+                                <input type="text" id="from-time-zone" placeholder="Search timezone..." class="timezone-search">
+                                <div id="from-time-zone-list" class="timezone-dropdown"></div>
+                            </div>
+                            <div class="datetime-input">
+                                <input type="date" id="from-date" class="date-input">
+                                <input type="time" id="from-time" class="time-input">
+                                <button id="use-current-time" class="btn btn-small" title="Use current time">
+                                    <i class="fas fa-sync"></i> Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="swap-button">
+                            <button id="swap-timezones" class="btn btn-icon" title="Swap timezones">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+
+                        <div class="time-input-group">
+                            <h3>To</h3>
+                            <div class="time-zone-selector">
+                                <input type="text" id="to-time-zone" placeholder="Search timezone..." class="timezone-search">
+                                <div id="to-time-zone-list" class="timezone-dropdown"></div>
+                            </div>
+                            <div class="datetime-input">
+                                <input type="date" id="to-date" class="date-input" disabled>
+                                <input type="time" id="to-time" class="time-input" disabled>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="time-difference">
+                        <div id="time-difference">
+                            <span class="difference-arrow">→</span>
+                            <span class="difference-text">Select time zones to see the difference</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button id="add-to-favorites" class="btn btn-outline" title="Save as favorite">
+                            <i class="far fa-star"></i> Save
+                        </button>
+                        <button id="copy-link" class="btn btn-outline" title="Copy shareable link">
+                            <i class="fas fa-link"></i> Copy Link
+                        </button>
+                        <button id="add-to-calendar" class="btn btn-primary" disabled>
+                            <i class="far fa-calendar-plus"></i> Add to Calendar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="world-clock-section">
+                    <h2>World Clock</h2>
+                    <div class="favorite-timezones">
+                        <!-- Favorite timezones will be added here -->
+                    </div>
+                    <div class="major-cities">
+                        <h3>Major World Cities</h3>
+                        <div class="cities-grid" id="major-cities">
+                            <!-- Major cities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="meeting-planner">
+                    <h2>Meeting Planner</h2>
+                    <p>Find the best time for an international meeting</p>
+                    <div class="participants">
+                        <div class="participant" id="participant-1">
+                            <select class="timezone-select">
+                                <option value="">Select Timezone</option>
+                            </select>
+                            <button class="remove-participant" data-id="1">×</button>
+                        </div>
+                    </div>
+                    <button id="add-participant" class="btn btn-outline">
+                        <i class="fas fa-plus"></i> Add Participant
+                    </button>
+                    <button id="find-meeting-time" class="btn btn-primary" disabled>
+                        Find Best Time
+                    </button>
+                    <div id="meeting-suggestions" class="meeting-suggestions"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2>About Time Zones</h2>
+                <p>Time zones are regions of the Earth that have the same standard time. The world is divided into 24 time zones, each generally 15 degrees of longitude apart. Time zones are defined by their offset from Coordinated Universal Time (UTC).</p>
+                
+                <div class="timezone-facts">
+                    <div class="fact">
+                        <i class="fas fa-globe-americas"></i>
+                        <h3>Time Zone Map</h3>
+                        <p>The Earth is divided into 24 time zones, each representing one hour of the day.</p>
+                    </div>
+                    <div class="fact">
+                        <i class="fas fa-sun"></i>
+                        <h3>Daylight Saving</h3>
+                        <p>Many regions observe daylight saving time, typically setting clocks forward in spring and back in autumn.</p>
+                    </div>
+                    <div class="fact">
+                        <i class="fas fa-clock"></i>
+                        <h3>UTC Standard</h3>
+                        <p>Coordinated Universal Time (UTC) is the primary time standard by which the world regulates clocks and time.</p>
+                    </div>
+                </div>
+
+                <h3>Common Time Zone Abbreviations</h3>
+                <div class="timezone-table">
+                    <div class="table-row header">
+                        <div class="cell">Abbreviation</div>
+                        <div class="cell">Name</div>
+                        <div class="cell">UTC Offset</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="cell">EST</div>
+                        <div class="cell">Eastern Standard Time</div>
+                        <div class="cell">UTC-5:00</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="cell">PST</div>
+                        <div class="cell">Pacific Standard Time</div>
+                        <div class="cell">UTC-8:00</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="cell">GMT</div>
+                        <div class="cell">Greenwich Mean Time</div>
+                        <div class="cell">UTC+0:00</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="cell">CET</div>
+                        <div class="cell">Central European Time</div>
+                        <div class="cell">UTC+1:00</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="cell">IST</div>
+                        <div class="cell">Indian Standard Time</div>
+                        <div class="cell">UTC+5:30</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ToolsifyHub</h3>
+                    <p>Free online tools to make your life easier. We provide simple, fast, and reliable tools for everyday use.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="fraction-to-decimal.html">Fraction to Decimal</a></li>
+                        <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+                        <li><a href="scientific-calculator.html">Scientific Calculator</a></li>
+                        <li><a href="random-number-generator.html">Random Number Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ToolsifyHub. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                    <span>|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <button id="back-to-top" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.33/moment-timezone-with-data-10-year-range.min.js"></script>
+    <script src="js/time-zone-converter.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('show');
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

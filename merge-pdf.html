@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Merge multiple PDF files into one document instantly with our free online PDF merger. No watermarks, no registration. Combine PDFs in seconds and download the merged file immediately.">
+    <meta name="keywords" content="merge PDF, combine PDF, join PDF, merge PDF files online, PDF merger, merge multiple PDFs, PDF combiner, merge PDF free">
+    <title>Merge PDF Online - Combine PDF Files for Free | No Watermarks | ToolifyHub</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.toolsifyhub.com/merge-pdf.html" />
+    <meta property="og:title" content="Merge PDF Online - Combine PDF Files for Free | ToolifyHub">
+    <meta property="og:description" content="Merge multiple PDF files into one document instantly. No watermarks, no registration. Combine PDFs in seconds and download for free.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/merge-pdf.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/merge-pdf.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">PDF Tools</a></li>
+                    <li><a href="#">Student Tools</a></li>
+                    <li><a href="#">Calculators</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="merge-pdf-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Merge PDF Online for Free</h1>
+                <p class="subtitle">Combine multiple PDFs into one file with our fast and secure online PDF merger. No watermarks, no registration required. Merge PDFs in seconds and download instantly.</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="./index.html">PDF Tools</a> &gt; <span>Merge PDF</span>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <!-- Upload Area -->
+                <div class="upload-area" id="dropArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-file-pdf"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3>Drop PDF files here</h3>
+                    <p>or</p>
+                    <label for="fileInput" class="btn-primary">Select Files</label>
+                    <input type="file" id="fileInput" multiple accept=".pdf" style="display: none;">
+                    <p class="file-info">Up to 20 PDF files, 50MB each</p>
+                </div>
+
+                <!-- PDF List -->
+                <div class="pdf-list-container" id="pdfListContainer" style="display: none;">
+                    <div class="pdf-list-header">
+                        <h3>Selected Files (<span id="fileCount">0</span>)</h3>
+                        <button class="btn-text" id="addMoreBtn">
+                            <i class="fas fa-plus"></i> Add More
+                        </button>
+                    </div>
+                    <div class="pdf-list" id="pdfList">
+                        <!-- PDF items will be added here dynamically -->
+                    </div>
+                    <div class="merge-actions">
+                        <button class="btn-secondary" id="rearrangeBtn">
+                            <i class="fas fa-arrows-alt"></i> Rearrange
+                        </button>
+                        <button class="btn-primary" id="mergeBtn" disabled>
+                            <i class="fas fa-object-group"></i> Merge PDFs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-container" id="resultContainer" style="display: none;">
+                    <div class="result-header">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>PDFs Merged Successfully!</h3>
+                        <p>Your files have been combined into a single PDF document.</p>
+                    </div>
+                    <div class="result-details">
+                        <div class="result-file">
+                            <i class="fas fa-file-pdf"></i>
+                            <div class="file-info">
+                                <h4 id="resultFileName">merged_document.pdf</h4>
+                                <p id="resultFileSize">-</p>
+                            </div>
+                        </div>
+                        <div class="result-actions">
+                            <a href="#" class="btn-primary" id="downloadBtn">
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                            <button class="btn-secondary" id="newMergeBtn">
+                                <i class="fas fa-redo"></i> New Merge
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Section -->
+            <section class="why-choose-section">
+                <h2>Why Choose Our PDF Merger?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Bank-Level Security</h3>
+                        <p>Your files are protected with 256-bit SSL encryption during transfer and automatically deleted after processing.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h3>Lightning Fast</h3>
+                        <p>Our optimized servers merge your PDFs in seconds, no matter how many pages or files you're combining.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Fully Responsive</h3>
+                        <p>Works perfectly on all devices - desktop, tablet, or smartphone. No app installation needed.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="how-it-works">
+                <h2>How to Merge PDF Files in 3 Simple Steps</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Upload Your PDFs</h3>
+                        <p>Drag and drop your PDF files or click to browse your computer. You can upload up to 20 files at once.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Arrange & Merge</h3>
+                        <p>Drag and drop to reorder your files, then click the "Merge PDFs" button to combine them.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Download Your File</h3>
+                        <p>Your merged PDF will be ready to download instantly. No waiting, no watermarks.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Why Use Section -->
+            <section class="why-use-section">
+                <h2>Why Use Our PDF Merger?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>No Registration</h3>
+                        <p>Start merging PDFs instantly without creating an account. No personal information required.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-infinity"></i>
+                        <h3>No Limits</h3>
+                        <p>Merge as many PDFs as you need with no restrictions on file size or number of pages.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-star"></i>
+                        <h3>Premium Quality</h3>
+                        <p>Get professional-grade results with perfect formatting and no watermarks on your merged PDFs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Related PDF Tools -->
+            <section class="related-tools">
+                <h2>Explore More PDF Tools</h2>
+                <p class="section-subtitle">Discover our collection of powerful PDF utilities to enhance your document workflow</p>
+                
+                <div class="tools-grid">
+                    <a href="split-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3>Split PDF</h3>
+                        <p>Divide a PDF into multiple files by page ranges or extract specific pages</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    
+                    <a href="compress-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </div>
+                        <h3>Compress PDF</h3>
+                        <p>Reduce PDF file size while maintaining good quality for sharing and storage</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    
+                    <a href="pdf-to-word.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <h3>PDF to Word</h3>
+                        <p>Convert PDF files to fully editable Microsoft Word documents</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    
+                    <a href="jpg-to-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-image"></i>
+                        </div>
+                        <h3>JPG to PDF</h3>
+                        <p>Convert multiple images to a single PDF document</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    
+                    <a href="pdf-to-jpg.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="far fa-image"></i>
+                        </div>
+                        <h3>PDF to JPG</h3>
+                        <p>Convert PDF pages to high-quality JPG images</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    
+                    <a href="pdf-to-excel.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <h3>PDF to Excel</h3>
+                        <p>Extract tables from PDF to editable Excel spreadsheets</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </section>
+            
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <p class="section-subtitle">Find answers to common questions about merging PDF files</p>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How to merge PDF files?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Simply drag and drop your PDF files into the upload area or click to select files. You can reorder them if needed, then click "Merge PDFs" to combine them into a single file.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is there a file size limit?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can merge up to 20 PDF files at once, with each file being a maximum of 50MB. For larger files, consider using our desktop application.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Are my documents secure?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we take your privacy seriously. Your files are processed securely and automatically deleted from our servers after 1 hour.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Loading Overlay -->
+        <div class="loading-container" id="loadingContainer" style="display: none;">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Merging PDFs...</h3>
+                <div class="progress-container">
+                    <div class="progress-bar"></div>
+                </div>
+                <p>Please wait while we process your files</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>ToolifyHub</h3>
+                    <p>Your all-in-one solution for PDF tools, student resources, and online calculators. Free, fast, and easy to use.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">PDF Tools</a></li>
+                        <li><a href="#">Student Tools</a></li>
+                        <li><a href="#">Calculators</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> support@toolsifyhub.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PDF Libraries -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://unpkg.com/downloadjs@1.4.8"></script>
+    
+    <!-- Main Scripts -->
+    <script src="js/merge-pdf.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

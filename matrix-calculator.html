@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online Matrix Calculator - Perform matrix operations including addition, subtraction, multiplication, determinant, inverse, and more.">
+    <meta name="keywords" content="matrix calculator, matrix operations, matrix multiplication, determinant calculator, inverse matrix, linear algebra calculator">
+    <title>Matrix Calculator - ToolifyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.5.0/math.min.js"></script>
+    <style>
+        .matrix-calculator {
+            margin: 2rem 0;
+        }
+        
+        .calculator-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid #eaeef5;
+        }
+        
+        .calculator-container:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .matrix-input-section {
+            margin-bottom: 2rem;
+        }
+        
+        .matrix-dimensions {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #f8faff;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-left: 4px solid #4a6cf7;
+        }
+        
+        .matrix-dimensions label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-right: 0.5rem;
+        }
+        
+        .matrix-input {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            padding: 1rem 0;
+            position: relative;
+        }
+        
+        .matrix-input::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
+        }
+        
+        .matrix-input table {
+            border-collapse: separate;
+            border-spacing: 4px;
+            margin: 0.5rem auto 1.5rem;
+            background: #f8faff;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .matrix-input td {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            background: white;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .matrix-input td:hover {
+            border-color: #4a6cf7;
+            box-shadow: 0 0 0 1px #4a6cf7;
+        }
+        
+        .matrix-input input {
+            width: 60px;
+            padding: 0.6rem 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        }
+        
+        .matrix-input input:focus {
+            border-color: #4a6cf7;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .matrix-input input::placeholder {
+            color: #a0aec0;
+            opacity: 0.7;
+        }
+        
+        .operation-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 2rem 0 1.5rem;
+            padding: 1rem 0;
+            border-top: 1px solid #edf2f7;
+            border-bottom: 1px solid #edf2f7;
+        }
+        
+        .btn-operation {
+            background: #f0f4ff;
+            color: #4a6cf7;
+            border: 1px solid #d6e0ff;
+            padding: 0.7rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 5px rgba(74, 108, 247, 0.1);
+        }
+        
+        .btn-operation:hover {
+            background: #e0e8ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 108, 247, 0.15);
+        }
+        
+        .btn-operation:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-operation.active {
+            background: #4a6cf7;
+            color: white;
+            border-color: #3a5bd9;
+            box-shadow: 0 2px 8px rgba(74, 108, 247, 0.3);
+        }
+        
+        .result-matrix {
+            margin: 2.5rem 0 1rem;
+            padding: 1.75rem;
+            background: #f8faff;
+            border-radius: 10px;
+            border-left: 4px solid #4a6cf7;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-matrix h3 {
+            margin-top: 0;
+            color: #2d3748;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .result-matrix h3 i {
+            color: #4a6cf7;
+        }
+        
+        .result-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .matrix-output {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .matrix-output table {
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+        
+        .matrix-output td {
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            text-align: center;
+            min-width: 60px;
+            background: white;
+        }
+        
+        .steps {
+            margin-top: 1.5rem;
+        }
+        
+        .step {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4a6cf7;
+        }
+        
+        .matrix-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .matrix-option {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .matrix-option.active {
+            background: #4a6cf7;
+            color: white;
+            border-color: #4a6cf7;
+        }
+        
+        .matrix-option:hover {
+            border-color: #4a6cf7;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-bottom: none;
+            background: none;
+            font-size: 1rem;
+            color: #555;
+            transition: all 0.3s;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .tab.active {
+            color: #4a6cf7;
+            border-color: #eee;
+            border-bottom-color: #fff;
+            position: relative;
+            top: 1px;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .calculator-container {
+                padding: 1.5rem;
+            }
+            
+            .matrix-input input {
+                width: 50px;
+                padding: 0.5rem 0.25rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .matrix-dimensions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .operation-buttons {
+                justify-content: center;
+            }
+            
+            .btn-operation {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .matrix-input {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .operation-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-operation {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">ToolifyHub</div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#" class="active">Matrix Calculator</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container matrix-calculator">
+        <h1>Matrix Calculator</h1>
+        <p class="section-subtitle">Perform matrix operations including addition, subtraction, multiplication, determinant, inverse, and more</p>
+        
+        <div class="tabs">
+            <button class="tab active" data-tab="operations">Matrix Operations</button>
+            <button class="tab" data-tab="determinant">Determinant</button>
+            <button class="tab" data-tab="inverse">Inverse Matrix</button>
+            <button class="tab" data-tab="transpose">Transpose</button>
+        </div>
+        
+        <!-- Matrix Operations Tab -->
+        <div id="operations" class="tab-content active">
+            <div class="calculator-container">
+                <div class="matrix-selector">
+                    <div class="matrix-option active" data-matrix="a">Matrix A</div>
+                    <div class="matrix-option" data-matrix="b">Matrix B</div>
+                </div>
+                
+                <div class="matrix-dimensions">
+                    <div>
+                        <label>Rows: </label>
+                        <select id="rows" class="dimension-select">
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Columns: </label>
+                        <select id="cols" class="dimension-select">
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <button id="update-matrix" class="btn-operation">Update Matrix</button>
+                </div>
+                
+                <div class="matrix-input-section">
+                    <h3>Matrix A</h3>
+                    <div id="matrix-a" class="matrix-input">
+                        <!-- Matrix A input will be generated here -->
+                    </div>
+                    
+                    <h3>Matrix B</h3>
+                    <div id="matrix-b" class="matrix-input">
+                        <!-- Matrix B input will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="operation-buttons">
+                    <button id="add" class="btn-operation" title="Add matrices (A + B)">
+                        <i class="fas fa-plus"></i> Add (A + B)
+                    </button>
+                    <button id="subtract" class="btn-operation" title="Subtract matrices (A - B)">
+                        <i class="fas fa-minus"></i> Subtract (A - B)
+                    </button>
+                    <button id="multiply" class="btn-operation" title="Multiply matrices (A × B)">
+                        <i class="fas fa-times"></i> Multiply (A × B)
+                    </button>
+                    <button id="hadamard" class="btn-operation" title="Element-wise multiplication (A ⊙ B)">
+                        <i class="fas fa-circle"></i> Hadamard (A ⊙ B)
+                    </button>
+                    <button id="clear" class="btn-operation" title="Clear all inputs">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+                
+                <div id="result" class="result-matrix" style="display: none;">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i> Result
+                    </div>
+                    <div id="result-content"></div>
+                    <div id="result-steps" class="steps"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Determinant Tab -->
+        <div id="determinant" class="tab-content">
+            <div class="calculator-container">
+                <div class="matrix-dimensions">
+                    <div>
+                        <label>Size: </label>
+                        <select id="det-size" class="dimension-select">
+                            <option value="2">2×2</option>
+                            <option value="3">3×3</option>
+                            <option value="4">4×4</option>
+                        </select>
+                    </div>
+                    <button id="update-det-matrix" class="btn-operation">Update Matrix</button>
+                </div>
+                
+                <div class="matrix-input-section">
+                    <h3>Matrix</h3>
+                    <div id="det-matrix" class="matrix-input">
+                        <!-- Determinant matrix input will be generated here -->
+                    </div>
+                </div>
+                
+                <button id="calculate-det" class="btn-operation">
+                    <i class="fas fa-calculator"></i> Calculate Determinant
+                </button>
+                
+                <div id="det-result" class="result-matrix" style="display: none;">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i> Determinant
+                    </div>
+                    <div id="det-result-content"></div>
+                    <div id="det-steps" class="steps"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Inverse Matrix Tab -->
+        <div id="inverse" class="tab-content">
+            <div class="calculator-container">
+                <div class="matrix-dimensions">
+                    <div>
+                        <label>Size: </label>
+                        <select id="inv-size" class="dimension-select">
+                            <option value="2">2×2</option>
+                            <option value="3">3×3</option>
+                            <option value="4">4×4</option>
+                        </select>
+                    </div>
+                    <button id="update-inv-matrix" class="btn-operation">Update Matrix</button>
+                </div>
+                
+                <div class="matrix-input-section">
+                    <h3>Matrix</h3>
+                    <div id="inv-matrix" class="matrix-input">
+                        <!-- Inverse matrix input will be generated here -->
+                    </div>
+                </div>
+                
+                <button id="calculate-inv" class="btn-operation">
+                    <i class="fas fa-calculator"></i> Calculate Inverse
+                </button>
+                
+                <div id="inv-result" class="result-matrix" style="display: none;">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i> Inverse Matrix
+                    </div>
+                    <div id="inv-result-content"></div>
+                    <div id="inv-steps" class="steps"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Transpose Tab -->
+        <div id="transpose" class="tab-content">
+            <div class="calculator-container">
+                <div class="matrix-dimensions">
+                    <div>
+                        <label>Rows: </label>
+                        <select id="trans-rows" class="dimension-select">
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Columns: </label>
+                        <select id="trans-cols" class="dimension-select">
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <button id="update-trans-matrix" class="btn-operation">Update Matrix</button>
+                </div>
+                
+                <div class="matrix-input-section">
+                    <h3>Matrix</h3>
+                    <div id="trans-matrix" class="matrix-input">
+                        <!-- Transpose matrix input will be generated here -->
+                    </div>
+                </div>
+                
+                <button id="calculate-trans" class="btn-operation">
+                    <i class="fas fa-arrows-alt-h"></i> Calculate Transpose
+                </button>
+                
+                <div id="trans-result" class="result-matrix" style="display: none;">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i> Transpose
+                    </div>
+                    <div id="trans-result-content"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- How to Use Section -->
+        <section class="how-to-use">
+            <h2>How to Use the Matrix Calculator</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-title">1. Select Operation</div>
+                    <p>Choose the type of matrix operation you want to perform from the tabs above.</p>
+                </div>
+                <div class="step">
+                    <div class="step-title">2. Enter Matrix Values</div>
+                    <p>Input the values for your matrix/matrices. You can change the dimensions using the dropdown menus.</p>
+                </div>
+                <div class="step">
+                    <div class="step-title">3. Calculate</div>
+                    <p>Click the appropriate calculate button to perform the operation.</p>
+                </div>
+                <div class="step">
+                    <div class="step-title">4. View Results</div>
+                    <p>The result will be displayed below the input fields along with step-by-step solutions where applicable.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Common Matrix Operations Reference -->
+        <section class="matrix-reference">
+            <h2>Matrix Operations Reference</h2>
+            <div class="reference-grid">
+                <div class="reference-card">
+                    <h3>Matrix Addition</h3>
+                    <p>To add two matrices, they must have the same dimensions. Add corresponding elements.</p>
+                    <div class="matrix-example">
+                        <table>
+                            <tr><td>a</td><td>b</td></tr>
+                            <tr><td>c</td><td>d</td></tr>
+                        </table>
+                        <span>+</span>
+                        <table>
+                            <tr><td>e</td><td>f</td></tr>
+                            <tr><td>g</td><td>h</td></tr>
+                        </table>
+                        <span>=</span>
+                        <table>
+                            <tr><td>a+e</td><td>b+f</td></tr>
+                            <tr><td>c+g</td><td>d+h</td></tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="reference-card">
+                    <h3>Matrix Multiplication</h3>
+                    <p>To multiply two matrices, the number of columns in the first matrix must equal the number of rows in the second matrix.</p>
+                    <div class="matrix-example">
+                        <table>
+                            <tr><td>a</td><td>b</td></tr>
+                            <tr><td>c</td><td>d</td></tr>
+                        </table>
+                        <span>×</span>
+                        <table>
+                            <tr><td>e</td><td>f</td></tr>
+                            <tr><td>g</td><td>h</td></tr>
+                        </table>
+                        <span>=</span>
+                        <table>
+                            <tr><td>ae+bg</td><td>af+bh</td></tr>
+                            <tr><td>ce+dg</td><td>cf+dh</td></tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="reference-card">
+                    <h3>Determinant (2×2)</h3>
+                    <p>For a 2×2 matrix, the determinant is calculated as ad - bc.</p>
+                    <div class="matrix-example">
+                        <table>
+                            <tr><td>a</td><td>b</td></tr>
+                            <tr><td>c</td><td>d</td></tr>
+                        </table>
+                        <span>det = ad - bc</span>
+                    </div>
+                </div>
+                
+                <div class="reference-card">
+                    <h3>Inverse (2×2)</h3>
+                    <p>For a 2×2 matrix, the inverse is (1/det) × adjugate.</p>
+                    <div class="matrix-example">
+                        <table>
+                            <tr><td>a</td><td>b</td></tr>
+                            <tr><td>c</td><td>d</td></tr>
+                        </table>
+                        <span>⁻¹ =</span>
+                        <span>1/(ad-bc)</span>
+                        <table>
+                            <tr><td>d</td><td>-b</td></tr>
+                            <tr><td>-c</td><td>a</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>ToolifyHub</h3>
+                    <p>Providing free online tools to make your life easier. No sign-up required.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-tools">
+                    <h4>Math & Science Tools</h4>
+                    <ul>
+                        <li><a href="equation-solver.html">Equation Solver</a></li>
+                        <li><a href="matrix-calculator.html" class="active">Matrix Calculator</a></li>
+                        <li><a href="#">Scientific Calculator</a></li>
+                        <li><a href="#">Unit Converter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Matrix selector for operations
+        document.querySelectorAll('.matrix-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.matrix-option').forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+            });
+        });
+        
+        // Generate matrix input fields
+        function generateMatrixInput(containerId, rows, cols, values = null) {
+            const container = document.getElementById(containerId);
+            let html = '<table>';
+            
+            for (let i = 0; i < rows; i++) {
+                html += '<tr>';
+                for (let j = 0; j < cols; j++) {
+                    const value = values && values[i] && values[i][j] !== undefined ? values[i][j] : '';
+                    html += `<td><input type="number" value="${value}" placeholder="0" step="any"></td>`;
+                }
+                html += '</tr>';
+            }
+            
+            html += '</table>';
+            container.innerHTML = html;
+        }
+        
+        // Get matrix values
+        function getMatrixValues(containerId) {
+            const container = document.getElementById(containerId);
+            const inputs = container.querySelectorAll('input');
+            const rows = [];
+            let currentRow = [];
+            let count = 0;
+            const cols = container.querySelector('tr')?.children.length || 0;
+            
+            inputs.forEach((input, index) => {
+                const value = parseFloat(input.value) || 0;
+                currentRow.push(value);
+                
+                if ((index + 1) % cols === 0) {
+                    rows.push([...currentRow]);
+                    currentRow = [];
+                }
+            });
+            
+            return rows.length > 0 ? rows : null;
+        }
+        
+        // Format matrix for display
+        function formatMatrix(matrix) {
+            if (!matrix) return '';
+            
+            let html = '<table>';
+            matrix.forEach(row => {
+                html += '<tr>';
+                row.forEach(cell => {
+                    // Format number to 4 decimal places if needed
+                    const formatted = Number.isInteger(cell) ? cell : cell.toFixed(4);
+                    html += `<td>${formatted}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</table>';
+            
+            return html;
+        }
+        
+        // Initialize matrix inputs
+        function initializeMatrices() {
+            // Operations tab
+            const opRows = parseInt(document.getElementById('rows').value);
+            const opCols = parseInt(document.getElementById('cols').value);
+            generateMatrixInput('matrix-a', opRows, opCols);
+            generateMatrixInput('matrix-b', opRows, opCols);
+            
+            // Determinant tab
+            const detSize = parseInt(document.getElementById('det-size').value);
+            generateMatrixInput('det-matrix', detSize, detSize);
+            
+            // Inverse tab
+            const invSize = parseInt(document.getElementById('inv-size').value);
+            generateMatrixInput('inv-matrix', invSize, invSize);
+            
+            // Transpose tab
+            const transRows = parseInt(document.getElementById('trans-rows').value);
+            const transCols = parseInt(document.getElementById('trans-cols').value);
+            generateMatrixInput('trans-matrix', transRows, transCols);
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeMatrices();
+            
+            // Update matrix dimensions
+            document.getElementById('update-matrix').addEventListener('click', () => {
+                const rows = parseInt(document.getElementById('rows').value);
+                const cols = parseInt(document.getElementById('cols').value);
+                generateMatrixInput('matrix-a', rows, cols);
+                generateMatrixInput('matrix-b', rows, cols);
+                document.getElementById('result').style.display = 'none';
+            });
+            
+            // Update determinant matrix
+            document.getElementById('update-det-matrix').addEventListener('click', () => {
+                const size = parseInt(document.getElementById('det-size').value);
+                generateMatrixInput('det-matrix', size, size);
+                document.getElementById('det-result').style.display = 'none';
+            });
+            
+            // Update inverse matrix
+            document.getElementById('update-inv-matrix').addEventListener('click', () => {
+                const size = parseInt(document.getElementById('inv-size').value);
+                generateMatrixInput('inv-matrix', size, size);
+                document.getElementById('inv-result').style.display = 'none';
+            });
+            
+            // Update transpose matrix
+            document.getElementById('update-trans-matrix').addEventListener('click', () => {
+                const rows = parseInt(document.getElementById('trans-rows').value);
+                const cols = parseInt(document.getElementById('trans-cols').value);
+                generateMatrixInput('trans-matrix', rows, cols);
+                document.getElementById('trans-result').style.display = 'none';
+            });
+            
+            // Matrix operations
+            document.getElementById('add').addEventListener('click', () => {
+                const matrixA = getMatrixValues('matrix-a');
+                const matrixB = getMatrixValues('matrix-b');
+                
+                if (!matrixA || !matrixB) {
+                    alert('Please enter values for both matrices');
+                    return;
+                }
+                
+                try {
+                    const result = math.add(matrixA, matrixB);
+                    document.getElementById('result-content').innerHTML = formatMatrix(result);
+                    
+                    // Show steps
+                    const steps = [
+                        'Step 1: Add corresponding elements of Matrix A and Matrix B',
+                        'Step 2: The result is the sum of the two matrices'
+                    ];
+                    
+                    let stepsHtml = '<div class="step"><div class="step-title">Steps:</div><ol>';
+                    steps.forEach(step => {
+                        stepsHtml += `<li>${step}</li>`;
+                    });
+                    stepsHtml += '</ol></div>';
+                    
+                    document.getElementById('result-steps').innerHTML = stepsHtml;
+                    document.getElementById('result').style.display = 'block';
+                } catch (error) {
+                    alert('Error: ' + error.message);
+                }
+            });
+            
+            document.getElementById('subtract').addEventListener('click', () => {
+                const matrixA = getMatrixValues('matrix-a');
+                const matrixB = getMatrixValues('matrix-b');
+                
+                if (!matrixA || !matrixB) {
+                    alert('Please enter values for both matrices');
+                    return;
+                }
+                
+                try {
+                    const result = math.subtract(matrixA, matrixB);
+                    document.getElementById('result-content').innerHTML = formatMatrix(result);
+                    
+                    // Show steps
+                    const steps = [
+                        'Step 1: Subtract corresponding elements of Matrix B from Matrix A',
+                        'Step 2: The result is the difference of the two matrices'
+                    ];
+                    
+                    let stepsHtml = '<div class="step"><div class="step-title">Steps:</div><ol>';
+                    steps.forEach(step => {
+                        stepsHtml += `<li>${step}</li>`;
+                    });
+                    stepsHtml += '</ol></div>';
+                    
+                    document.getElementById('result-steps').innerHTML = stepsHtml;
+                    document.getElementById('result').style.display = 'block';
+                } catch (error) {
+                    alert('Error: ' + error.message);
+                }
+            });
+            
+            document.getElementById('multiply').addEventListener('click', () => {
+                const matrixA = getMatrixValues('matrix-a');
+                const matrixB = getMatrixValues('matrix-b');
+                
+                if (!matrixA || !matrixB) {
+                    alert('Please enter values for both matrices');
+                    return;
+                }
+                
+                try {
+                    const result = math.multiply(matrixA, matrixB);
+                    document.getElementById('result-content').innerHTML = formatMatrix(result);
+                    
+                    // Show steps
+                    const steps = [
+                        'Step 1: Ensure the number of columns in Matrix A matches the number of rows in Matrix B',
+                        'Step 2: For each element in the result matrix, compute the dot product of the corresponding row from Matrix A and column from Matrix B',
+                        'Step 3: The result is the product of the two matrices'
+                    ];
+                    
+                    let stepsHtml = '<div class="step"><div class="step-title">Steps:</div><ol>';
+                    steps.forEach(step => {
+                        stepsHtml += `<li>${step}</li>`;
+                    });
+                    stepsHtml += '</ol></div>';
+                    
+                    document.getElementById('result-steps').innerHTML = stepsHtml;
+                    document.getElementById('result').style.display = 'block';
+                } catch (error) {
+                    alert('Error: ' + error.message + '\n\nMake sure the number of columns in Matrix A matches the number of rows in Matrix B.');
+                }
+            });
+            
+            document.getElementById('hadamard').addEventListener('click', () => {
+                const matrixA = getMatrixValues('matrix-a');
+                const matrixB = getMatrixValues('matrix-b');
+                
+                if (!matrixA || !matrixB) {
+                    alert('Please enter values for both matrices');
+                    return;
+                }
+                
+                try {
+                    // Element-wise multiplication
+                    const result = [];
+                    for (let i = 0; i < matrixA.length; i++) {
+                        result[i] = [];
+                        for (let j = 0; j < matrixA[0].length; j++) {
+                            result[i][j] = matrixA[i][j] * matrixB[i][j];
+                        }
+                    }
+                    
+                    document.getElementById('result-content').innerHTML = formatMatrix(result);
+                    
+                    // Show steps
+                    const steps = [
+                        'Step 1: Ensure both matrices have the same dimensions',
+                        'Step 2: Multiply corresponding elements of the two matrices',
+                        'Step 3: The result is the element-wise product of the two matrices'
+                    ];
+                    
+                    let stepsHtml = '<div class="step"><div class="step-title">Steps:</div><ol>';
+                    steps.forEach(step => {
+                        stepsHtml += `<li>${step}</li>`;
+                    });
+                    stepsHtml += '</ol></div>';
+                    
+                    document.getElementById('result-steps').innerHTML = stepsHtml;
+                    document.getElementById('result').style.display = 'block';
+                } catch (error) {
+                    alert('Error: ' + error.message);
+                }
+            });
+            
+            document.getElementById('clear').addEventListener('click', () => {
+                const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+                
+                if (activeTab === 'operations') {
+                    const rows = parseInt(document.getElementById('rows').value);
+                    const cols = parseInt(document.getElementById('cols').value);
+                    generateMatrixInput('matrix-a', rows, cols);
+                    generateMatrixInput('matrix-b', rows, cols);
+                    document.getElementById('result').style.display = 'none';
+                } else if (activeTab === 'determinant') {
+                    const size = parseInt(document.getElementById('det-size').value);
+                    generateMatrixInput('det-matrix', size, size);
+                    document.getElementById('det-result').style.display = 'none';
+                } else if (activeTab === 'inverse') {
+                    const size = parseInt(document.getElementById('inv-size').value);
+                    generateMatrixInput('inv-matrix', size, size);
+                    document.getElementById('inv-result').style.display = 'none';
+                } else if (activeTab === 'transpose') {
+                    const rows = parseInt(document.getElementById('trans-rows').value);
+                    const cols = parseInt(document.getElementById('trans-cols').value);
+                    generateMatrixInput('trans-matrix', rows, cols);
+                    document.getElementById('trans-result').style.display = 'none';
+                }
+            });
+            
+            // Calculate determinant
+            document.getElementById('calculate-det').addEventListener('click', () => {
+                const matrix = getMatrixValues('det-matrix');
+                
+                if (!matrix) {
+                    alert('Please enter values for the matrix');
+                    return;
+                }
+                
+                try {
+                    const det = math.det(matrix);
+                    document.getElementById('det-result-content').innerHTML = 
+                        `The determinant is: <strong>${Number.isInteger(det) ? det : det.toFixed(4)}</strong>`;
+                    
+                    // Show steps for 2x2 matrix
+                    let stepsHtml = '';
+                    if (matrix.length === 2 && matrix[0].length === 2) {
+                        const [[a, b], [c, d]] = matrix;
+                        stepsHtml = `
+                            <div class="step">
+                                <div class="step-title">Steps for 2×2 Matrix:</div>
+                                <p>For a 2×2 matrix:</p>
+                                <table>
+                                    <tr><td>a</td><td>b</td></tr>
+                                    <tr><td>c</td><td>d</td></tr>
+                                </table>
+                                <p>The determinant is calculated as: <strong>det = (a × d) - (b × c)</strong></p>
+                                <p>Substituting the values:</p>
+                                <p>det = (${a} × ${d}) - (${b} × ${c}) = ${a * d} - ${b * c} = ${a * d - b * c}</p>
+                            </div>
+                        `;
+                    } else if (matrix.length === 3 && matrix[0].length === 3) {
+                        const [[a, b, c], [d, e, f], [g, h, i]] = matrix;
+                        stepsHtml = `
+                            <div class="step">
+                                <div class="step-title">Steps for 3×3 Matrix:</div>
+                                <p>For a 3×3 matrix, we use the rule of Sarrus or cofactor expansion.</p>
+                                <p>Using cofactor expansion along the first row:</p>
+                                <p>det = a(ei - fh) - b(di - fg) + c(dh - eg)</p>
+                                <p>Substituting the values:</p>
+                                <p>det = ${a}(${e}×${i} - ${f}×${h}) - ${b}(${d}×${i} - ${f}×${g}) + ${c}(${d}×${h} - ${e}×${g})</p>
+                                <p>det = ${a}(${e*i - f*h}) - ${b}(${d*i - f*g}) + ${c}(${d*h - e*g})</p>
+                                <p>det = ${a*(e*i - f*h)} - ${b*(d*i - f*g)} + ${c*(d*h - e*g)}</p>
+                                <p>det = ${a*(e*i - f*h) - b*(d*i - f*g) + c*(d*h - e*g)}</p>
+                            </div>
+                        `;
+                    } else {
+                        stepsHtml = '<p>For larger matrices, the determinant is calculated using more complex methods like LU decomposition.</p>';
+                    }
+                    
+                    document.getElementById('det-steps').innerHTML = stepsHtml;
+                    document.getElementById('det-result').style.display = 'block';
+                } catch (error) {
+                    alert('Error calculating determinant: ' + error.message);
+                }
+            });
+            
+            // Calculate inverse
+            document.getElementById('calculate-inv').addEventListener('click', () => {
+                const matrix = getMatrixValues('inv-matrix');
+                
+                if (!matrix) {
+                    alert('Please enter values for the matrix');
+                    return;
+                }
+                
+                try {
+                    // Check if matrix is square
+                    if (matrix.length !== matrix[0].length) {
+                        throw new Error('Matrix must be square to have an inverse');
+                    }
+                    
+                    // Check if determinant is zero
+                    const det = math.det(matrix);
+                    if (Math.abs(det) < 1e-10) { // Using a small epsilon to account for floating point errors
+                        throw new Error('Matrix is singular (determinant is zero) and does not have an inverse');
+                    }
+                    
+                    const inverse = math.inv(matrix);
+                    document.getElementById('inv-result-content').innerHTML = formatMatrix(inverse);
+                    
+                    // Show steps for 2x2 matrix
+                    let stepsHtml = '';
+                    if (matrix.length === 2 && matrix[0].length === 2) {
+                        const [[a, b], [c, d]] = matrix;
+                        const detValue = a * d - b * c;
+                        stepsHtml = `
+                            <div class="step">
+                                <div class="step-title">Steps for 2×2 Matrix:</div>
+                                <p>For a 2×2 matrix:</p>
+                                <table>
+                                    <tr><td>a</td><td>b</td></tr>
+                                    <tr><td>c</td><td>d</td></tr>
+                                </table>
+                                <p>The inverse is calculated as: (1/det) × adjugate</p>
+                                <p>Where det = ad - bc = ${a}×${d} - ${b}×${c} = ${detValue}</p>
+                                <p>And the adjugate is:</p>
+                                <table>
+                                    <tr><td>d</td><td>-b</td></tr>
+                                    <tr><td>-c</td><td>a</td></tr>
+                                </table>
+                                <p>So the inverse is (1/${detValue}) ×:</p>
+                                <table>
+                                    <tr><td>${d}</td><td>${-b}</td></tr>
+                                    <tr><td>${-c}</td><td>${a}</td></tr>
+                                </table>
+                                <p>Which gives:</p>
+                                ${formatMatrix(inverse)}
+                            </div>
+                        `;
+                    } else {
+                        stepsHtml = `
+                            <div class="step">
+                                <div class="step-title">Steps:</div>
+                                <p>For larger matrices, the inverse is calculated using methods like Gaussian elimination or LU decomposition.</p>
+                                <p>1. Augment the matrix with the identity matrix</p>
+                                <p>2. Perform row operations to transform the left side into the identity matrix</p>
+                                <p>3. The right side will then be the inverse matrix</p>
+                            </div>
+                        `;
+                    }
+                    
+                    document.getElementById('inv-steps').innerHTML = stepsHtml;
+                    document.getElementById('inv-result').style.display = 'block';
+                } catch (error) {
+                    alert('Error calculating inverse: ' + error.message);
+                }
+            });
+            
+            // Calculate transpose
+            document.getElementById('calculate-trans').addEventListener('click', () => {
+                const matrix = getMatrixValues('trans-matrix');
+                
+                if (!matrix) {
+                    alert('Please enter values for the matrix');
+                    return;
+                }
+                
+                try {
+                    // Calculate transpose by swapping rows and columns
+                    const rows = matrix.length;
+                    const cols = matrix[0].length;
+                    const transpose = [];
+                    
+                    for (let j = 0; j < cols; j++) {
+                        transpose[j] = [];
+                        for (let i = 0; i < rows; i++) {
+                            transpose[j][i] = matrix[i][j];
+                        }
+                    }
+                    
+                    document.getElementById('trans-result-content').innerHTML = formatMatrix(transpose);
+                    document.getElementById('trans-result').style.display = 'block';
+                } catch (error) {
+                    alert('Error calculating transpose: ' + error.message);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

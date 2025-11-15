@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Loan EMI Calculator. Calculate your Equated Monthly Installment (EMI) for home loan, car loan, personal loan with our advanced calculator. Compare different loan options and get detailed amortization schedule.">
+    <meta name="keywords" content="loan emi calculator, emi calculator, home loan calculator, car loan calculator, personal loan calculator, loan calculator, emi calculation, loan comparison, amortization schedule, prepayment calculator">
+    <title>Loan EMI Calculator | Calculate EMI for Home, Car & Personal Loans | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/loan-emi-calculator.html" />
+    <meta property="og:title" content="Free Loan EMI Calculator | Calculate Monthly Installments">
+    <meta property="og:description" content="Calculate your Equated Monthly Installment (EMI) for any type of loan. Compare different loan options, get detailed amortization schedule, and plan your finances better with our advanced EMI calculator.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/loan-emi-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/loan-emi-calculator.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="loan-emi-calculator.html" class="active">Loan EMI Calculator</a></li>
+                    <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                    <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+                    <li><a href="gst-calculator.html">GST Calculator</a></li>
+                    <li><a href="discount-calculator.html">Discount Calculator</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="loan-emi-calculator-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Loan EMI Calculator</h1>
+                <p class="subtitle">Calculate your Equated Monthly Installment (EMI) for any type of loan</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <span>Loan EMI Calculator</span>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <div class="calculator-grid">
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label for="loanAmount">Loan Amount (₹)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                                <input type="number" id="loanAmount" class="form-control" placeholder="e.g., 500000" min="1000" step="1000" value="1000000">
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="loanAmountRange" min="1000" max="10000000" step="1000" value="1000000">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="interestRate">Interest Rate (% p.a.)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-percent"></i>
+                                <input type="number" id="interestRate" class="form-control" placeholder="e.g., 8.5" min="1" max="30" step="0.1" value="8.5">
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="interestRateRange" min="1" max="30" step="0.1" value="8.5">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loanTenure">Loan Tenure</label>
+                            <div class="tenure-selector">
+                                <div class="toggle-buttons">
+                                    <button class="btn-toggle active" data-type="years">Years</button>
+                                    <button class="btn-toggle" data-type="months">Months</button>
+                                </div>
+                                <div class="input-with-icon">
+                                    <i class="far fa-calendar-alt"></i>
+                                    <input type="number" id="loanTenure" class="form-control" min="1" max="30" value="5">
+                                </div>
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="loanTenureRange" min="1" max="30" value="5">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="emiStartDate">EMI Start Date</label>
+                            <div class="input-with-icon">
+                                <i class="far fa-calendar"></i>
+                                <input type="date" id="emiStartDate" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="advance-options">
+                            <button class="btn-advance" id="toggleAdvance">
+                                <i class="fas fa-cog"></i> Advanced Options
+                            </button>
+                            
+                            <div class="advance-panel" id="advancePanel">
+                                <div class="input-group">
+                                    <label for="processingFee">Processing Fee (%)</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-percent"></i>
+                                        <input type="number" id="processingFee" class="form-control" placeholder="e.g., 1" min="0" step="0.1" value="1">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="prepaymentAmount">Prepayment Amount (₹)</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-rupee-sign"></i>
+                                        <input type="number" id="prepaymentAmount" class="form-control" placeholder="e.g., 50000" min="0" step="1000" value="0">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="prepaymentAfter">Prepayment After (Months)</label>
+                                    <div class="input-with-icon">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <input type="number" id="prepaymentAfter" class="form-control" placeholder="e.g., 12" min="1" value="12">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="prepaymentType">Prepayment Type</label>
+                                    <select id="prepaymentType" class="form-control">
+                                        <option value="reduce_emi">Reduce EMI</option>
+                                        <option value="reduce_tenure">Reduce Tenure</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="calculateBtn" class="btn-calculate">
+                                <i class="fas fa-calculator"></i> Calculate EMI
+                            </button>
+                            <button id="resetBtn" class="btn-reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="calculator-results">
+                        <div class="result-summary">
+                            <div class="result-item">
+                                <div class="result-label">Monthly EMI</div>
+                                <div class="result-value" id="monthlyEmi">₹20,532</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Total Interest</div>
+                                <div class="result-value" id="totalInterest">₹231,920</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Total Payment</div>
+                                <div class="result-value" id="totalPayment">₹1,231,920</div>
+                            </div>
+                        </div>
+
+                        <div class="result-chart">
+                            <canvas id="loanChart"></canvas>
+                        </div>
+
+                        <div class="result-breakdown">
+                            <h3>Loan Summary</h3>
+                            <div class="breakdown-grid">
+                                <div class="breakdown-item">
+                                    <span class="label">Loan Amount</span>
+                                    <span class="value" id="summaryLoanAmount">₹1,000,000</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="label">Interest Rate</span>
+                                    <span class="value" id="summaryInterestRate">8.5% p.a.</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="label">Loan Tenure</span>
+                                    <span class="value" id="summaryLoanTenure">5 Years (60 Months)</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="label">Processing Fee</span>
+                                    <span class="value" id="summaryProcessingFee">₹10,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="amortization-schedule">
+                    <h2>Amortization Schedule</h2>
+                    <div class="schedule-actions">
+                        <button id="showAllInstallments" class="btn-secondary">Show All Installments</button>
+                        <button id="exportToExcel" class="btn-secondary">
+                            <i class="fas fa-file-excel"></i> Export to Excel
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="amortizationTable">
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Opening Balance</th>
+                                    <th>EMI</th>
+                                    <th>Principal</th>
+                                    <th>Interest</th>
+                                    <th>Closing Balance</th>
+                                    <th>Interest Till Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="amortizationBody">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="loan-comparison">
+                    <h2>Compare Loan Options</h2>
+                    <div class="comparison-grid">
+                        <div class="comparison-option">
+                            <h3>Option 1</h3>
+                            <div class="input-group">
+                                <label>Loan Amount (₹)</label>
+                                <input type="number" class="form-control compare-loan-amount" value="1000000">
+                            </div>
+                            <div class="input-group">
+                                <label>Interest Rate (% p.a.)</label>
+                                <input type="number" class="form-control compare-interest-rate" value="8.5">
+                            </div>
+                            <div class="input-group">
+                                <label>Tenure (Years)</label>
+                                <input type="number" class="form-control compare-tenure" value="5">
+                            </div>
+                            <div class="comparison-result">
+                                <div>EMI: <span class="compare-emi">₹20,532</span></div>
+                                <div>Total Interest: <span class="compare-total-interest">₹231,920</span></div>
+                            </div>
+                        </div>
+
+                        <div class="comparison-option">
+                            <h3>Option 2</h3>
+                            <div class="input-group">
+                                <label>Loan Amount (₹)</label>
+                                <input type="number" class="form-control compare-loan-amount" value="1000000">
+                            </div>
+                            <div class="input-group">
+                                <label>Interest Rate (% p.a.)</label>
+                                <input type="number" class="form-control compare-interest-rate" value="9">
+                            </div>
+                            <div class="input-group">
+                                <label>Tenure (Years)</label>
+                                <input type="number" class="form-control compare-tenure" value="5">
+                            </div>
+                            <div class="comparison-result">
+                                <div>EMI: <span class="compare-emi">₹20,758</span></div>
+                                <div>Total Interest: <span class="compare-total-interest">₹245,496</span></div>
+                            </div>
+                        </div>
+
+                        <div class="comparison-option">
+                            <h3>Option 3</h3>
+                            <div class="input-group">
+                                <label>Loan Amount (₹)</label>
+                                <input type="number" class="form-control compare-loan-amount" value="1000000">
+                            </div>
+                            <div class="input-group">
+                                <label>Interest Rate (% p.a.)</label>
+                                <input type="number" class="form-control compare-interest-rate" value="8.75">
+                            </div>
+                            <div class="input-group">
+                                <label>Tenure (Years)</label>
+                                <input type="number" class="form-control compare-tenure" value="7">
+                            </div>
+                            <div class="comparison-result">
+                                <div>EMI: <span class="compare-emi">₹15,956</span></div>
+                                <div>Total Interest: <span class="compare-total-interest">₹340,292</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unique-features">
+                    <h2>Why Use Our Loan EMI Calculator?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3>Accurate Calculations</h3>
+                            <p>Get precise EMI calculations using the standard formula used by banks and financial institutions.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Amortization Schedule</h3>
+                            <p>View detailed payment schedule showing principal and interest breakdown for each EMI.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3>Prepayment Analysis</h3>
+                            <p>See how making prepayments can reduce your loan tenure or monthly EMI amount.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h3>Compare Loan Options</h3>
+                            <p>Compare up to 3 different loan scenarios side by side to make an informed decision.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="seo-content">
+                    <h2>How to Use the Loan EMI Calculator</h2>
+                    <p>Our Loan EMI Calculator helps you determine your monthly loan payments based on the loan amount, interest rate, and tenure. Here's how to use it:</p>
+                    
+                    <h3>1. Enter Loan Details</h3>
+                    <p>Input the loan amount you wish to borrow, the annual interest rate offered by the lender, and the loan tenure in years or months.</p>
+                    
+                    <h3>2. Review Results</h3>
+                    <p>Instantly see your monthly EMI amount, total interest payable, and total payment including principal and interest.</p>
+                    
+                    <h3>3. Use Advanced Options</h3>
+                    <p>Click on "Advanced Options" to include processing fees, prepayment amounts, and choose between reducing EMI or tenure for prepayments.</p>
+                    
+                    <h3>4. View Amortization Schedule</h3>
+                    <p>Check the detailed payment schedule showing how much of each payment goes toward principal vs. interest over the life of the loan.</p>
+                    
+                    <h3>5. Compare Loan Options</h3>
+                    <p>Use the comparison tool to evaluate different loan scenarios with varying amounts, interest rates, and tenures.</p>
+                    
+                    <h2>Understanding Loan EMI</h2>
+                    <p>EMI stands for Equated Monthly Installment, which is the fixed payment amount a borrower pays to the lender each month. The EMI consists of both principal and interest components, with the interest being higher in the initial years and reducing over time as the principal gets paid down.</p>
+                    
+                    <h3>Factors Affecting Your EMI</h3>
+                    <ul>
+                        <li><strong>Loan Amount:</strong> Higher loan amounts result in higher EMIs.</li>
+                        <li><strong>Interest Rate:</strong> Higher interest rates increase your EMI and total interest paid.</li>
+                        <li><strong>Loan Tenure:</strong> Longer tenures reduce your EMI but increase total interest paid.</li>
+                        <li><strong>Processing Fees:</strong> One-time charges that affect the effective loan amount.</li>
+                    </ul>
+                    
+                    <h2>Benefits of Using Our Loan EMI Calculator</h2>
+                    <ul>
+                        <li><strong>Financial Planning:</strong> Plan your monthly budget by knowing your exact EMI obligations.</li>
+                        <li><strong>Informed Decisions:</strong> Compare different loan options to choose the most suitable one.</li>
+                        <li><strong>Prepayment Planning:</strong> See how making prepayments can save you money on interest.</li>
+                        <li><strong>Transparent Calculations:</strong> Understand the complete cost of your loan with a detailed breakdown.</li>
+                    </ul>
+                    
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <h3>How is EMI calculated?</h3>
+                        <p>EMI is calculated using the formula: <code>EMI = [P x R x (1+R)^N]/[(1+R)^N-1]</code> where P is the principal loan amount, R is the monthly interest rate (annual rate divided by 12), and N is the number of monthly installments.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>What is the difference between reducing EMI and reducing tenure in prepayment?</h3>
+                        <p>In reducing EMI option, your EMI amount decreases after prepayment while the loan tenure remains the same. In reducing tenure option, your EMI amount stays the same but the loan tenure reduces, helping you close the loan faster.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>How does prepayment affect my loan?</h3>
+                        <p>Prepayment reduces your outstanding principal, which in turn reduces the total interest you pay over the life of the loan. You can choose to either reduce your EMI amount or reduce the loan tenure with the prepayment amount.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>What is an amortization schedule?</h3>
+                        <p>An amortization schedule is a complete table of periodic loan payments, showing the amount of principal and interest that comprises each payment until the loan is paid off. It helps you understand how your loan balance decreases over time.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop solution for all online tools and calculators. Free, fast, and easy to use.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="loan-emi-calculator.html">Loan EMI Calculator</a></li>
+                        <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li>
+                        <li><a href="gst-calculator.html">GST Calculator</a></li>
+                        <li><a href="discount-calculator.html">Discount Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/loan-emi-calculator.js"></script>
+    <script>
+        // Set default date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+            const formattedDate = nextMonth.toISOString().split('T')[0];
+            document.getElementById('emiStartDate').value = formattedDate;
+        });
+    </script>
+</body>
+</html>

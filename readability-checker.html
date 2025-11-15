@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Readability Checker tool. Analyze text readability scores, grade levels, and get suggestions to improve your writing.">
+    <title>Readability Checker - Analyze Text Readability | ToolsifyHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/readability-checker.css">
+    <link rel="canonical" href="https://toolsifyhub.com/readability-checker" />
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1><i class="fas fa-chart-line"></i> Readability Checker</h1>
+            <p>Analyze and improve the readability of your text with our advanced readability checker tool.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="tool-container">
+            <div class="input-section">
+                <div class="toolbar">
+                    <button id="clearBtn" title="Clear Text"><i class="fas fa-eraser"></i> Clear</button>
+                    <button id="pasteBtn" title="Paste Text"><i class="fas fa-paste"></i> Paste</button>
+                    <button id="sampleBtn" title="Load Sample Text"><i class="fas fa-file-alt"></i> Sample</button>
+                    <button id="checkBtn" class="primary"><i class="fas fa-check"></i> Check Readability</button>
+                </div>
+                <textarea id="textInput" placeholder="Paste or type your text here..." rows="12"></textarea>
+                <div class="file-upload">
+                    <label for="fileInput" class="file-upload-label">
+                        <i class="fas fa-upload"></i> Upload Text File
+                        <input type="file" id="fileInput" accept=".txt,.doc,.docx,.pdf">
+                    </label>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection">
+                <div class="score-container">
+                    <div class="score-card">
+                        <h3>Readability Score</h3>
+                        <div class="score" id="readabilityScore">-</div>
+                        <p id="readabilityLevel">-</p>
+                    </div>
+                    <div class="score-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Reading Time:</span>
+                            <span class="detail-value" id="readingTime">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Grade Level:</span>
+                            <span class="detail-value" id="gradeLevel">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Characters:</span>
+                            <span class="detail-value" id="charCount">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Words:</span>
+                            <span class="detail-value" id="wordCount">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Sentences:</span>
+                            <span class="detail-value" id="sentenceCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-container">
+                    <div class="metric">
+                        <h4>Flesch Reading Ease</h4>
+                        <div class="metric-value" id="fleschScore">-</div>
+                        <p class="metric-desc" id="fleschDesc">-</p>
+                    </div>
+                    <div class="metric">
+                        <h4>Flesch-Kincaid Grade</h4>
+                        <div class="metric-value" id="kincaidScore">-</div>
+                        <p class="metric-desc" id="kincaidDesc">-</p>
+                    </div>
+                    <div class="metric">
+                        <h4>Gunning Fog</h4>
+                        <div class="metric-value" id="fogScore">-</div>
+                        <p class="metric-desc" id="fogDesc">-</p>
+                    </div>
+                    <div class="metric">
+                        <h4>SMOG Index</h4>
+                        <div class="metric-value" id="smogScore">-</div>
+                        <p class="metric-desc" id="smogDesc">-</p>
+                    </div>
+                </div>
+
+                <div class="suggestions-section">
+                    <h3><i class="fas fa-lightbulb"></i> Suggestions to Improve Readability</h3>
+                    <ul id="suggestionsList">
+                        <li>Enter your text and click "Check Readability" to get suggestions.</li>
+                    </ul>
+                </div>
+
+                <div class="keyword-analysis">
+                    <h3><i class="fas fa-key"></i> Keyword Analysis</h3>
+                    <div class="keywords-container" id="keywordsContainer">
+                        <p>Keywords will appear here after analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seo-section">
+            <h2>Why Use Our Readability Checker?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Instant Analysis</h3>
+                    <p>Get comprehensive readability scores and metrics in seconds with our advanced algorithms.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>Multiple Metrics</h3>
+                    <p>Analyze text using Flesch-Kincaid, Gunning Fog, SMOG, and other established readability formulas.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-user-edit"></i>
+                    <h3>Actionable Suggestions</h3>
+                    <p>Receive specific recommendations to improve your text's readability and engagement.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile-Friendly</h3>
+                    <p>Check readability on any device, anywhere, without installing any software.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <h3>What is a good readability score?</h3>
+                <p>A good readability score depends on your target audience. For general web content, aim for a Flesch Reading Ease score of 60-80, which corresponds to 7th-8th grade reading level. For academic or technical content, slightly lower scores may be appropriate.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How can I improve my text's readability?</h3>
+                <p>To improve readability: use shorter sentences (15-20 words), prefer simple words over complex ones, use active voice, break up long paragraphs, and use bullet points or numbered lists when appropriate.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is my text analyzed or stored on your servers?</h3>
+                <p>No, all text analysis happens directly in your browser. Your text is never sent to our servers, ensuring complete privacy and security.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 ToolsifyHub - Free Online Tools for Everyone</p>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-service.html">Terms of Service</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/readability-checker.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online JPG to PNG converter. Convert your images from JPG to PNG format with high quality, transparent background support, and batch processing.">
+    <meta name="keywords" content="jpg to png, convert jpg to png, image converter, jpg converter, png converter, transparent background">
+    <title>JPG to PNG Converter | High-Quality Image Conversion | ToolsifyHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/jpg-to-png-converter.css">
+    <link rel="canonical" href="https://toolsifyhub.com/jpg-to-png-converter" />
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">ToolsifyHub</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="all-tools.html">All Tools</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="converter-section">
+            <div class="container">
+                <h1>JPG to PNG Converter</h1>
+                <p class="subtitle">Convert your JPG images to PNG format with high quality and transparency support</p>
+                
+                <div class="converter-box" id="dropZone">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drag & Drop JPG files here</h3>
+                        <p>or</p>
+                        <label for="fileInput" class="btn btn-primary">Select Files</label>
+                        <input type="file" id="fileInput" accept=".jpg,.jpeg,.jfif,.jpe" multiple style="display: none;">
+                    </div>
+                    
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <div class="preview-header">
+                            <h3>Selected Files</h3>
+                            <button id="clearAllBtn" class="btn btn-text">Clear All</button>
+                        </div>
+                        <div class="preview-list" id="previewList"></div>
+                        
+                        <div class="conversion-options">
+                            <div class="option">
+                                <label for="qualityRange">Quality: <span id="qualityValue">85</span>%</label>
+                                <input type="range" id="qualityRange" min="1" max="100" value="85">
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="transparentBg" checked>
+                                <label for="transparentBg">Transparent Background (if possible)</label>
+                            </div>
+                        </div>
+                        
+                        <button id="convertBtn" class="btn btn-primary btn-convert">
+                            <i class="fas fa-sync-alt"></i> Convert to PNG
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="download-section" id="downloadSection" style="display: none;">
+                    <h3>Converted Files</h3>
+                    <div class="download-list" id="downloadList"></div>
+                    <button id="downloadAllBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download All
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2>About JPG to PNG Conversion</h2>
+                <p>Our JPG to PNG converter allows you to easily convert your JPG images to PNG format while maintaining high quality. PNG format supports lossless compression and transparency, making it ideal for web graphics, logos, and images that require transparent backgrounds.</p>
+                
+                <h3>Why Convert JPG to PNG?</h3>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-images"></i>
+                        <h4>Transparency Support</h4>
+                        <p>PNG supports alpha channel transparency, allowing for smooth edges and transparent backgrounds.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-compress"></i>
+                        <h4>Lossless Compression</h4>
+                        <p>PNG uses lossless compression, meaning no quality is lost when saving the image multiple times.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-file-image"></i>
+                        <h4>High Quality</h4>
+                        <p>Ideal for images that require high quality and sharp details, like logos and graphics.</p>
+                    </div>
+                </div>
+                
+                <div class="faq">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Is this JPG to PNG converter free to use?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, our JPG to PNG converter is completely free to use with no hidden charges or watermarks.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>How do I convert multiple JPG files to PNG at once?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Simply select multiple files or drag and drop them into the upload area. You can convert them all at once with the same settings.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Are my uploaded images secure?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, all file processing happens directly in your browser. Your images are never uploaded to our servers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolsifyHub</h3>
+                    <p>Your one-stop solution for all online tools and utilities. Free, fast, and easy to use.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="jpg-to-png-converter.html">JPG to PNG Converter</a></li>
+                        <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+                        <li><a href="unit-converter.html">Unit Converter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolsifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jpg-to-png-converter.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Toggle answer
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+                
+                // Toggle icon
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+                
+                // Close other open answers
+                document.querySelectorAll('.faq-question').forEach(q => {
+                    if (q !== question) {
+                        q.nextElementSibling.style.display = 'none';
+                        q.querySelector('i').classList.remove('fa-chevron-up');
+                        q.querySelector('i').classList.add('fa-chevron-down');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

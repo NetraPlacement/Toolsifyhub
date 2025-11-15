@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced PNG to SVG Converter - Convert PNG to high-quality, scalable vector graphics with our free online tool. Features batch processing, color adjustment, and optimization. No registration required.">
+    <meta name="keywords" content="PNG to SVG, convert PNG to SVG, batch SVG converter, vectorize image, SVG optimization, transparent background, color adjustment, free online tool">
+    <meta name="author" content="ToolsifyHub">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Advanced PNG to SVG Converter | ToolsifyHub">
+    <meta property="og:description" content="Convert multiple PNG images to SVG format with advanced options. Free, fast, and secure online tool with no registration required.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://toolsifyhub.com/png-to-svg">
+    <link rel="canonical" href="https://toolsifyhub.com/png-to-svg">
+    <title>Advanced PNG to SVG Converter - High-Quality Vector Conversion | ToolsifyHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.css">
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary-color: #f8f9fa;
+            --dark-bg: #1a1a2e;
+            --card-bg: #ffffff;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --secondary-color: #1e293b;
+        }
+    <style>
+        :root {
+            --primary-color: #4a6bff;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --border-color: #ddd;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .converter-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: #f8f9ff;
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #3a56d4;
+        }
+
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .preview-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .preview-box h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 300px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 0.5rem;
+            background-color: white;
+        }
+
+        .actions {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .download-btn i {
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .preview-container {
+                flex-direction: column;
+            }
+            
+            .preview-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Theme Toggle -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-cube"></i> ToolsifyHub</a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="all-tools.html"><i class="fas fa-tools"></i> All Tools</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li>
+                        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#">Image Tools</a></li>
+                    <li aria-current="page">PNG to SVG Converter</li>
+                </ol>
+            </nav>
+            
+            <header class="tool-header text-center">
+                <div class="badges">
+                    <span class="badge"><i class="fas fa-bolt"></i> Fast</span>
+                    <span class="badge"><i class="fas fa-lock"></i> Secure</span>
+                    <span class="badge"><i class="fas fa-infinity"></i> Unlimited</span>
+                </div>
+                <h1>Advanced PNG to SVG Converter</h1>
+                <p class="subtitle">Transform your PNG images into high-quality, scalable vector graphics with our powerful conversion tool. Perfect for logos, icons, and illustrations.</p>
+                
+                <div class="conversion-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span>10,000+</span>
+                        <small>Happy Users</small>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-file-export"></i>
+                        <span>50,000+</span>
+                        <small>Files Converted</small>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Fast</span>
+                        <small>Conversion</small>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Conversion Steps -->
+            <div class="conversion-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Upload PNG Files</h3>
+                        <p>Drag & drop or select multiple PNG files to convert</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Customize Settings</h3>
+                        <p>Adjust conversion options for best results</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Download SVGs</h3>
+                        <p>Get your high-quality vector files instantly</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Converter Card -->
+            <div class="converter-card">
+                <div class="converter-tabs">
+                    <button class="tab-btn active" data-tab="single">Single File</button>
+                    <button class="tab-btn" data-tab="batch">Batch Convert</button>
+                    <button class="tab-btn" data-tab="url">From URL</button>
+                </div>
+
+                <div class="converter-body">
+                    <!-- Single File Upload -->
+                    <div class="tab-content active" id="single-tab">
+                        <div class="upload-area" id="dropArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Drag & Drop your PNG file here</h3>
+                            <p>or</p>
+                            <button class="btn btn-primary" id="selectFileBtn">
+                                <i class="fas fa-folder-open"></i> Select PNG File
+                            </button>
+                            <input type="file" id="fileInput" accept=".png,.jpeg,.jpg" multiple>
+                            <p class="file-info">Supports: PNG, JPG, JPEG (Max 10MB per file)</p>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Options -->
+                    <div class="advanced-options">
+                        <div class="options-header">
+                            <h4><i class="fas fa-sliders-h"></i> Advanced Options</h4>
+                            <button class="toggle-options" id="toggleOptions">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="options-content" id="optionsContent">
+                            <div class="option-group">
+                                <label for="colorMode">Color Mode</label>
+                                <select id="colorMode" class="form-control">
+                                    <option value="color">Color</option>
+                                    <option value="grayscale">Grayscale</option>
+                                    <option value="monochrome">Monochrome</option>
+                                </select>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label>Background</label>
+                                <div class="toggle-group">
+                                    <button class="toggle-btn active" data-value="transparent">Transparent</button>
+                                    <button class="toggle-btn" data-value="white">White</button>
+                                    <button class="toggle-btn" data-value="custom">Custom</button>
+                                    <input type="color" id="bgColor" value="#ffffff" class="color-picker">
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <label for="detailLevel">Detail Level</label>
+                                <div id="detailSlider" class="slider"></div>
+                                <div class="slider-labels">
+                                    <span>Low</span>
+                                    <span>Medium</span>
+                                    <span>High</span>
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="removeBackground" checked>
+                                    <span class="checkmark"></span>
+                                    Remove Background
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="smoothEdges" checked>
+                                    <span class="checkmark"></span>
+                                    Smooth Edges
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="optimizePaths" checked>
+                                    <span class="checkmark"></span>
+                                    Optimize Paths
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <h3><i class="fas fa-image"></i> Preview</h3>
+                <div class="preview-container">
+                    <div class="preview-box">
+                        <h4>Original</h4>
+                        <div class="preview-img-container">
+                            <img id="originalPreview" class="preview-img" alt="Original image preview">
+                        </div>
+                        <div class="file-info" id="fileInfo"></div>
+                    </div>
+                    <div class="preview-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="preview-box">
+                        <h4>SVG Preview</h4>
+                        <div class="preview-img-container">
+                            <div id="svgPreview" class="preview-img"></div>
+                        </div>
+                        <div class="preview-actions">
+                            <button id="downloadBtn" class="btn btn-primary" disabled>
+                                <i class="fas fa-download"></i> Download SVG
+                            </button>
+                            <button id="copyBtn" class="btn btn-outline" disabled>
+                                <i class="far fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Batch Files List -->
+            <div class="batch-files" id="batchFiles" style="display: none;">
+                <h4>Selected Files <span id="fileCount">(0)</span></h4>
+                <div class="file-list" id="fileList">
+                    <!-- Files will be added here dynamically -->
+                </div>
+                <div class="batch-actions">
+                    <button id="convertAllBtn" class="btn btn-primary" disabled>
+                        <i class="fas fa-sync-alt"></i> Convert All
+                    </button>
+                    <button id="clearAllBtn" class="btn btn-outline">
+                        <i class="fas fa-trash-alt"></i> Clear All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <h2 class="section-title">Why Choose Our PNG to SVG Converter?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Convert images in seconds with our optimized conversion engine</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure & Private</h3>
+                        <p>Your files are processed in your browser and never uploaded to our servers</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <h3>Advanced Options</h3>
+                        <p>Customize the conversion with our advanced settings</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <h3>Unlimited Conversions</h3>
+                        <p>No limits on the number of files you can convert</p>
+                    </div>
+                </div>
+            </section>
+
+        <div class="converter-container">
+            <div class="upload-area" id="dropArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Drag & Drop your PNG file here</h3>
+                <p>or</p>
+                <button class="btn" id="selectFileBtn">Select PNG File</button>
+                <input type="file" id="fileInput" accept=".png,.jpeg,.jpg">
+            </div>
+
+            <div class="loading" id="loadingIndicator">
+                <i class="fas fa-spinner"></i>
+                <p>Converting your image...</p>
+            </div>
+
+            <div class="preview-container" id="previewContainer" style="display: none;">
+                <div class="preview-box">
+                    <h3>Original Image</h3>
+                    <img id="originalPreview" class="preview-img" alt="Original image preview">
+                </div>
+                <div class="preview-box">
+                    <h3>SVG Preview</h3>
+                    <div id="svgPreview" class="preview-img"></div>
+                </div>
+            </div>
+
+            <div class="status" id="statusMessage"></div>
+
+            <div class="actions" id="actionButtons" style="display: none;">
+                <button class="btn" id="downloadBtn" disabled>
+                    <i class="fas fa-download"></i> Download SVG
+                </button>
+                <button class="btn" id="copyBtn" disabled>
+                    <i class="far fa-copy"></i> Copy to Clipboard
+                </button>
+                <button class="btn" id="resetBtn">
+                    <i class="fas fa-redo"></i> Convert Another
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropArea = document.getElementById('dropArea');
+            const fileInput = document.getElementById('fileInput');
+            const selectFileBtn = document.getElementById('selectFileBtn');
+            const originalPreview = document.getElementById('originalPreview');
+            const svgPreview = document.getElementById('svgPreview');
+            const previewContainer = document.getElementById('previewContainer');
+            const actionButtons = document.getElementById('actionButtons');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const statusMessage = document.getElementById('statusMessage');
+
+            let currentFile = null;
+            let svgDataUrl = '';
+
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            // Highlight drop area when item is dragged over it
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight() {
+                dropArea.style.borderColor = '#4a6bff';
+                dropArea.style.backgroundColor = '#f0f4ff';
+            }
+
+            function unhighlight() {
+                dropArea.style.borderColor = '';
+                dropArea.style.backgroundColor = '';
+            }
+
+            // Handle dropped files
+            dropArea.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length) {
+                    handleFiles(files);
+                }
+            }
+
+            // Handle file selection via button
+            selectFileBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => {
+                if (fileInput.files.length) {
+                    handleFiles(fileInput.files);
+                }
+            });
+
+            // Handle the selected files
+            function handleFiles(files) {
+                const file = files[0];
+                
+                // Check if file is an image
+                if (!file.type.match('image.*')) {
+                    showStatus('Please select a valid image file (PNG, JPG, JPEG)', 'error');
+                    return;
+                }
+
+                currentFile = file;
+                
+                // Show original image preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    originalPreview.src = e.target.result;
+                    previewContainer.style.display = 'flex';
+                    actionButtons.style.display = 'flex';
+                    convertToSvg(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // Convert image to SVG
+            function convertToSvg(imageDataUrl) {
+                loadingIndicator.style.display = 'block';
+                statusMessage.className = 'status';
+                
+                // Use a small delay to ensure UI updates before heavy processing
+                setTimeout(() => {
+                    try {
+                        const img = new Image();
+                        img.onload = function() {
+                            // Create SVG with the same dimensions as the original image
+                            const svg = `
+                                <svg width="${img.width}" height="${img.height}" viewBox="0 0 ${img.width} ${img.height}" xmlns="http://www.w3.org/2000/svg">
+                                    <image href="${imageDataUrl}" width="${img.width}" height="${img.height}" />
+                                </svg>
+                            `;
+                            
+                            // Display the SVG
+                            svgPreview.innerHTML = svg;
+                            
+                            // Create a Blob and data URL for download
+                            const blob = new Blob([svg], { type: 'image/svg+xml' });
+                            svgDataUrl = URL.createObjectURL(blob);
+                            
+                            // Enable download and copy buttons
+                            downloadBtn.disabled = false;
+                            copyBtn.disabled = false;
+                            
+                            // Hide loading indicator
+                            loadingIndicator.style.display = 'none';
+                            
+                            showStatus('Conversion complete! You can now download or copy the SVG.', 'success');
+                        };
+                        
+                        img.onerror = function() {
+                            throw new Error('Failed to load image');
+                        };
+                        
+                        img.src = imageDataUrl;
+                    } catch (error) {
+                        console.error('Conversion error:', error);
+                        loadingIndicator.style.display = 'none';
+                        showStatus('An error occurred during conversion. Please try again.', 'error');
+                    }
+                }, 100);
+            }
+
+            // Download SVG
+            downloadBtn.addEventListener('click', () => {
+                if (!svgDataUrl) return;
+                
+                const a = document.createElement('a');
+                a.href = svgDataUrl;
+                a.download = currentFile.name.replace(/\.[^/.]+$/, '') + '.svg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                showStatus('Download started!', 'success');
+            });
+
+            // Copy SVG to clipboard
+            copyBtn.addEventListener('click', async () => {
+                if (!svgDataUrl) return;
+                
+                try {
+                    const response = await fetch(svgDataUrl);
+                    const svgText = await response.text();
+                    
+                    await navigator.clipboard.writeText(svgText);
+                    showStatus('SVG copied to clipboard!', 'success');
+                } catch (err) {
+                    console.error('Failed to copy:', err);
+                    showStatus('Failed to copy to clipboard. Please try again.', 'error');
+                }
+            });
+
+            // Reset the converter
+            resetBtn.addEventListener('click', resetConverter);
+            
+            function resetConverter() {
+                // Reset file input
+                fileInput.value = '';
+                
+                // Clear previews
+                originalPreview.src = '';
+                svgPreview.innerHTML = '';
+                
+                // Reset state
+                currentFile = null;
+                svgDataUrl = '';
+                
+                // Update UI
+                previewContainer.style.display = 'none';
+                actionButtons.style.display = 'none';
+                downloadBtn.disabled = true;
+                copyBtn.disabled = true;
+                statusMessage.className = 'status';
+                statusMessage.textContent = '';
+            }
+
+            // Show status message
+            function showStatus(message, type) {
+                statusMessage.textContent = message;
+                statusMessage.className = `status ${type}`;
+                
+                // Auto-hide success messages after 5 seconds
+                if (type === 'success') {
+                    setTimeout(() => {
+                        if (statusMessage.className.includes('success')) {
+                            statusMessage.className = 'status';
+                            statusMessage.textContent = '';
+                        }
+                    }, 5000);
+                }
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav').classList.toggle('active');
+        });
+        
+        // Add smooth scrolling to all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

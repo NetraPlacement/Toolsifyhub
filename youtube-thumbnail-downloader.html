@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download high-quality YouTube thumbnails in different resolutions. Get thumbnails in maxres, hq, mq, and sd quality for free.">
+    <meta name="keywords" content="youtube thumbnail downloader, download youtube thumbnails, youtube thumbnail grabber, get youtube thumbnail, youtube thumbnail extractor">
+    <title>YouTube Thumbnail Downloader - Get High-Quality Thumbnails | ToolifyHub</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.toolsifyhub.com/youtube-thumbnail-downloader.html" />
+    <meta property="og:title" content="YouTube Thumbnail Downloader - Get High-Quality Thumbnails | ToolifyHub">
+    <meta property="og:description" content="Download YouTube video thumbnails in different resolutions including maxres, hq, mq, and sd quality. Free and easy to use.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/youtube-thumbnail-downloader.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/youtube-thumbnail-downloader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">Video Tools</a></li>
+                    <li><a href="#">PDF Tools</a></li>
+                    <li><a href="#">Student Tools</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="youtube-thumbnail-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>YouTube Thumbnail Downloader</h1>
+                <p class="subtitle">Download high-quality thumbnails from any YouTube video in multiple resolutions</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="#">Video Tools</a> &gt; <span>YouTube Thumbnail Downloader</span>
+                </div>
+            </div>
+
+            <!-- Thumbnail Downloader Tool -->
+            <section class="thumbnail-downloader">
+                <div class="input-group">
+                    <input type="text" id="youtubeUrl" placeholder="Paste YouTube video URL here...">
+                    <button id="getThumbnailsBtn" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Get Thumbnails
+                    </button>
+                </div>
+                
+                <!-- Video Information (will be populated by JavaScript) -->
+                <div id="videoInfo" class="video-info-container" style="display: none;"></div>
+                
+                <!-- Custom Filename -->
+                <div class="custom-filename-container" style="display: none;" id="customFilenameContainer">
+                    <label for="customFilename">Custom Filename (optional):</label>
+                    <div class="custom-filename-input">
+                        <input type="text" id="customFilename" placeholder="my_thumbnail">
+                        <small class="text-muted">Leave blank to use default naming</small>
+                    </div>
+                </div>
+                
+                <div class="options-panel">
+                    <div class="option-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="selectAll" checked>
+                            <span class="checkmark"></span>
+                            Select All
+                        </label>
+                    </div>
+                    
+                    <div class="thumbnail-options">
+                        <div class="option-item">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="maxres" value="maxresdefault" checked>
+                                <span class="checkmark"></span>
+                                Max Resolution (1280x720)
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="hq" value="hqdefault" checked>
+                                <span class="checkmark"></span>
+                                High Quality (480x360)
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="mq" value="mqdefault" checked>
+                                <span class="checkmark"></span>
+                                Medium Quality (320x180)
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="sd" value="sddefault" checked>
+                                <span class="checkmark"></span>
+                                Standard Definition (640x480)
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="default" value="default" checked>
+                                Default (120x90)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons" id="actionButtons" style="display: none;">
+                    <button id="downloadAllBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download Selected as ZIP
+                    </button>
+                    <button id="copyAllBtn" class="btn btn-secondary">
+                        <i class="far fa-copy"></i> Copy All Links
+                    </button>
+                </div>
+                </div>
+              <!-- Results will be displayed here -->
+            <div id="resultContainer" class="result-container" style="display: none;">
+                <div class="section-header">
+                    <h3>Available thumbnails</h3>
+                    <div class="theme-toggle-container">
+                        <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="thumbnailsGrid" class="thumbnails-grid">
+                    <!-- thumbnails will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Video Information -->
+            <div class="video-info" id="videoInfoContainer">
+                <h3>Video Information</h3>
+                <div id="videoInfo" class="video-info-container">
+                    <!-- video information will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Recent Videos -->
+            <div class="recent-videos" id="recentVideos">
+                <h3>Recent Videos</h3>
+                <div id="recentVideosList" class="recent-videos-list">
+                    <!-- Recent videos will be inserted here by JavaScript -->
+                </div>
+            </div>
+                
+                <div id="errorContainer" class="error-container"></div>
+            </section>
+
+            <!-- How It Works -->
+{{ ... }}
+            <section class="how-it-works">
+                <h2>How to Download YouTube Thumbnails</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Paste YouTube URL</h3>
+                            <p>Copy and paste the YouTube video URL into the input field above</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Select Thumbnails</h3>
+                            <p>Choose which thumbnail resolutions you want to download</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Download or Copy</h3>
+                            <p>Download the thumbnails or copy their direct links</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section class="features-section">
+                <h2>Why Use Our YouTube Thumbnail Downloader?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Fast & Easy</h3>
+                        <p>Get thumbnails in seconds with just a few clicks. No registration required.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <h3>Multiple Resolutions</h3>
+                        <p>Download thumbnails in various resolutions including maxres, hq, mq, and sd.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Privacy Focused</h3>
+                        <p>We don't store your data. All processing happens in your browser.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Works Everywhere</h3>
+                        <p>Use our tool on any device - desktop, tablet, or mobile phone.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is it free to download YouTube thumbnails?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, our YouTube Thumbnail Downloader is completely free to use. You can download as many thumbnails as you want without any limitations.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>What resolutions are available for download?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can download thumbnails in the following resolutions:
+                                <ul>
+                                    <li>Maximum Resolution (maxresdefault) - 1280x720</li>
+                                    <li>High Quality (hqdefault) - 480x360</li>
+                                    <li>Medium Quality (mqdefault) - 320x180</li>
+                                    <li>Standard Definition (sddefault) - 640x480</li>
+                                    <li>Default (default) - 120x90</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Can I download thumbnails from private videos?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No, our tool can only download thumbnails from publicly available YouTube videos. Private or unlisted videos require authentication.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Do you store the thumbnails I download?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No, we don't store any thumbnails or video information. All processing happens directly in your browser, ensuring your privacy.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools to make your work easier and more productive.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="merge-pdf.html">Merge PDF</a></li>
+                        <li><a href="split-pdf.html">Split PDF</a></li>
+                        <li><a href="compress-pdf.html">Compress PDF</a></li>
+                        <li><a href="pdf-to-word.html">PDF to Word</a></li>
+                        <li><a href="youtube-thumbnail-downloader.html">YouTube Thumbnail Downloader</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JSZip for ZIP functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/youtube-thumbnail-downloader.js"></script>
+    
+    <!-- Initialize the YouTube Thumbnail Downloader -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize the YouTube Thumbnail Downloader
+            const thumbnailDownloader = new YouTubeThumbnailDownloader();
+            
+            // Show/hide custom filename input when thumbnails are loaded
+            const resultContainer = document.getElementById('resultContainer');
+            const customFilenameContainer = document.getElementById('customFilenameContainer');
+            
+            const observer = new MutationObserver((mutations) => {
+                const isVisible = resultContainer.style.display !== 'none';
+                customFilenameContainer.style.display = isVisible ? 'block' : 'none';
+            });
+            
+            observer.observe(resultContainer, { 
+                attributes: true, 
+                attributeFilter: ['style'] 
+            });
+        });
+    </script>
+    <script>
+        // FAQ Accordion
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-question');
+            faqItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const parent = item.parentNode;
+                    parent.classList.toggle('active');
+                    
+                    // Close other open FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.parentNode.classList.contains('active')) {
+                            otherItem.parentNode.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('.nav');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                    mobileMenuBtn.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Tag Generator - Create SEO-Optimized Meta Tags | ToolsifyHub</title>
+    <meta name="description" content="Free online Meta Tag Generator to create SEO-optimized meta tags for your website. Generate Open Graph, Twitter Cards, and standard meta tags easily.">
+    <meta name="keywords" content="meta tag generator, seo meta tags, open graph tags, twitter cards, meta description, html meta tags, seo tool">
+    <link rel="canonical" href="https://toolsifyhub.com/meta-tag-generator.html">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .meta-form {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        
+        .form-section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .preview-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px dashed #ccc;
+        }
+        
+        .preview-section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .preview-box {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 15px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-copy {
+            background: #2ecc71;
+            margin-left: 10px;
+        }
+        
+        .btn-copy:hover {
+            background: #27ae60;
+        }
+        
+        .btn-reset {
+            background: #e74c3c;
+            margin-left: 10px;
+        }
+        
+        .btn-reset:hover {
+            background: #c0392b;
+        }
+        
+        .tab-container {
+            margin-bottom: 20px;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: #f1f1f1;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+            border-radius: 6px 6px 0 0;
+            margin-right: 5px;
+        }
+        
+        .tab-btn.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tool-tip {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .toggle-advanced {
+            color: #3498db;
+            cursor: pointer;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .advanced-options {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f7ff;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .form-section {
+                padding: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .btn-copy, .btn-reset {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">ToolsifyHub</a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1>Meta Tag Generator</h1>
+            <p class="subtitle">Create SEO-optimized meta tags for your website with our free online tool. Generate standard meta tags, Open Graph tags, and Twitter Cards in seconds.</p>
+            
+            <div class="meta-form">
+                <div class="form-section">
+                    <h3>Basic Information</h3>
+                    <div class="form-group">
+                        <label for="page-title">Page Title *</label>
+                        <input type="text" id="page-title" class="form-control" placeholder="e.g., My Awesome Web Page">
+                        <div class="tool-tip">The title of your webpage (50-60 characters recommended)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="meta-description">Meta Description *</label>
+                        <textarea id="meta-description" class="form-control" rows="3" placeholder="A brief and compelling description of your page content (150-160 characters recommended)"></textarea>
+                        <div class="tool-tip">This appears in search results below your page title</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="keywords">Keywords (optional)</label>
+                        <input type="text" id="keywords" class="form-control" placeholder="e.g., meta tag generator, seo, html meta tags">
+                        <div class="tool-tip">Separate keywords with commas</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="canonical-url">Canonical URL</label>
+                        <input type="url" id="canonical-url" class="form-control" placeholder="https://example.com/page">
+                        <div class="tool-tip">The preferred URL for this page (prevents duplicate content issues)</div>
+                    </div>
+                    
+                    <a href="#" class="toggle-advanced" id="toggle-basic-advanced">+ Show advanced options</a>
+                    <div class="advanced-options" id="basic-advanced">
+                        <div class="form-group">
+                            <label for="author">Author</label>
+                            <input type="text" id="author" class="form-control" placeholder="Author's name">
+                        </div>
+                        <div class="form-group">
+                            <label for="robots">Robots Meta Tag</label>
+                            <select id="robots" class="form-control">
+                                <option value="index, follow">Index, Follow</option>
+                                <option value="noindex, nofollow">No Index, No Follow</option>
+                                <option value="index, nofollow">Index, No Follow</option>
+                                <option value="noindex, follow">No Index, Follow</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="content-language">Content Language</label>
+                            <input type="text" id="content-language" class="form-control" placeholder="en">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>Open Graph / Social Media</h3>
+                    <div class="form-group">
+                        <label for="og-type">Content Type</label>
+                        <select id="og-type" class="form-control">
+                            <option value="website">Website</option>
+                            <option value="article">Article</option>
+                            <option value="book">Book</option>
+                            <option value="profile">Profile</option>
+                            <option value="music.song">Music - Song</option>
+                            <option value="music.album">Music - Album</option>
+                            <option value="video.movie">Video - Movie</option>
+                            <option value="video.episode">Video - Episode</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="og-image">Image URL</label>
+                        <input type="url" id="og-image" class="form-control" placeholder="https://example.com/image.jpg">
+                        <div class="tool-tip">Recommended size: 1200×630 pixels (1.91:1 ratio)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="og-url">URL</label>
+                        <input type="url" id="og-url" class="form-control" placeholder="https://example.com/page">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="og-site-name">Site Name</label>
+                        <input type="text" id="og-site-name" class="form-control" placeholder="My Website">
+                    </div>
+                    
+                    <a href="#" class="toggle-advanced" id="toggle-og-advanced">+ Show Open Graph advanced options</a>
+                    <div class="advanced-options" id="og-advanced">
+                        <div class="form-group">
+                            <label for="og-audio">Audio URL</label>
+                            <input type="url" id="og-audio" class="form-control" placeholder="https://example.com/audio.mp3">
+                        </div>
+                        <div class="form-group">
+                            <label for="og-video">Video URL</label>
+                            <input type="url" id="og-video" class="form-control" placeholder="https://example.com/video.mp4">
+                        </div>
+                        <div class="form-group">
+                            <label for="og-locale">Locale</label>
+                            <input type="text" id="og-locale" class="form-control" placeholder="en_US">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>Twitter Card</h3>
+                    <div class="form-group">
+                        <label for="twitter-card">Card Type</label>
+                        <select id="twitter-card" class="form-control">
+                            <option value="summary">Summary</option>
+                            <option value="summary_large_image">Summary with Large Image</option>
+                            <option value="app">App</option>
+                            <option value="player">Player</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="twitter-site">Twitter @username</label>
+                        <input type="text" id="twitter-site" class="form-control" placeholder="@username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="twitter-creator">Content Creator @username</label>
+                        <input type="text" id="twitter-creator" class="form-control" placeholder="@creator">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="twitter-image">Twitter Image URL</label>
+                        <input type="url" id="twitter-image" class="form-control" placeholder="https://example.com/twitter-image.jpg">
+                        <div class="tool-tip">Recommended size: 1200×628 pixels (2:1 ratio)</div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="generate-btn" class="btn">Generate Meta Tags</button>
+                    <button id="reset-btn" class="btn btn-reset">Reset Form</button>
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h3>Generated Meta Tags</h3>
+                <p>Copy and paste these meta tags into the &lt;head&gt; section of your HTML document.</p>
+                
+                <div class="tab-container">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="all-tags">All Tags</button>
+                        <button class="tab-btn" data-tab="standard-tags">Standard</button>
+                        <button class="tab-btn" data-tab="og-tags">Open Graph</button>
+                        <button class="tab-btn" data-tab="twitter-tags">Twitter</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="all-tags">
+                        <div class="preview-box" id="all-tags-preview">
+                            <!-- Generated meta tags will appear here -->
+                            <p class="placeholder-text">Your meta tags will appear here after generation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="standard-tags">
+                        <div class="preview-box" id="standard-tags-preview">
+                            <!-- Standard meta tags will appear here -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="og-tags">
+                        <div class="preview-box" id="og-tags-preview">
+                            <!-- Open Graph meta tags will appear here -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="twitter-tags">
+                        <div class="preview-box" id="twitter-tags-preview">
+                            <!-- Twitter Card meta tags will appear here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions" style="margin-top: 20px;">
+                    <button id="copy-all-btn" class="btn btn-copy">
+                        <i class="fas fa-copy"></i> Copy All Tags
+                    </button>
+                </div>
+            </div>
+            
+            <div class="info-section" style="margin-top: 40px;">
+                <h2>About Meta Tags</h2>
+                <p>Meta tags are snippets of text that describe a page's content; they don't appear on the page itself, but only in the page's HTML code. Search engines use these tags to understand what your web page is about.</p>
+                
+                <h3>Why Are Meta Tags Important?</h3>
+                <ul>
+                    <li><strong>Improved SEO:</strong> Search engines use meta tags to understand your content and rank it appropriately.</li>
+                    <li><strong>Better Click-Through Rates:</strong> Well-written meta descriptions can improve your click-through rates from search results.</li>
+                    <li><strong>Social Sharing:</strong> Open Graph and Twitter Card tags control how your content appears when shared on social media.</li>
+                    <li><strong>Content Indexing:</strong> Meta tags help search engines understand how to index and display your content.</li>
+                </ul>
+                
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Keep your title tag under 60 characters.</li>
+                    <li>Write a compelling meta description between 150-160 characters.</li>
+                    <li>Use relevant keywords naturally in your title and description.</li>
+                    <li>Ensure each page has unique meta tags.</li>
+                    <li>Use Open Graph tags for better social media sharing.</li>
+                    <li>Implement Twitter Card tags for optimal display on Twitter.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>ToolsifyHub</h3>
+                    <p>Free online tools to make your life easier. No installation required. Use our tools anytime, anywhere.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ToolsifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle advanced options
+            const toggleBasicAdvanced = document.getElementById('toggle-basic-advanced');
+            const basicAdvanced = document.getElementById('basic-advanced');
+            const toggleOgAdvanced = document.getElementById('toggle-og-advanced');
+            const ogAdvanced = document.getElementById('og-advanced');
+            
+            // Toggle basic advanced options
+            if (toggleBasicAdvanced) {
+                toggleBasicAdvanced.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    basicAdvanced.style.display = basicAdvanced.style.display === 'block' ? 'none' : 'block';
+                    this.textContent = basicAdvanced.style.display === 'block' ? '- Hide advanced options' : '+ Show advanced options';
+                });
+            }
+            
+            // Toggle Open Graph advanced options
+            if (toggleOgAdvanced) {
+                toggleOgAdvanced.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    ogAdvanced.style.display = ogAdvanced.style.display === 'block' ? 'none' : 'block';
+                    this.textContent = ogAdvanced.style.display === 'block' ? '- Hide advanced options' : '+ Show advanced options';
+                });
+            }
+            
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and contents
+                    tabBtns.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // If the tab has content that needs to be generated, do it
+                    if (tabId === 'all-tags') {
+                        generateAllTags();
+                    } else if (tabId === 'standard-tags') {
+                        generateStandardTags();
+                    } else if (tabId === 'og-tags') {
+                        generateOgTags();
+                    } else if (tabId === 'twitter-tags') {
+                        generateTwitterTags();
+                    }
+                });
+            });
+            
+            // Generate meta tags
+            const generateBtn = document.getElementById('generate-btn');
+            if (generateBtn) {
+                generateBtn.addEventListener('click', generateAllTags);
+            }
+            
+            // Reset form
+            const resetBtn = document.getElementById('reset-btn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', resetForm);
+            }
+            
+            // Copy to clipboard
+            const copyAllBtn = document.getElementById('copy-all-btn');
+            if (copyAllBtn) {
+                copyAllBtn.addEventListener('click', copyToClipboard);
+            }
+            
+            // Auto-fill URL fields if empty
+            const urlInputs = document.querySelectorAll('input[type="url"]');
+            const canonicalUrl = document.getElementById('canonical-url');
+            
+            if (canonicalUrl) {
+                canonicalUrl.addEventListener('blur', function() {
+                    const url = this.value.trim();
+                    if (url) {
+                        const ogUrl = document.getElementById('og-url');
+                        if (ogUrl && !ogUrl.value) {
+                            ogUrl.value = url;
+                        }
+                    }
+                });
+            }
+            
+            // Auto-fill title fields
+            const pageTitle = document.getElementById('page-title');
+            if (pageTitle) {
+                pageTitle.addEventListener('blur', function() {
+                    const title = this.value.trim();
+                    if (title) {
+                        const ogTitle = document.getElementById('og-title');
+                        if (ogTitle && !ogTitle.value) {
+                            ogTitle.value = title;
+                        }
+                        
+                        const twitterTitle = document.getElementById('twitter-title');
+                        if (twitterTitle && !twitterTitle.value) {
+                            twitterTitle.value = title;
+                        }
+                    }
+                });
+            }
+            
+            // Auto-fill description fields
+            const metaDescription = document.getElementById('meta-description');
+            if (metaDescription) {
+                metaDescription.addEventListener('blur', function() {
+                    const description = this.value.trim();
+                    if (description) {
+                        const ogDescription = document.getElementById('og-description');
+                        if (ogDescription && !ogDescription.value) {
+                            ogDescription.value = description;
+                        }
+                        
+                        const twitterDescription = document.getElementById('twitter-description');
+                        if (twitterDescription && !twitterDescription.value) {
+                            twitterDescription.value = description;
+                        }
+                    }
+                });
+            }
+            
+            // Auto-fill image fields
+            const ogImage = document.getElementById('og-image');
+            if (ogImage) {
+                ogImage.addEventListener('blur', function() {
+                    const imageUrl = this.value.trim();
+                    if (imageUrl) {
+                        const twitterImage = document.getElementById('twitter-image');
+                        if (twitterImage && !twitterImage.value) {
+                            twitterImage.value = imageUrl;
+                        }
+                    }
+                });
+            }
+            
+            // Generate all meta tags
+            function generateAllTags() {
+                generateStandardTags();
+                generateOgTags();
+                generateTwitterTags();
+                
+                // Combine all tags
+                const standardTags = document.getElementById('standard-tags-preview').innerHTML;
+                const ogTags = document.getElementById('og-tags-preview').innerHTML;
+                const twitterTags = document.getElementById('twitter-tags-preview').innerHTML;
+                
+                const allTags = standardTags + '\n\n<!-- Open Graph / Facebook -->\n' + ogTags + '\n\n<!-- Twitter -->\n' + twitterTags;
+                
+                document.getElementById('all-tags-preview').innerHTML = '<code>' + escapeHtml(allTags) + '</code>';
+            }
+            
+            // Generate standard meta tags
+            function generateStandardTags() {
+                const title = document.getElementById('page-title').value.trim();
+                const description = document.getElementById('meta-description').value.trim();
+                const keywords = document.getElementById('keywords').value.trim();
+                const author = document.getElementById('author').value.trim();
+                const robots = document.getElementById('robots').value;
+                const contentLanguage = document.getElementById('content-language').value.trim() || 'en';
+                const canonical = document.getElementById('canonical-url').value.trim();
+                
+                let tags = [];
+                
+                // Title (as a meta tag for better SEO)
+                if (title) {
+                    tags.push(`<title>${escapeHtml(title)}</title>`);
+                    tags.push(`<meta name="title" content="${escapeHtml(title)}">`);
+                }
+                
+                // Description
+                if (description) {
+                    tags.push(`<meta name="description" content="${escapeHtml(description)}">`);
+                }
+                
+                // Keywords
+                if (keywords) {
+                    tags.push(`<meta name="keywords" content="${escapeHtml(keywords)}">`);
+                }
+                
+                // Author
+                if (author) {
+                    tags.push(`<meta name="author" content="${escapeHtml(author)}">`);
+                }
+                
+                // Robots
+                if (robots) {
+                    tags.push(`<meta name="robots" content="${robots}">`);
+                }
+                
+                // Content Language
+                tags.push(`<meta http-equiv="content-language" content="${escapeHtml(contentLanguage)}">`);
+                
+                // Canonical URL
+                if (canonical) {
+                    tags.push(`<link rel="canonical" href="${escapeHtml(canonical)}">`);
+                }
+                
+                // Viewport (always include)
+                tags.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">');
+                
+                // Charset (always include)
+                tags.push('<meta charset="UTF-8">');
+                
+                // Output the tags
+                const output = tags.length > 0 
+                    ? tags.join('\n')
+                    : '<!-- No standard meta tags generated -->';
+                
+                document.getElementById('standard-tags-preview').innerHTML = '<code>' + output + '</code>';
+            }
+            
+            // Generate Open Graph meta tags
+            function generateOgTags() {
+                const title = document.getElementById('page-title').value.trim();
+                const description = document.getElementById('meta-description').value.trim();
+                const url = document.getElementById('og-url').value.trim();
+                const type = document.getElementById('og-type').value;
+                const image = document.getElementById('og-image').value.trim();
+                const siteName = document.getElementById('og-site-name').value.trim();
+                const audio = document.getElementById('og-audio').value.trim();
+                const video = document.getElementById('og-video').value.trim();
+                const locale = document.getElementById('og-locale').value.trim() || 'en_US';
+                
+                let tags = [];
+                
+                // Required OG tags
+                tags.push('<meta property="og:type" content="' + escapeHtml(type) + '">');
+                
+                if (title) tags.push('<meta property="og:title" content="' + escapeHtml(title) + '">');
+                if (description) tags.push('<meta property="og:description" content="' + escapeHtml(description) + '">');
+                if (url) tags.push('<meta property="og:url" content="' + escapeHtml(url) + '">');
+                if (image) tags.push('<meta property="og:image" content="' + escapeHtml(image) + '">');
+                if (siteName) tags.push('<meta property="og:site_name" content="' + escapeHtml(siteName) + '">');
+                
+                // Optional OG tags
+                if (audio) tags.push('<meta property="og:audio" content="' + escapeHtml(audio) + '">');
+                if (video) tags.push('<meta property="og:video" content="' + escapeHtml(video) + '">');
+                
+                // Locale
+                tags.push('<meta property="og:locale" content="' + escapeHtml(locale) + '">');
+                
+                // Output the tags
+                const output = tags.length > 0 
+                    ? tags.join('\n')
+                    : '<!-- No Open Graph meta tags generated -->';
+                
+                document.getElementById('og-tags-preview').innerHTML = '<code>' + output + '</code>';
+            }
+            
+            // Generate Twitter Card meta tags
+            function generateTwitterTags() {
+                const cardType = document.getElementById('twitter-card').value;
+                const site = document.getElementById('twitter-site').value.trim();
+                const creator = document.getElementById('twitter-creator').value.trim();
+                const title = document.getElementById('page-title').value.trim();
+                const description = document.getElementById('meta-description').value.trim();
+                const image = document.getElementById('twitter-image').value.trim();
+                
+                let tags = [];
+                
+                // Card type (required)
+                tags.push('<meta name="twitter:card" content="' + escapeHtml(cardType) + '">');
+                
+                // Site/creator
+                if (site) tags.push('<meta name="twitter:site" content="' + escapeHtml(site) + '">');
+                if (creator) tags.push('<meta name="twitter:creator" content="' + escapeHtml(creator) + '">');
+                
+                // Title, description, and image
+                if (title) tags.push('<meta name="twitter:title" content="' + escapeHtml(title) + '">');
+                if (description) tags.push('<meta name="twitter:description" content="' + escapeHtml(description) + '">');
+                if (image) tags.push('<meta name="twitter:image" content="' + escapeHtml(image) + '">');
+                
+                // Output the tags
+                const output = tags.length > 0 
+                    ? tags.join('\n')
+                    : '<!-- No Twitter Card meta tags generated -->';
+                
+                document.getElementById('twitter-tags-preview').innerHTML = '<code>' + output + '</code>';
+            }
+            
+            // Reset form
+            function resetForm() {
+                const form = document.querySelector('.meta-form');
+                if (form) {
+                    form.reset();
+                    document.querySelectorAll('.preview-box').forEach(box => {
+                        box.innerHTML = box.id === 'all-tags-preview' 
+                            ? '<p class="placeholder-text">Your meta tags will appear here after generation.</p>'
+                            : '';
+                    });
+                }
+            }
+            
+            // Copy to clipboard
+            function copyToClipboard() {
+                const previewBox = document.querySelector('.tab-content.active .preview-box');
+                if (!previewBox) return;
+                
+                // Get the text content (without HTML tags)
+                const textToCopy = previewBox.textContent || previewBox.innerText;
+                
+                // Create a temporary textarea element
+                const textarea = document.createElement('textarea');
+                textarea.value = textToCopy;
+                document.body.appendChild(textarea);
+                textarea.select();
+                
+                try {
+                    // Copy the text
+                    document.execCommand('copy');
+                    
+                    // Show success message
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    
+                    // Revert button text after 2 seconds
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy text: ', err);
+                    alert('Failed to copy text. Please try again.');
+                }
+                
+                // Clean up
+                document.body.removeChild(textarea);
+            }
+            
+            // Helper function to escape HTML
+            function escapeHtml(unsafe) {
+                if (!unsafe) return '';
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+            
+            // Initialize the form with default values
+            resetForm();
+        });
+    </script>
+</body>
+</html>

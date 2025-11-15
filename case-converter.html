@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Case Converter - Transform Text Instantly | ToolsifyHub</title>
+    <meta name="description" content="Advanced online case converter tool with 10+ text transformations. Convert between uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, kebab-case and more. Perfect for developers, writers, and content creators.">
+    <meta name="keywords" content="case converter, text case converter, uppercase converter, lowercase converter, title case generator, sentence case tool, camelCase, PascalCase, snake_case, kebab-case, text formatter, text tools, developer tools, content tools, text case changer, text transformation">
+    <link rel="canonical" href="https://toolsifyhub.com/case-converter.html">
+    <meta name="author" content="ToolsifyHub">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Advanced Case Converter - Transform Text Instantly | ToolsifyHub">
+    <meta property="og:description" content="Free online case converter tool with 10+ text transformations. Convert between different text cases instantly with our powerful tool.">
+    <meta property="og:url" content="https://toolsifyhub.com/case-converter.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Advanced Case Converter - Transform Text Instantly | ToolsifyHub">
+    <meta name="twitter:description" content="Convert text between different cases instantly with our advanced case converter tool. Supports 10+ case formats including camelCase, PascalCase, snake_case and more.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Advanced Case Converter",
+      "description": "Convert text between different cases instantly with our advanced case converter tool.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "ToolsifyHub"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6cf7;
+            --primary-dark: #3a5bd9;
+            --secondary: #6c757d;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .converter-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .converter-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .text-box {
+            position: relative;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .text-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: var(--light);
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .text-box-title {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .text-box-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.6rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #dee2e6;
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: #f1f3f5;
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            resize: none;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            background: white;
+            color: var(--dark);
+        }
+
+        textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.2);
+        }
+
+        .controls {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .controls-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .case-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: var(--light);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid #e9ecef;
+        }
+
+        .case-option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .case-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .case-option i {
+            font-size: 1.1rem;
+        }
+
+        .additional-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .option-group label {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: var(--light);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            font-size: 0.85rem;
+            color: var(--secondary);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .copy-success {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .copy-success.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .case-options {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .additional-options {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animation for the convert button */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-convert {
+            animation: pulse 2s infinite;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* Dark mode toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Tooltip styles */
+        .tooltip-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background: #e9ecef;
+            color: #495057;
+            border-radius: 50%;
+            font-size: 10px;
+            margin-left: 4px;
+            cursor: help;
+            position: relative;
+        }
+
+        .tooltip-icon:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 10;
+            margin-bottom: 5px;
+        }
+
+        /* Advanced options */
+        .advanced-toggle {
+            display: flex !important;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            background: #f1f3f5;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .advanced-toggle:hover {
+            background: #e9ecef;
+        }
+
+        .advanced-toggle i.fa-chevron-down {
+            transition: transform 0.2s ease;
+            margin-left: auto;
+        }
+
+        .advanced-toggle.active i.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .advanced-panel {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .advanced-option {
+            margin-bottom: 10px;
+        }
+
+        .advanced-option:last-child {
+            margin-bottom: 0;
+        }
+
+        .advanced-option select {
+            padding: 6px 8px;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+            background: white;
+            margin-left: 8px;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background-color: #121826;
+            color: #e9ecef;
+        }
+
+        body.dark-mode .advanced-panel,
+        body.dark-mode .advanced-toggle {
+            background: #1f2937;
+            border-color: #374151;
+        }
+
+        body.dark-mode .advanced-toggle:hover {
+            background: #374151;
+        }
+
+        /* Header Styles */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav ul li {
+            margin-left: 30px;
+        }
+
+        .nav ul li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer h3, .footer h4 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer p, .footer a {
+            color: #bdc3c7;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Dark mode adjustments */
+        body.dark-mode .header {
+            background: #1a1a1a;
+            border-bottom: 1px solid #333;
+        }
+
+        body.dark-mode .nav ul li a {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        body.dark-mode .footer {
+            background: #1a1a1a;
+        }
+
+        body.dark-mode .footer h3,
+        body.dark-mode .footer h4 {
+            color: #fff;
+        }
+
+        body.dark-mode .footer p,
+        body.dark-mode .footer a {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .footer a:hover {
+            color: #fff;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav.active {
+                display: block;
+            }
+
+            .nav ul {
+                flex-direction: column;
+            }
+
+            .nav ul li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            body.dark-mode .nav {
+                background: #1a1a1a;
+            }
+        }
+
+        body.dark-mode .text-box,
+        body.dark-mode .controls {
+            background: #1f2937;
+            color: #e9ecef;
+        }
+
+        body.dark-mode textarea {
+            background: #1f2937;
+            color: #e9ecef;
+        }
+
+        body.dark-mode .text-box-header,
+        body.dark-mode .stats {
+            background: #1f2937;
+            border-color: #374151;
+        }
+
+        body.dark-mode .case-option {
+            background: #374151;
+            border-color: #4b5563;
+            color: #e9ecef;
+        }
+
+        body.dark-mode .case-option:hover {
+            background: #4b5563;
+        }
+
+        body.dark-mode .btn-outline {
+            border-color: #4b5563;
+            color: #e9ecef;
+        }
+
+        body.dark-mode .btn-outline:hover {
+            background: #374151;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">ToolifyHub</a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <header>
+            <h1>Advanced Case Converter</h1>
+            <p class="subtitle">Transform your text between different cases instantly. Perfect for developers, writers, and content creators. Supports 10+ case formats including camelCase, PascalCase, snake_case, kebab-case and more.</p>
+        </header>
+
+        <div class="converter-container">
+            <div class="text-box">
+                <div class="text-box-header">
+                    <span class="text-box-title">
+                        <i class="fas fa-keyboard"></i>
+                        <span>Input Text</span>
+                    </span>
+                    <div class="text-box-actions">
+                        <button class="btn btn-sm btn-outline" id="clearInput">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                        <button class="btn btn-sm btn-outline tooltip" id="pasteText">
+                            <i class="fas fa-paste"></i> Paste
+                            <span class="tooltiptext">Paste from clipboard (Ctrl+V)</span>
+                        </button>
+                    </div>
+                </div>
+                <textarea id="inputText" placeholder="Type or paste your text here..." autofocus></textarea>
+                <div class="stats">
+                    <div class="stat-item">
+                        <i class="fas fa-font"></i>
+                        <span>Characters: <span id="charCount">0</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-paragraph"></i>
+                        <span>Words: <span id="wordCount">0</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-text-width"></i>
+                        <span>Lines: <span id="lineCount">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-box">
+                <div class="text-box-header">
+                    <span class="text-box-title">
+                        <i class="fas fa-file-export"></i>
+                        <span>Converted Text</span>
+                    </span>
+                    <div class="text-box-actions">
+                        <button class="btn btn-sm btn-outline" id="copyOutput">
+                            <i class="far fa-copy"></i> Copy
+                        </button>
+                        <button class="btn btn-sm btn-outline" id="downloadTxt">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <textarea id="outputText" placeholder="Your converted text will appear here..." readonly></textarea>
+                <div class="stats">
+                    <div class="stat-item">
+                        <i class="fas fa-magic"></i>
+                        <span>Case: <span id="currentCase">None</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Converted: <span id="conversionTime">0ms</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-history"></i>
+                        <span>Last: <span id="lastConversion">-</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="controls-header">
+                <h2 class="controls-title">Conversion Options</h2>
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            
+            <div class="case-options">
+                <div class="case-option active" data-case="sentence">
+                    <i class="fas fa-font"></i>
+                    <span>Sentence case</span>
+                </div>
+                <div class="case-option" data-case="lower">
+                    <i class="fas fa-font"></i>
+                    <span>lowercase</span>
+                </div>
+                <div class="case-option" data-case="upper">
+                    <i class="fas fa-text-height"></i>
+                    <span>UPPERCASE</span>
+                </div>
+                <div class="case-option" data-case="title">
+                    <i class="fas fa-heading"></i>
+                    <span>Title Case</span>
+                </div>
+                <div class="case-option" data-case="camel">
+                    <i class="fas fa-font"></i>
+                    <span>camelCase</span>
+                </div>
+                <div class="case-option" data-case="pascal">
+                    <i class="fas fa-font"></i>
+                    <span>PascalCase</span>
+                </div>
+                <div class="case-option" data-case="snake">
+                    <i class="fas fa-underline"></i>
+                    <span>snake_case</span>
+                </div>
+                <div class="case-option" data-case="kebab">
+                    <i class="fas fa-minus"></i>
+                    <span>kebab-case</span>
+                </div>
+                <div class="case-option" data-case="dot">
+                    <i class="fas fa-circle"></i>
+                    <span>dot.case</span>
+                </div>
+                <div class="case-option" data-case="toggle">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>tOGGLE cASE</span>
+                </div>
+            </div>
+
+            <div class="additional-options">
+                <div class="option-group">
+                    <label>
+                        <input type="checkbox" id="trimSpaces" checked>
+                        <span>Trim extra spaces</span>
+                        <span class="tooltip-icon" title="Remove extra spaces between words and lines">ⓘ</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="removeEmptyLines" checked>
+                        <span>Remove empty lines</span>
+                        <span class="tooltip-icon" title="Delete any blank lines in the text">ⓘ</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="preserveFormatting">
+                        <span>Preserve formatting</span>
+                        <span class="tooltip-icon" title="Maintain original line breaks and indentation">ⓘ</span>
+                    </label>
+                </div>
+                <div class="option-group">
+                    <label>
+                        <input type="checkbox" id="autoConvert">
+                        <span>Auto-convert on change</span>
+                        <span class="tooltip-icon" title="Automatically convert text when input changes">ⓘ</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="copyOnConvert" checked>
+                        <span>Copy to clipboard on convert</span>
+                        <span class="tooltip-icon" title="Automatically copy result to clipboard after conversion">ⓘ</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="smartQuotes">
+                        <span>Smart quotes</span>
+                        <span class="tooltip-icon" title="Convert straight quotes to curly quotes">ⓘ</span>
+                    </label>
+                </div>
+                <div class="option-group advanced-options">
+                    <label class="advanced-toggle">
+                        <i class="fas fa-cog"></i> Advanced Options
+                        <i class="fas fa-chevron-down"></i>
+                    </label>
+                    <div class="advanced-panel" style="display: none;">
+                        <div class="advanced-option">
+                            <label>
+                                <input type="checkbox" id="urlEncode">
+                                <span>URL encode result</span>
+                                <span class="tooltip-icon" title="Encode special characters for URLs">ⓘ</span>
+                            </label>
+                        </div>
+                        <div class="advanced-option">
+                            <label>
+                                <input type="checkbox" id="htmlEscape">
+                                <span>HTML escape result</span>
+                                <span class="tooltip-icon" title="Convert special characters to HTML entities">ⓘ</span>
+                            </label>
+                        </div>
+                        <div class="advanced-option">
+                            <label>
+                                <input type="checkbox" id="removeSpecialChars">
+                                <span>Remove special characters</span>
+                                <span class="tooltip-icon" title="Remove non-alphanumeric characters">ⓘ</span>
+                            </label>
+                        </div>
+                        <div class="advanced-option">
+                            <label>
+                                <span>Word separator:</span>
+                                <select id="wordSeparator">
+                                    <option value="-">Hyphen (-)</option>
+                                    <option value="_">Underscore (_)</option>
+                                    <option value=".">Dot (.)</option>
+                                    <option value=" ">Space ( )</option>
+                                    <option value="">None</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="convertBtn" class="btn btn-primary btn-convert">
+                <i class="fas fa-sync-alt"></i> Convert Text
+            </button>
+            
+            <div class="seo-section" style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: var(--border-radius);">
+                <h3 style="margin-bottom: 1rem; color: var(--dark);">About This Case Converter Tool</h3>
+                <p style="margin-bottom: 1rem; color: var(--secondary);">
+                    Our advanced case converter helps you transform text between different cases instantly. Whether you're a developer working with code, 
+                    a content writer formatting text, or a student preparing documents, this tool makes text transformation quick and easy.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                    <div class="seo-feature">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Multiple Case Formats</h4>
+                        <p style="font-size: 0.9rem; color: var(--secondary);">Convert between 10+ case formats including sentence case, Title Case, camelCase, and more.</p>
+                    </div>
+                    <div class="seo-feature">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Advanced Options</h4>
+                        <p style="font-size: 0.9rem; color: var(--secondary);">Smart quotes, URL encoding, HTML escaping, and special character handling.</p>
+                    </div>
+                    <div class="seo-feature">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Developer Friendly</h4>
+                        <p style="font-size: 0.9rem; color: var(--secondary);">Perfect for coding with support for programming naming conventions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ToolifyHub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="copy-success" id="copySuccess">
+        <i class="fas fa-check-circle"></i>
+        <span>Copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu functionality
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('.nav');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    nav.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.nav') && !event.target.closest('.mobile-menu-btn')) {
+                    nav.classList.remove('active');
+                }
+            });
+            
+            // Close mobile menu when a nav link is clicked
+            const navLinks = document.querySelectorAll('.nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('active');
+                });
+            });
+            // DOM Elements
+            const inputText = document.getElementById('inputText');
+            const outputText = document.getElementById('outputText');
+            const convertBtn = document.getElementById('convertBtn');
+            const clearInputBtn = document.getElementById('clearInput');
+            const copyOutputBtn = document.getElementById('copyOutput');
+            const pasteTextBtn = document.getElementById('pasteText');
+            const downloadTxtBtn = document.getElementById('downloadTxt');
+            const copySuccess = document.getElementById('copySuccess');
+            const caseOptions = document.querySelectorAll('.case-option');
+            const themeToggle = document.getElementById('themeToggle');
+            
+            // Settings
+            let currentCase = 'sentence';
+            let autoConvert = false;
+            let copyOnConvert = true;
+            let trimSpaces = true;
+            let removeEmptyLines = true;
+            let preserveFormatting = false;
+            let smartQuotes = false;
+            let urlEncode = false;
+            let htmlEscape = false;
+            let removeSpecialChars = false;
+            let wordSeparator = '-';
+            
+            // Initialize from localStorage
+            loadSettings();
+            
+            // Event Listeners
+            inputText.addEventListener('input', handleInput);
+            convertBtn.addEventListener('click', convertText);
+            clearInputBtn.addEventListener('click', clearInput);
+            copyOutputBtn.addEventListener('click', copyToClipboard);
+            pasteTextBtn.addEventListener('click', pasteFromClipboard);
+            downloadTxtBtn.addEventListener('click', downloadAsTxt);
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Case option selection
+            caseOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    caseOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    currentCase = option.dataset.case;
+                    document.getElementById('currentCase').textContent = formatCaseName(currentCase);
+                    if (autoConvert) convertText();
+                    saveSettings();
+                });
+            });
+            
+            // Toggle settings
+            document.getElementById('autoConvert').addEventListener('change', function() {
+                autoConvert = this.checked;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+            
+            document.getElementById('copyOnConvert').addEventListener('change', function() {
+                copyOnConvert = this.checked;
+                saveSettings();
+            });
+            
+            document.getElementById('trimSpaces').addEventListener('change', function() {
+                trimSpaces = this.checked;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+            
+            document.getElementById('removeEmptyLines').addEventListener('change', function() {
+                removeEmptyLines = this.checked;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+
+            document.getElementById('preserveFormatting').addEventListener('change', function() {
+                preserveFormatting = this.checked;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+
+            document.getElementById('smartQuotes').addEventListener('change', function() {
+                smartQuotes = this.checked;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+
+            document.getElementById('urlEncode').addEventListener('change', function() {
+                urlEncode = this.checked;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+
+            document.getElementById('htmlEscape').addEventListener('change', function() {
+                htmlEscape = this.checked;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+
+            document.getElementById('removeSpecialChars').addEventListener('change', function() {
+                removeSpecialChars = this.checked;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+
+            document.getElementById('wordSeparator').addEventListener('change', function() {
+                wordSeparator = this.value;
+                saveSettings();
+                if (autoConvert) convertText();
+            });
+
+            // Toggle advanced options
+            document.querySelector('.advanced-toggle').addEventListener('click', function() {
+                this.classList.toggle('active');
+                const panel = this.nextElementSibling;
+                if (panel.style.display === 'block') {
+                    panel.style.display = 'none';
+                } else {
+                    panel.style.display = 'block';
+                }
+            });
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Ctrl+Enter to convert
+                if (e.ctrlKey && e.key === 'Enter') {
+                    e.preventDefault();
+                    convertText();
+                }
+                
+                // Ctrl+Shift+C to copy output
+                if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                    e.preventDefault();
+                    copyToClipboard();
+                }
+                
+                // Ctrl+Shift+V to paste
+                if (e.ctrlKey && e.shiftKey && e.key === 'V') {
+                    e.preventDefault();
+                    pasteFromClipboard();
+                }
+                
+                // Ctrl+Shift+X to clear input
+                if (e.ctrlKey && e.shiftKey && e.key === 'X') {
+                    e.preventDefault();
+                    clearInput();
+                }
+            });
+            
+            // Functions
+            function handleInput() {
+                updateStats();
+                if (autoConvert) convertText();
+            }
+            
+            function convertText() {
+                const startTime = performance.now();
+                let text = inputText.value;
+                
+                // Apply text processing options
+                if (trimSpaces && !preserveFormatting) {
+                    text = text.replace(/\s+/g, ' ').trim();
+                }
+                
+                if (removeEmptyLines && !preserveFormatting) {
+                    text = text.split('\n').filter(line => line.trim() !== '').join('\n');
+                }
+
+                // Apply smart quotes if enabled
+                if (smartQuotes) {
+                    text = text
+                        .replace(/(^|[\s(\[{\u2018\u201c])("|')([^"]*?[^\s])\2(?=[^\w\s]|$)/g, '$1\u201c$3\u201d')
+                        .replace(/(^|\s)'(?=\w)/g, '$1\u2018')
+                        .replace(/(\w)'(?=\w)/g, '$1\u2019');
+                }
+                
+                // Apply selected case conversion
+                let result = text;
+                switch(currentCase) {
+                    case 'sentence':
+                        result = toSentenceCase(text);
+                        break;
+                    case 'lower':
+                        result = text.toLowerCase();
+                        break;
+                    case 'upper':
+                        result = text.toUpperCase();
+                        break;
+                    case 'title':
+                        result = toTitleCase(text);
+                        break;
+                    case 'camel':
+                        result = toCamelCase(text);
+                        break;
+                    case 'pascal':
+                        result = toPascalCase(text);
+                        break;
+                    case 'snake':
+                        result = toSnakeCase(text);
+                        break;
+                    case 'kebab':
+                        result = toKebabCase(text);
+                        break;
+                    case 'dot':
+                        result = toDotCase(text);
+                        break;
+                    case 'toggle':
+                        result = toggleCase(text);
+                        break;
+                    default:
+                        result = text;
+                }
+                
+                // Apply advanced text processing
+                if (removeSpecialChars) {
+                    result = result.replace(/[^\w\s-]/g, '');
+                }
+
+                if (preserveFormatting) {
+                    // Preserve line breaks and indentation
+                    const lines = result.split('\n');
+                    result = lines.map(line => line.trim() === '' ? '' : line).join('\n');
+                }
+
+                // Apply word separator for certain cases
+                if (['snake', 'kebab', 'dot'].includes(currentCase) && wordSeparator !== '') {
+                    result = result.replace(/[_.\s-]+/g, wordSeparator);
+                }
+
+                // Apply URL encoding if enabled
+                if (urlEncode) {
+                    result = encodeURIComponent(result);
+                }
+
+                // Apply HTML escaping if enabled
+                if (htmlEscape) {
+                    const div = document.createElement('div');
+                    div.textContent = result;
+                    result = div.innerHTML;
+                }
+
+                outputText.value = result;
+                
+                // Update stats
+                const endTime = performance.now();
+                const timeTaken = (endTime - startTime).toFixed(2);
+                document.getElementById('conversionTime').textContent = `${timeTaken}ms`;
+                document.getElementById('lastConversion').textContent = new Date().toLocaleTimeString();
+                
+                // Auto-copy if enabled
+                if (copyOnConvert && result) {
+                    copyToClipboard();
+                }
+                
+                // Trigger animation
+                convertBtn.classList.add('converting');
+                setTimeout(() => convertBtn.classList.remove('converting'), 500);
+            }
+            
+            // Case conversion functions
+            function toSentenceCase(str) {
+                return str.toLowerCase()
+                    .replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase())
+                    .replace(/ i /g, ' I ');
+            }
+            
+            function toTitleCase(str) {
+                return str.toLowerCase()
+                    .split(' ')
+                    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join(' ');
+            }
+            
+            function toCamelCase(str) {
+                return str.toLowerCase()
+                    .replace(/[-_\s]+(.)?/g, (_, c) => c ? c.toUpperCase() : '')
+                    .replace(/^(\w)/, m => m.toLowerCase());
+            }
+            
+            function toPascalCase(str) {
+                return str
+                    .match(/[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g)
+                    .map(x => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase())
+                    .join('');
+            }
+            
+            function toSnakeCase(str) {
+                return str.toLowerCase().replace(/\s+/g, '_');
+            }
+            
+            function toKebabCase(str) {
+                return str.toLowerCase().replace(/\s+/g, '-');
+            }
+            
+            function toDotCase(str) {
+                return str.toLowerCase().replace(/\s+/g, '.');
+            }
+            
+            function toggleCase(str) {
+                return str.split('').map(c => 
+                    c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()
+                ).join('');
+            }
+            
+            function formatCaseName(caseType) {
+                const names = {
+                    'sentence': 'Sentence case',
+                    'lower': 'Lowercase',
+                    'upper': 'UPPERCASE',
+                    'title': 'Title Case',
+                    'camel': 'camelCase',
+                    'pascal': 'PascalCase',
+                    'snake': 'snake_case',
+                    'kebab': 'kebab-case',
+                    'dot': 'dot.case',
+                    'toggle': 'tOGGLE cASE'
+                };
+                return names[caseType] || 'Unknown';
+            }
+            
+            function updateStats() {
+                const text = inputText.value;
+                const charCount = text.length;
+                const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+                const lineCount = text === '' ? 0 : text.split('\n').length;
+                
+                document.getElementById('charCount').textContent = charCount.toLocaleString();
+                document.getElementById('wordCount').textContent = wordCount.toLocaleString();
+                document.getElementById('lineCount').textContent = lineCount.toLocaleString();
+            }
+            
+            async function copyToClipboard() {
+                if (!outputText.value) return;
+                
+                try {
+                    await navigator.clipboard.writeText(outputText.value);
+                    showCopySuccess();
+                } catch (err) {
+                    console.error('Failed to copy:', err);
+                    // Fallback for older browsers
+                    outputText.select();
+                    document.execCommand('copy');
+                    showCopySuccess();
+                }
+            }
+            
+            async function pasteFromClipboard() {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    inputText.value = text;
+                    updateStats();
+                    if (autoConvert) convertText();
+                } catch (err) {
+                    console.error('Failed to paste:', err);
+                    // Fallback for older browsers
+                    inputText.focus();
+                    document.execCommand('paste');
+                    updateStats();
+                    if (autoConvert) convertText();
+                }
+            }
+            
+            function clearInput() {
+                inputText.value = '';
+                outputText.value = '';
+                updateStats();
+                inputText.focus();
+            }
+            
+            function downloadAsTxt() {
+                if (!outputText.value) return;
+                
+                const blob = new Blob([outputText.value], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `converted-text-${new Date().toISOString().slice(0, 10)}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+            
+            function showCopySuccess() {
+                copySuccess.classList.add('show');
+                setTimeout(() => {
+                    copySuccess.classList.remove('show');
+                }, 2000);
+            }
+            
+            function toggleTheme() {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+                localStorage.setItem('darkMode', isDark);
+            }
+            
+            function loadSettings() {
+                // Load theme
+                if (localStorage.getItem('darkMode') === 'true') {
+                    document.body.classList.add('dark-mode');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+                
+                // Load case type
+                const savedCase = localStorage.getItem('caseType');
+                if (savedCase) {
+                    currentCase = savedCase;
+                    document.querySelector(`.case-option[data-case="${savedCase}"]`).classList.add('active');
+                    document.getElementById('currentCase').textContent = formatCaseName(savedCase);
+                }
+                
+                // Load other settings
+                autoConvert = localStorage.getItem('autoConvert') === 'true';
+                copyOnConvert = localStorage.getItem('copyOnConvert') !== 'false'; // Default to true
+                trimSpaces = localStorage.getItem('trimSpaces') !== 'false'; // Default to true
+                removeEmptyLines = localStorage.getItem('removeEmptyLines') !== 'false'; // Default to true
+                preserveFormatting = localStorage.getItem('preserveFormatting') === 'true';
+                smartQuotes = localStorage.getItem('smartQuotes') === 'true';
+                urlEncode = localStorage.getItem('urlEncode') === 'true';
+                htmlEscape = localStorage.getItem('htmlEscape') === 'true';
+                removeSpecialChars = localStorage.getItem('removeSpecialChars') === 'true';
+                wordSeparator = localStorage.getItem('wordSeparator') || '-';
+                
+                // Update checkboxes
+                document.getElementById('autoConvert').checked = autoConvert;
+                document.getElementById('copyOnConvert').checked = copyOnConvert;
+                document.getElementById('trimSpaces').checked = trimSpaces;
+                document.getElementById('removeEmptyLines').checked = removeEmptyLines;
+                document.getElementById('preserveFormatting').checked = preserveFormatting;
+                document.getElementById('smartQuotes').checked = smartQuotes;
+                document.getElementById('urlEncode').checked = urlEncode;
+                document.getElementById('htmlEscape').checked = htmlEscape;
+                document.getElementById('removeSpecialChars').checked = removeSpecialChars;
+                document.getElementById('wordSeparator').value = wordSeparator;
+            }
+            
+            function saveSettings() {
+                localStorage.setItem('caseType', currentCase);
+                localStorage.setItem('autoConvert', autoConvert);
+                localStorage.setItem('copyOnConvert', copyOnConvert);
+                localStorage.setItem('trimSpaces', trimSpaces);
+                localStorage.setItem('removeEmptyLines', removeEmptyLines);
+                localStorage.setItem('preserveFormatting', preserveFormatting);
+                localStorage.setItem('smartQuotes', smartQuotes);
+                localStorage.setItem('urlEncode', urlEncode);
+                localStorage.setItem('htmlEscape', htmlEscape);
+                localStorage.setItem('removeSpecialChars', removeSpecialChars);
+                localStorage.setItem('wordSeparator', wordSeparator);
+            }
+            
+            // Initialize
+            updateStats();
+            
+            // Auto-focus input on page load
+            inputText.focus();
+        });
+    </script>
+</body>
+</html>

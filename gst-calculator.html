@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online GST calculator. Calculate GST amount, pre-GST, and post-GST amounts easily. Supports all GST rates (5%, 12%, 18%, 28%) with detailed breakdowns.">
+    <meta name="keywords" content="GST calculator, GST calculation, GST amount, pre-GST, post-GST, GST rates, tax calculator, India GST, GST inclusive, GST exclusive">
+    <title>GST Calculator | Calculate GST Online | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/gst-calculator.html" />
+    <meta property="og:title" content="Free GST Calculator | Calculate GST Online">
+    <meta property="og:description" content="Calculate GST amount, pre-GST, and post-GST amounts easily. Supports all GST rates with detailed breakdowns. Perfect for businesses and individuals in India.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/gst-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gst-calculator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gst-calculator.html" class="active">GST Calculator</a></li>
+                    <li><a href="discount-calculator.html">Discount Calculator</a></li>
+                    <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+                    <li><a href="currency-converter.html">Currency Converter</a></li>
+                    <li><a href="unit-converter.html">Unit Converter</a></li>
+                    <li><a href="word-counter.html">Writing Tools</a></li>
+                    <li><a href="split-pdf.html">PDF Tools</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="gst-calculator-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>GST Calculator</h1>
+                <p class="subtitle">Calculate GST amount, pre-GST, and post-GST amounts with different tax rates</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <span>GST Calculator</span>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <div class="calculator-grid">
+                    <div class="calculator-inputs">
+                        <div class="calculation-type">
+                            <label>Calculation Type:</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="gstCalcType" value="add" checked>
+                                    <span>Add GST</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="gstCalcType" value="remove">
+                                    <span>Remove GST</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="gstCalcType" value="find">
+                                    <span>Find GST Rate</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="addGstSection" class="calculation-section">
+                            <h3><i class="fas fa-calculator"></i> Add GST to Amount</h3>
+                            <div class="input-group">
+                                <label for="amount">Amount (₹):</label>
+                                <input type="number" id="amount" class="form-control" placeholder="Enter amount" step="0.01">
+                            </div>
+                            <div class="input-group">
+                                <label for="gstRate">GST Rate (%):</label>
+                                <select id="gstRate" class="form-control">
+                                    <option value="5">5%</option>
+                                    <option value="12">12%</option>
+                                    <option value="18" selected>18%</option>
+                                    <option value="28">28%</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                                <input type="number" id="customGstRate" class="form-control" placeholder="Enter custom rate" style="display: none;" min="0" max="100" step="0.01">
+                            </div>
+                            <button id="calculateGst" class="btn-calculate">Calculate GST</button>
+                        </div>
+
+                        <div id="findGstSection" class="calculation-section" style="display: none;">
+                            <h3><i class="fas fa-search"></i> Find GST Rate</h3>
+                            <div class="input-group">
+                                <label for="netAmount">Net Amount (before GST):</label>
+                                <input type="number" id="netAmount" class="form-control" placeholder="Enter net amount" step="0.01">
+                            </div>
+                            <div class="input-group">
+                                <label for="grossAmount">Gross Amount (including GST):</label>
+                                <input type="number" id="grossAmount" class="form-control" placeholder="Enter gross amount" step="0.01">
+                            </div>
+                            <button id="findGstRate" class="btn-calculate">Find GST Rate</button>
+                        </div>
+                    </div>
+
+                    <div class="calculator-results">
+                        <div id="resultContainer" class="result-container">
+                            <div class="initial-state">
+                                <div class="result-placeholder">
+                                    <i class="fas fa-calculator"></i>
+                                    <p>Your GST calculation results will appear here</p>
+                                </div>
+                            </div>
+                            <div id="gstResult" style="display: none;">
+                                <h3><i class="fas fa-file-invoice"></i> GST Calculation Results</h3>
+                                <div class="result-item">
+                                    <span class="result-label">Original Amount:</span>
+                                    <span id="originalAmount" class="result-value">₹0.00</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">GST Rate:</span>
+                                    <span id="resultGstRate" class="result-value">0%</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">GST Amount:</span>
+                                    <span id="gstAmount" class="result-value highlight">₹0.00</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">Total Amount:</span>
+                                    <span id="totalAmount" class="result-value highlight">₹0.00</span>
+                                </div>
+                                <div class="result-breakdown">
+                                    <h4>Breakdown:</h4>
+                                    <div id="breakdownDetails"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="unique-features">
+                    <h2>Why Use Our GST Calculator?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Quick Calculations</h3>
+                            <p>Instantly calculate GST for any amount with different tax rates (5%, 12%, 18%, 28%).</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-sliders-h"></i>
+                            <h3>Multiple Modes</h3>
+                            <p>Add or remove GST, or find the GST rate between two amounts.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-pie"></i>
+                            <h3>Detailed Breakdown</h3>
+                            <p>Get a complete breakdown of CGST, SGST, and IGST components.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Mobile Friendly</h3>
+                            <p>Works perfectly on all devices - desktop, tablet, and mobile.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="seo-content">
+                    <h2>How to Use the GST Calculator</h2>
+                    <p>Our GST calculator helps you quickly calculate Goods and Services Tax for any amount. Here's how to use each feature:</p>
+                    
+                    <h3>1. Add GST to Amount</h3>
+                    <p>Use this when you have the pre-GST amount and want to find out the total including GST:</p>
+                    <ol>
+                        <li>Select "Add GST" calculation type</li>
+                        <li>Enter the amount before GST</li>
+                        <li>Select the applicable GST rate (5%, 12%, 18%, 28%, or enter a custom rate)</li>
+                        <li>Click "Calculate GST" to see the results</li>
+                    </ol>
+
+                    <h3>2. Remove GST from Amount</h3>
+                    <p>Use this when you have the total amount including GST and want to find out the pre-GST amount:</p>
+                    <ol>
+                        <li>Select "Remove GST" calculation type</li>
+                        <li>Enter the amount including GST</li>
+                        <li>Select the applicable GST rate</li>
+                        <li>Click "Calculate" to see the breakdown</li>
+                    </ol>
+
+                    <h3>3. Find GST Rate</h3>
+                    <p>Use this when you know both the pre-GST and post-GST amounts and want to find out the GST rate:</p>
+                    <ol>
+                        <li>Select "Find GST Rate" calculation type</li>
+                        <li>Enter the net amount (before GST)</li>
+                        <li>Enter the gross amount (including GST)</li>
+                        <li>Click "Find GST Rate" to see the calculated rate</li>
+                    </ol>
+
+                    <h2>Understanding GST in India</h2>
+                    <p>Goods and Services Tax (GST) is an indirect tax used in India on the supply of goods and services. It is a comprehensive, multi-stage, destination-based tax that is levied on every value addition.</p>
+                    
+                    <h3>GST Components</h3>
+                    <p>In India, GST is divided into three components:</p>
+                    <ul>
+                        <li><strong>CGST (Central GST):</strong> Collected by the Central Government on an intra-state sale</li>
+                        <li><strong>SGST (State GST):</strong> Collected by the State Government on an intra-state sale</li>
+                        <li><strong>IGST (Integrated GST):</strong> Collected by the Central Government for inter-state sale</li>
+                    </ul>
+
+                    <h3>Common GST Rates in India</h3>
+                    <ul>
+                        <li><strong>5% GST:</strong> Essential items like packaged food, footwear below ₹1000, etc.</li>
+                        <li><strong>12% GST:</strong> Processed foods, mobile phones, etc.</li>
+                        <li><strong>18% GST:</strong> Most goods and services fall under this category</li>
+                        <li><strong>28% GST:</strong> Luxury items, automobiles, tobacco products, etc.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools and calculators to make your life easier.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="gst-calculator.html">GST Calculator</a></li>
+                        <li><a href="discount-calculator.html">Discount Calculator</a></li>
+                        <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+                        <li><a href="currency-converter.html">Currency Converter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/gst-calculator.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

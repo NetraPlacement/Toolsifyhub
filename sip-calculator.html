@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online SIP Calculator. Calculate returns on your Systematic Investment Plan (SIP) with our advanced calculator. Plan your investments, estimate wealth creation, and achieve your financial goals.">
+    <meta name="keywords" content="SIP calculator, systematic investment plan, mutual fund calculator, investment calculator, sip return calculator, sip investment, mutual fund sip, sip return calculation, sip investment calculator, wealth creation calculator">
+    <title>SIP Calculator | Calculate Returns on SIP Investments | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/sip-calculator.html" />
+    <meta property="og:title" content="SIP Calculator | Calculate Returns on Systematic Investment Plan">
+    <meta property="og:description" content="Calculate returns on your SIP investments with our advanced calculator. Plan your investments, estimate wealth creation, and achieve your financial goals with accurate projections.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/sip-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/sip-calculator.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="loan-emi-calculator.html">Loan EMI Calculator</a></li>
+                    <li><a href="sip-calculator.html" class="active">SIP Calculator</a></li>
+                    <li><a href="compound-interest-calculator.html">Compound Interest</a></li>
+                    <li><a href="gst-calculator.html">GST Calculator</a></li>
+                    <li><a href="discount-calculator.html">Discount Calculator</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="sip-calculator-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>SIP Calculator</h1>
+                <p class="subtitle">Calculate returns on your Systematic Investment Plan (SIP) investments</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <span>SIP Calculator</span>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <div class="calculator-grid">
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label for="monthlyInvestment">Monthly Investment (₹)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                                <input type="number" id="monthlyInvestment" class="form-control" placeholder="e.g., 5000" min="500" step="500" value="5000">
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="monthlyInvestmentRange" min="500" max="200000" step="500" value="5000">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="investmentPeriod">Investment Period</label>
+                            <div class="input-with-icon">
+                                <i class="far fa-calendar-alt"></i>
+                                <input type="number" id="investmentPeriod" class="form-control" min="1" max="40" value="10">
+                                <select id="periodUnit" class="form-control">
+                                    <option value="years">Years</option>
+                                    <option value="months">Months</option>
+                                </select>
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="investmentPeriodRange" min="1" max="40" value="10">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="expectedReturnRate">Expected Return Rate (p.a.)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-percent"></i>
+                                <input type="number" id="expectedReturnRate" class="form-control" placeholder="e.g., 12" min="1" max="30" step="0.1" value="12">
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="expectedReturnRateRange" min="1" max="30" step="0.1" value="12">
+                            </div>
+                        </div>
+
+                        <div class="advance-options">
+                            <button class="btn-advance" id="toggleAdvance">
+                                <i class="fas fa-cog"></i> Advanced Options
+                            </button>
+                            
+                            <div class="advance-panel" id="advancePanel">
+                                <div class="input-group">
+                                    <label for="stepUpSIP">Step-up SIP (Yearly Increase %)</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                        <input type="number" id="stepUpSIP" class="form-control" placeholder="e.g., 10" min="0" max="100" step="1" value="10">
+                                        <span>%</span>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="inflationRate">Inflation Rate (p.a.)</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-percent"></i>
+                                        <input type="number" id="inflationRate" class="form-control" placeholder="e.g., 6" min="0" max="20" step="0.1" value="6">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="taxRate">Tax Rate on Returns (%)</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-percent"></i>
+                                        <input type="number" id="taxRate" class="form-control" placeholder="e.g., 10" min="0" max="50" step="0.1" value="10">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="investmentFrequency">Investment Frequency</label>
+                                    <select id="investmentFrequency" class="form-control">
+                                        <option value="12">Monthly</option>
+                                        <option value="4">Quarterly</option>
+                                        <option value="2">Half-Yearly</option>
+                                        <option value="1">Yearly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="calculateBtn" class="btn-calculate">
+                                <i class="fas fa-calculator"></i> Calculate Returns
+                            </button>
+                            <button id="resetBtn" class="btn-reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="calculator-results">
+                        <div class="result-summary">
+                            <div class="result-item">
+                                <div class="result-label">Total Investment</div>
+                                <div class="result-value" id="totalInvestment">₹6,00,000</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Wealth Gained</div>
+                                <div class="result-value" id="wealthGained">₹5,49,353</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Maturity Value</div>
+                                <div class="result-value" id="maturityValue">₹11,49,353</div>
+                            </div>
+                        </div>
+
+                        <div class="result-chart">
+                            <canvas id="sipChart"></canvas>
+                        </div>
+
+                        <div class="result-breakdown">
+                            <h3>Investment Summary</h3>
+                            <div class="breakdown-grid">
+                                <div class="breakdown-item">
+                                    <span class="label">Monthly Investment</span>
+                                    <span class="value" id="summaryMonthlyInvestment">₹5,000</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="label">Investment Period</span>
+                                    <span class="value" id="summaryInvestmentPeriod">10 Years</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="label">Expected Return Rate</span>
+                                    <span class="value" id="summaryReturnRate">12% p.a.</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="label">Step-up Increase</span>
+                                    <span class="value" id="summaryStepUp">10% Yearly</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="label">Inflation Rate</span>
+                                    <span class="value" id="summaryInflation">6% p.a.</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="label">Tax on Returns</span>
+                                    <span class="value" id="summaryTaxRate">10%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="projection-chart">
+                    <h2>Investment Projection</h2>
+                    <div class="chart-container">
+                        <canvas id="projectionChart"></canvas>
+                    </div>
+                    <div class="chart-legend" id="projectionLegend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: #3498db;"></span>
+                            <span>Total Investment</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: #2ecc71;"></span>
+                            <span>Wealth Gained</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sip-comparison">
+                    <h2>Compare SIP Scenarios</h2>
+                    <div class="comparison-grid">
+                        <div class="comparison-option">
+                            <h3>Current Plan</h3>
+                            <div class="input-group">
+                                <label>Monthly SIP (₹)</label>
+                                <input type="number" class="form-control compare-sip-amount" value="5000">
+                            </div>
+                            <div class="input-group">
+                                <label>Return Rate (% p.a.)</label>
+                                <input type="number" class="form-control compare-return-rate" value="12">
+                            </div>
+                            <div class="input-group">
+                                <label>Period (Years)</label>
+                                <input type="number" class="form-control compare-period" value="10">
+                            </div>
+                            <div class="comparison-result">
+                                <div>Maturity: <span class="compare-maturity">₹11,49,353</span></div>
+                                <div>Gain: <span class="compare-gain">₹5,49,353</span></div>
+                            </div>
+                        </div>
+
+                        <div class="comparison-option">
+                            <h3>Scenario 1</h3>
+                            <div class="input-group">
+                                <label>Monthly SIP (₹)</label>
+                                <input type="number" class="form-control compare-sip-amount" value="7500">
+                            </div>
+                            <div class="input-group">
+                                <label>Return Rate (% p.a.)</label>
+                                <input type="number" class="form-control compare-return-rate" value="12">
+                            </div>
+                            <div class="input-group">
+                                <label>Period (Years)</label>
+                                <input type="number" class="form-control compare-period" value="10">
+                            </div>
+                            <div class="comparison-result">
+                                <div>Maturity: <span class="compare-maturity">₹17,24,029</span></div>
+                                <div>Gain: <span class="compare-gain">₹8,24,029</span></div>
+                            </div>
+                        </div>
+
+                        <div class="comparison-option">
+                            <h3>Scenario 2</h3>
+                            <div class="input-group">
+                                <label>Monthly SIP (₹)</label>
+                                <input type="number" class="form-control compare-sip-amount" value="5000">
+                            </div>
+                            <div class="input-group">
+                                <label>Return Rate (% p.a.)</label>
+                                <input type="number" class="form-control compare-return-rate" value="14">
+                            </div>
+                            <div class="input-group">
+                                <label>Period (Years)</label>
+                                <input type="number" class="form-control compare-period" value="15">
+                            </div>
+                            <div class="comparison-result">
+                                <div>Maturity: <span class="compare-maturity">₹24,88,814</span></div>
+                                <div>Gain: <span class="compare-gain">₹17,88,814</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unique-features">
+                    <h2>Why Use Our SIP Calculator?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3>Accurate Projections</h3>
+                            <p>Get precise future value calculations based on your SIP investments, accounting for compounding returns.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Step-up SIP</h3>
+                            <p>Plan for increasing your SIP amount annually to keep up with inflation and income growth.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3>Scenario Analysis</h3>
+                            <p>Compare different investment scenarios to make informed decisions about your SIP strategy.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h3>Inflation & Tax</h3>
+                            <p>Get realistic estimates by accounting for inflation and tax implications on your returns.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="seo-content">
+                    <h2>How to Use the SIP Calculator</h2>
+                    <p>Our SIP Calculator helps you estimate the potential returns on your Systematic Investment Plan (SIP) investments. Here's how to use it:</p>
+                    
+                    <h3>1. Enter Investment Details</h3>
+                    <p>Input your monthly SIP amount, expected rate of return, and investment period. The calculator will show you the potential returns based on these inputs.</p>
+                    
+                    <h3>2. Use Advanced Options</h3>
+                    <p>Click on "Advanced Options" to include step-up SIP, inflation rate, tax on returns, and change investment frequency for more accurate projections.</p>
+                    
+                    <h3>3. Review Results</h3>
+                    <p>View the detailed breakdown of your investment, including total amount invested, wealth gained, and maturity amount.</p>
+                    
+                    <h3>4. Compare Scenarios</h3>
+                    <p>Use the comparison tool to evaluate different investment strategies and make informed decisions.</p>
+                    
+                    <h2>Understanding SIP (Systematic Investment Plan)</h2>
+                    <p>A Systematic Investment Plan (SIP) is an investment strategy where you invest a fixed amount regularly (monthly, quarterly, etc.) in mutual funds. It helps in rupee cost averaging and benefits from the power of compounding.</p>
+                    
+                    <h3>Benefits of SIP</h3>
+                    <ul>
+                        <li><strong>Rupee Cost Averaging:</strong> Buy more units when prices are low and fewer when prices are high.</li>
+                        <li><strong>Power of Compounding:</strong> Earn returns on both your principal and accumulated returns.</li>
+                        <li><strong>Disciplined Investing:</strong> Regular investments help in building wealth over time.</li>
+                        <li><strong>Flexibility:</strong> Start with small amounts and increase investments as your income grows.</li>
+                    </ul>
+                    
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <h3>What is SIP in mutual funds?</h3>
+                        <p>SIP (Systematic Investment Plan) is a method of investing a fixed amount regularly in mutual funds. It allows investors to invest small amounts periodically instead of a lump sum.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>How is SIP return calculated?</h3>
+                        <p>SIP returns are calculated using the compound interest formula: <code>FV = P × [((1 + r)^n - 1) / r] × (1 + r)</code> where P is the periodic investment, r is the periodic rate of return, and n is the number of periods.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>What is step-up SIP?</h3>
+                        <p>Step-up SIP allows you to increase your SIP amount periodically (usually annually) by a fixed percentage. This helps in increasing investments in line with income growth.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>How does inflation affect SIP returns?</h3>
+                        <p>Inflation reduces the purchasing power of money over time. Our calculator shows the real rate of return by accounting for inflation, giving you a clearer picture of your investment's actual growth.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop solution for all online tools and calculators. Free, fast, and easy to use.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="loan-emi-calculator.html">Loan EMI Calculator</a></li>
+                        <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li>
+                        <li><a href="gst-calculator.html">GST Calculator</a></li>
+                        <li><a href="discount-calculator.html">Discount Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="js/sip-calculator.js"></script>
+</body>
+</html>

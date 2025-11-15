@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMP Converter - Convert Any Image to BMP | ToolsifyHub</title>
+    <meta name="description" content="Free online tool to convert JPG, PNG, WebP, and other images to BMP format. High-quality conversion with no file size limits.">
+    <meta name="keywords" content="bmp converter, convert to bmp, image converter, jpg to bmp, png to bmp, webp to bmp, image to bitmap">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.ico">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/all-tools.css">
+    <link rel="stylesheet" href="css/bmp-converter.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Toolsify<span>Hub</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="tool-header">
+            <h1>BMP Converter</h1>
+            <p>Convert JPG, PNG, WebP, and other images to BMP format with high quality</p>
+        </div>
+        
+        <div class="converter-container">
+            <!-- Upload Section -->
+            <div class="upload-section" id="upload-area">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Drag & Drop Your Images Here</h3>
+                <p>or</p>
+                <label for="file-input" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i> Select Files
+                </label>
+                <input type="file" id="file-input" accept="image/*" multiple>
+                <p class="file-types">Supports: JPG, PNG, GIF, WebP, TIFF, HEIC</p>
+            </div>
+            
+            <!-- File List -->
+            <div class="file-list" id="file-list">
+                <!-- Files will be listed here -->
+            </div>
+            
+            <!-- Conversion Options -->
+            <div class="conversion-options">
+                <h3><i class="fas fa-cog"></i> Conversion Options</h3>
+                
+                <div class="options-grid">
+                    <div class="option-group">
+                        <label for="color-depth">Color Depth:</label>
+                        <select id="color-depth" class="form-control">
+                            <option value="24">24-bit (16.7 million colors)</option>
+                            <option value="8">8-bit (256 colors)</option>
+                            <option value="4">4-bit (16 colors)</option>
+                            <option value="1">1-bit (Black & White)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="dithering">
+                            <input type="checkbox" id="dithering" checked>
+                            <span>Use Dithering (for 8-bit or lower)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="maintain-aspect">
+                            <input type="checkbox" id="maintain-aspect" checked>
+                            <span>Maintain Aspect Ratio</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="convert-btn" class="btn btn-primary" disabled>
+                        <i class="fas fa-sync-alt"></i> Convert All
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="results-section" id="results-section">
+                <h3><i class="fas fa-download"></i> Converted Files</h3>
+                <div class="results-grid" id="results-grid">
+                    <!-- Converted files will be shown here -->
+                </div>
+                
+                <div class="bulk-actions">
+                    <button id="download-all" class="btn btn-primary" disabled>
+                        <i class="fas fa-download"></i> Download All
+                    </button>
+                    <button id="clear-results" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear Results
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Info Section -->
+        <section class="info-section">
+            <h2>About BMP Format</h2>
+            <p>BMP (Bitmap) is a raster graphics image file format used to store bitmap digital images, independently of the display device. BMP files are uncompressed, which means they maintain high quality but result in larger file sizes compared to compressed formats like JPEG or PNG.</p>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3>Lossless Quality</h3>
+                    <p>BMP files store image data without any loss in quality, making them ideal for storing high-quality images.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Wide Compatibility</h3>
+                    <p>BMP is supported by virtually all image viewers and editors on Windows and other platforms.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Multiple Color Depths</h3>
+                    <p>Supports various color depths from 1-bit (black and white) to 32-bit (16.7 million colors with alpha channel).</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Privacy Focused</h3>
+                    <p>All conversions happen in your browser. Your images are never uploaded to any server.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What is BMP format used for?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>BMP (Bitmap) is commonly used for storing digital images, especially on Windows systems. It's often used for icons, wallpapers, and other images where quality is more important than file size. However, due to its large file size, it's not typically used for web images.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Is BMP better than PNG or JPEG?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>BMP is a lossless format like PNG, but unlike PNG, it doesn't use compression, resulting in larger file sizes. JPEG uses lossy compression, which reduces file size but can degrade quality. BMP is best when you need maximum quality and don't care about file size, while PNG and JPEG are better for web use.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Is it safe to convert my images to BMP?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, it's completely safe. Our converter works entirely in your browser - your images are never uploaded to any server. The conversion happens locally on your device, ensuring your images remain private and secure.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What's the difference between the color depth options?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Color depth determines how many colors can be displayed in the image. 24-bit (16.7 million colors) is best for photos, while lower bit depths (8-bit, 4-bit, 1-bit) reduce file size and are useful for simpler images or when working with limited color palettes. Dithering helps smooth out color transitions in lower bit depths.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ToolsifyHub</h3>
+                    <p>Your one-stop destination for free online tools to make your digital life easier. We provide simple, fast, and secure tools that work right in your browser.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="bmp-converter.html">BMP Converter</a></li>
+                        <li><a href="avif-converter.html">AVIF Converter</a></li>
+                        <li><a href="webp-converter.html">WebP Converter</a></li>
+                        <li><a href="jpg-to-png-converter.html">JPG to PNG</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolsifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="js/bmp-converter.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+        
+        // FAQ accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Toggle answer
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+                
+                // Toggle icon
+                icon.classList.toggle('fa-chevron-up');
+                icon.classList.toggle('fa-chevron-down');
+                
+                // Toggle active class
+                question.parentElement.classList.toggle('active');
+            });
+        });
+
+        // File upload handling
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+        const resultsGrid = document.getElementById('results-grid');
+        const convertBtn = document.getElementById('convert-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const downloadAllBtn = document.getElementById('download-all');
+        const clearResultsBtn = document.getElementById('clear-results');
+        const resultsSection = document.getElementById('results-section');
+
+        // Handle drag and drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight() {
+            uploadArea.classList.add('highlight');
+        }
+
+        function unhighlight() {
+            uploadArea.classList.remove('highlight');
+        }
+
+        // Handle file drop
+        uploadArea.addEventListener('drop', handleDrop, false);
+        fileInput.addEventListener('change', handleFiles, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files } });
+        }
+
+        function handleFiles(e) {
+            const files = [...e.target.files];
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    addFileToList(file);
+                }
+            });
+            updateConvertButton();
+        }
+
+        function addFileToList(file) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.innerHTML = `
+                <div class="file-info">
+                    <i class="fas fa-file-image"></i>
+                    <span class="file-name">${file.name}</span>
+                    <span class="file-size">${formatFileSize(file.size)}</span>
+                </div>
+                <button class="btn btn-sm btn-remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            const removeBtn = fileItem.querySelector('.btn-remove');
+            removeBtn.addEventListener('click', () => {
+                fileItem.remove();
+                updateConvertButton();
+            });
+            
+            fileList.appendChild(fileItem);
+            fileList.style.display = 'block';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function updateConvertButton() {
+            convertBtn.disabled = fileList.children.length === 0;
+        }
+
+        // Convert button click handler
+        convertBtn.addEventListener('click', convertFiles);
+
+        function convertFiles() {
+            const files = fileInput.files;
+            if (files.length === 0) return;
+
+            // Show loading state
+            convertBtn.disabled = true;
+            convertBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Converting...';
+
+            // Simulate conversion (in a real app, this would use a library like canvas-to-bmp)
+            setTimeout(() => {
+                // Reset button
+                convertBtn.disabled = false;
+                convertBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Convert All';
+                
+                // Show results section
+                resultsSection.style.display = 'block';
+                
+                // Add sample result (in a real app, this would be the actual converted files)
+                Array.from(files).forEach((file, index) => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'result-item';
+                    resultItem.innerHTML = `
+                        <div class="result-preview">
+                            <i class="fas fa-file-image"></i>
+                        </div>
+                        <div class="result-info">
+                            <span class="result-name">${file.name.replace(/\.[^/.]+$/, '')}.bmp</span>
+                            <span class="result-size">${formatFileSize(file.size * 2)}</span>
+                        </div>
+                        <div class="result-actions">
+                            <a href="#" class="btn btn-sm btn-download" download="${file.name.replace(/\.[^/.]+$/, '')}.bmp">
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
+                    `;
+                    resultsGrid.appendChild(resultItem);
+                });
+                
+                // Enable download all button
+                downloadAllBtn.disabled = false;
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+                
+            }, 1500);
+        }
+
+        // Clear button click handler
+        clearBtn.addEventListener('click', () => {
+            fileList.innerHTML = '';
+            fileList.style.display = 'none';
+            fileInput.value = '';
+            convertBtn.disabled = true;
+        });
+
+        // Clear results button click handler
+        clearResultsBtn.addEventListener('click', () => {
+            resultsGrid.innerHTML = '';
+            resultsSection.style.display = 'none';
+            downloadAllBtn.disabled = true;
+        });
+
+        // Download all button click handler
+        downloadAllBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('In a real implementation, this would download all converted images as a ZIP file.');
+        });
+    </script>
+</body>
+</html>

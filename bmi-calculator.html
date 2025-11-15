@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online BMI calculator. Calculate your Body Mass Index and find out if you're at a healthy weight. Get personalized results and health recommendations.">
+    <meta name="keywords" content="BMI calculator, body mass index, healthy weight, weight calculator, BMI chart, BMI formula, calculate BMI, ideal weight, weight status">
+    <title>Free BMI Calculator | Calculate Your Body Mass Index | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/bmi-calculator.html" />
+    <meta property="og:title" content="Free BMI Calculator | Calculate Your Body Mass Index">
+    <meta property="og:description" content="Calculate your BMI (Body Mass Index) to find out if you're at a healthy weight. Get personalized results, ideal weight range, and health recommendations.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/bmi-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bmi-calculator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="bmi-calculator.html" class="active">BMI Calculator</a></li>
+                    <li><a href="date-calculator.html">Date Calculator</a></li>
+                    <li><a href="word-counter.html">Writing Tools</a></li>
+                    <li><a href="split-pdf.html">PDF Tools</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="bmi-calculator-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>BMI Calculator</h1>
+                <p class="subtitle">Calculate your Body Mass Index and find out if you're at a healthy weight</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="#">Health Tools</a> &gt; <span>BMI Calculator</span>
+                </div>
+            </div>
+            
+            <div class="tool-container">
+                <div class="bmi-calculator-container">
+                    <div class="calculator-grid">
+                        <div class="calculator-inputs">
+                            <h2><i class="fas fa-calculator"></i> Enter Your Details</h2>
+                            
+                            <div class="measurement-system">
+                                <p>Measurement System:</p>
+                                <div class="measurement-toggle">
+                                    <button id="metricBtn" class="active">Metric</button>
+                                    <button id="imperialBtn">Imperial</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Metric Inputs -->
+                            <div id="metricInputs">
+                                <div class="input-group">
+                                    <label for="heightCm">Height (cm)</label>
+                                    <div class="input-with-unit">
+                                        <input type="number" id="heightCm" class="form-control" min="50" max="250" step="0.1">
+                                        <span class="unit">cm</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="weightKg">Weight (kg)</label>
+                                    <div class="input-with-unit">
+                                        <input type="number" id="weightKg" class="form-control" min="20" max="300" step="0.1">
+                                        <span class="unit">kg</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Imperial Inputs -->
+                            <div id="imperialInputs" style="display: none;">
+                                <div class="input-group">
+                                    <label>Height</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <div style="flex: 1;">
+                                            <div class="input-with-unit">
+                                                <input type="number" id="heightFt" class="form-control" min="1" max="8" placeholder="Feet">
+                                                <span class="unit">ft</span>
+                                            </div>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div class="input-with-unit">
+                                                <input type="number" id="heightIn" class="form-control" min="0" max="11" placeholder="Inches">
+                                                <span class="unit">in</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Weight</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <div style="flex: 1;">
+                                            <div class="input-with-unit">
+                                                <input type="number" id="weightSt" class="form-control" min="3" max="50" placeholder="Stone">
+                                                <span class="unit">st</span>
+                                            </div>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div class="input-with-unit">
+                                                <input type="number" id="weightLb" class="form-control" min="0" max="13" placeholder="Pounds">
+                                                <span class="unit">lb</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="button-group" style="margin-top: 20px;">
+                                <button id="calculateBmi" class="btn btn-primary">
+                                    <i class="fas fa-calculator"></i> Calculate BMI
+                                </button>
+                                <button id="resetBmi" class="btn btn-secondary">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bmi-results">
+                            <h2><i class="fas fa-chart-line"></i> Your Results</h2>
+                            
+                            <div class="bmi-value" id="bmiValue">--</div>
+                            <div class="bmi-category" id="bmiCategory">--</div>
+                            
+                            <div class="bmi-scale">
+                                <div class="bmi-indicator"></div>
+                            </div>
+                            <div class="bmi-scale-labels">
+                                <span>Underweight<br>&lt;18.5</span>
+                                <span>Normal<br>18.5-24.9</span>
+                                <span>Overweight<br>25-29.9</span>
+                                <span>Obese<br>30+</span>
+                            </div>
+                            
+                            <div class="healthy-range" style="margin-top: 25px;">
+                                <p><strong>Healthy BMI range:</strong> 18.5 - 24.9</p>
+                                <p><strong>Healthy weight for your height:</strong> <span id="healthyWeightRange">--</span></p>
+                                <p><strong>Ideal weight range (BMI 20-25):</strong> <span id="idealWeightRange">--</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="unique-features">
+                    <h2>Why Use Our BMI Calculator?</h2>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>Health Assessment</h3>
+                            <p>Quickly assess if you're at a healthy weight based on your height and weight measurements.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h3>Dual Measurement</h3>
+                            <p>Switch between metric and imperial units with a single click for your convenience.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3>Detailed Analysis</h3>
+                            <p>Get detailed information about your weight status and healthy weight range for your height.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <article class="seo-content">
+                    <h2>Understanding Your BMI Results</h2>
+                    <p>Body Mass Index (BMI) is a numerical value of your weight in relation to your height. It's a useful screening tool to identify potential weight problems, but it's not a diagnostic tool. Here's how to interpret your BMI results:</p>
+                    
+                    <div class="bmi-categories">
+                        <div class="bmi-category-item">
+                            <h3>Underweight (Below 18.5)</h3>
+                            <p>A BMI below 18.5 indicates that you may be underweight. Being underweight could be a sign of malnutrition or other health conditions. Consider consulting with a healthcare provider to determine if you need to gain weight.</p>
+                        </div>
+                        
+                        <div class="bmi-category-item">
+                            <h3>Normal weight (18.5 - 24.9)</h3>
+                            <p>A BMI between 18.5 and 24.9 is considered a healthy weight range. People in this range typically have a lower risk of weight-related health problems. Maintain your weight through a balanced diet and regular physical activity.</p>
+                        </div>
+                        
+                        <div class="bmi-category-item">
+                            <h3>Overweight (25 - 29.9)</h3>
+                            <p>A BMI between 25 and 29.9 indicates that you may be overweight. This can increase your risk of developing health problems such as heart disease, high blood pressure, and type 2 diabetes. Consider lifestyle changes to reach a healthier weight.</p>
+                        </div>
+                        
+                        <div class="bmi-category-item">
+                            <h3>Obese (30 and above)</h3>
+                            <p>A BMI of 30 or higher indicates obesity, which is associated with an increased risk of serious health conditions including heart disease, stroke, type 2 diabetes, and certain cancers. Consult with a healthcare provider for guidance on weight management.</p>
+                        </div>
+                    </div>
+                    
+                    <h2>Limitations of BMI</h2>
+                    <p>While BMI is a useful screening tool, it has some limitations:</p>
+                    
+                    <ul class="feature-list">
+                        <li><strong>Muscle mass:</strong> BMI doesn't distinguish between muscle and fat. Athletes with high muscle mass may have a high BMI without excess fat.</li>
+                        <li><strong>Body composition:</strong> It doesn't account for the distribution of fat in the body, which can affect health risks.</li>
+                        <li><strong>Age and sex differences:</strong> BMI doesn't account for natural variations in body composition between men and women or changes that occur with age.</li>
+                        <li><strong>Ethnic differences:</strong> Different ethnic groups may have different body compositions and associated health risks at the same BMI.</li>
+                    </ul>
+                    
+                    <h2>Tips for Maintaining a Healthy Weight</h2>
+                    <p>Whether you're looking to lose, gain, or maintain your weight, these tips can help:</p>
+                    
+                    <div class="tips-grid">
+                        <div class="tip">
+                            <h3><i class="fas fa-utensils"></i> Balanced Diet</h3>
+                            <p>Eat a variety of foods including fruits, vegetables, whole grains, lean proteins, and healthy fats. Practice portion control and be mindful of calorie intake.</p>
+                        </div>
+                        
+                        <div class="tip">
+                            <h3><i class="fas fa-dumbbell"></i> Regular Exercise</h3>
+                            <p>Aim for at least 150 minutes of moderate-intensity aerobic activity or 75 minutes of vigorous activity each week, plus muscle-strengthening activities on 2 or more days.</p>
+                        </div>
+                        
+                        <div class="tip">
+                            <h3><i class="fas fa-glass-whiskey"></i> Stay Hydrated</h3>
+                            <p>Drink plenty of water throughout the day. Sometimes thirst can be mistaken for hunger, leading to unnecessary snacking.</p>
+                        </div>
+                        
+                        <div class="tip">
+                            <h3><i class="fas fa-moon"></i> Adequate Sleep</h3>
+                            <p>Aim for 7-9 hours of quality sleep per night. Poor sleep can affect hormones that regulate hunger and appetite.</p>
+                        </div>
+                    </div>
+                    
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq">
+                        <h3>What is a good BMI for my age?</h3>
+                        <p>For adults aged 20 and older, the standard BMI categories apply regardless of age or gender. However, as people age, having a slightly higher BMI (in the normal or slightly overweight range) may be associated with better health outcomes in older adults.</p>
+                        
+                        <h3>How often should I check my BMI?</h3>
+                        <p>For most adults, checking your BMI once or twice a year is sufficient, unless you're actively trying to lose or gain weight. More frequent measurements may be helpful if you're making significant lifestyle changes.</p>
+                        
+                        <h3>Is BMI accurate for athletes?</h3>
+                        <p>BMI may overestimate body fat in athletes and others with a muscular build because muscle weighs more than fat. Additional measurements like body fat percentage may provide a more accurate assessment for very muscular individuals.</p>
+                        
+                        <h3>Can children use this BMI calculator?</h3>
+                        <p>This calculator is designed for adults. Children and teens have different BMI calculations that account for age and sex. Please consult a healthcare provider for pediatric BMI assessment.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools to make your digital life easier.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Health Tools</h4>
+                    <ul>
+                        <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                        <li><a href="#">Calorie Calculator</a></li>
+                        <li><a href="#">Ideal Weight Calculator</a></li>
+                        <li><a href="#">Body Fat Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="age-calculator.html">Age Calculator</a></li>
+                        <li><a href="date-calculator.html">Date Calculator</a></li>
+                        <li><a href="word-counter.html">Word Counter</a></li>
+                        <li><a href="character-counter.html">Character Counter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+                <p class="disclaimer">The BMI Calculator is for informational purposes only and is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bmi-calculator.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

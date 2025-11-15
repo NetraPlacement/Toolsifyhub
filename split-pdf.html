@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Split PDF files into multiple documents quickly and easily. Extract specific pages or split by page ranges. No watermarks, no registration required.">
+    <meta name="keywords" content="split PDF, extract PDF pages, divide PDF, PDF splitter, split PDF online, PDF page extractor, separate PDF pages">
+    <title>Split PDF Online - Extract PDF Pages for Free | No Watermarks | ToolifyHub</title>
+    <!-- PDF.js Library will be loaded at the end of the body -->
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.toolsifyhub.com/split-pdf.html" />
+    <meta property="og:title" content="Split PDF Online - Extract PDF Pages for Free | ToolifyHub">
+    <meta property="og:description" content="Split PDF files into multiple documents or extract specific pages. No watermarks, no registration required. Free online PDF splitter tool.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/split-pdf.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/merge-pdf.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">PDF Tools</a></li>
+                    <li><a href="#">Student Tools</a></li>
+                    <li><a href="#">Calculators</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="merge-pdf-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Split PDF Online for Free</h1>
+                <p class="subtitle">Extract pages from your PDF or split into multiple files. No watermarks, no registration required. Split PDFs in seconds and download instantly.</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="./index.html">PDF Tools</a> &gt; <span>Split PDF</span>
+                </div>
+
+            </div>
+
+            <div class="tool-container">
+                <!-- Upload Area -->
+                <div class="upload-area" id="dropArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-file-pdf"></i>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3>Drop PDF file here</h3>
+                    <p>or</p>
+                    <label for="fileInput" class="btn-primary">Select File</label>
+                    <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                    <p class="file-info">Up to 50MB file size</p>
+                </div>
+
+                <!-- PDF List -->
+                <div class="pdf-list-container" id="pdfListContainer" style="display: none;">
+                    <div class="pdf-list-header">
+                        <h3>Selected File</h3>
+                    </div>
+                    <div class="pdf-list" id="pdfList">
+                        <!-- PDF item will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- PDF Preview and Split Options -->
+                <div class="split-options" id="splitOptions" style="display: none;">
+                    <div class="split-options-header">
+                        <h3>Split Options</h3>
+                        <div class="view-options">
+                            <button class="view-option active" data-view="all" id="viewAllBtn">All Pages</button>
+                            <button class="view-option" data-view="select" id="selectPagesBtn">Select Pages</button>
+                        </div>
+                    </div>
+
+                    <!-- PDF Pages Preview -->
+                    <div class="pdf-preview-container">
+                        <div class="pdf-pages" id="pdfPages">
+                            <!-- PDF pages will be rendered here -->
+                            <div class="loading-pages">
+                                <div class="spinner"></div>
+                                <p>Loading pages...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Split Options -->
+                    <div class="split-methods">
+                        <div class="split-method" id="extractPagesMethod">
+                            <h4>Extract Pages</h4>
+                            <p>Select specific pages to extract into a new PDF</p>
+                            <div class="selected-pages" id="selectedPages">
+                                No pages selected
+                            </div>
+                            <button class="btn btn-primary" id="extractBtn" disabled>Extract Selected Pages</button>
+                        </div>
+
+                        <div class="split-method" id="splitAllMethod">
+                            <h4>Split All Pages</h4>
+                            <p>Create a separate PDF for each page</p>
+                            <button class="btn btn-outline" id="splitAllBtn">Split All Pages</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="cancelBtn">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" id="downloadBtn" style="display: none;">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <section class="how-it-works">
+                <h2>How to Split PDF Files in 3 Simple Steps</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Upload PDF</h3>
+                        <p>Drag and drop your PDF file or click to browse files on your computer.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Choose Split Option</h3>
+                        <p>Select pages to extract or split by page ranges.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Download</h3>
+                        <p>Download your split PDF files instantly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us Section -->
+            <section class="why-choose-section">
+                <h2>Why Choose Our PDF Splitter?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Secure Processing</h3>
+                        <p>Your files are automatically deleted from our servers after processing. No one else can access your documents.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Lightning Fast</h3>
+                        <p>Split PDF files in seconds, regardless of their size or number of pages.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-lock"></i>
+                        <h3>No Watermarks</h3>
+                        <p>Get clean, professional PDFs without any watermarks or limitations.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Related Tools Section -->
+            <section class="related-tools">
+                <h2>Explore More PDF Tools</h2>
+                <p class="section-subtitle">Discover our collection of powerful PDF utilities to enhance your document workflow</p>
+                
+                <div class="tools-grid">
+                    <a href="merge-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-object-group"></i>
+                        </div>
+                        <h3>Merge PDF</h3>
+                        <p>Combine multiple PDFs into one document with our easy-to-use online tool</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    
+                    <a href="compress-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </div>
+                        <h3>Compress PDF</h3>
+                        <p>Reduce PDF file size while maintaining good quality for sharing and storage</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    
+                    <a href="pdf-to-word.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <h3>PDF to Word</h3>
+                        <p>Convert PDF files to editable Word documents while preserving formatting</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    
+                    <a href="jpg-to-pdf.html" class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-image"></i>
+                        </div>
+                        <h3>JPG to PDF</h3>
+                        <p>Convert multiple images to a single PDF document with customizable settings</p>
+                        <span class="tool-link">Try Now <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <p class="section-subtitle">Find answers to common questions about splitting PDF files</p>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is it free to split PDF files?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, our PDF splitter is completely free to use with no hidden charges. You can split as many PDFs as you want without any limitations.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I split a PDF into multiple files?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Simply upload your PDF, choose your preferred split option (by page range or split every X pages), and click the "Split PDF" button. Your files will be ready to download in seconds.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is my data secure when using this tool?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely. We take your privacy seriously. Your files are processed securely using SSL encryption and are automatically deleted from our servers after processing.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Can I split password-protected PDFs?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>For security reasons, our tool cannot process password-protected PDFs. Please remove the password protection before uploading your file.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Loading Overlay -->
+        <div class="loading-container" id="loadingContainer" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <h3>Processing your request</h3>
+                <p id="progressText">Please wait while we process your PDF...</p>
+                <div class="progress-container">
+                    <div class="progress">
+                        <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="progress-percentage">0%</div>
+                </div>
+            </div>
+        </div>
+        
+        <style>
+            .loading-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 255, 255, 0.9);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            .loading-content {
+                text-align: center;
+                max-width: 500px;
+                padding: 40px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            }
+            .spinner {
+                width: 50px;
+                height: 50px;
+                margin: 0 auto 20px;
+                border: 5px solid #f3f3f3;
+                border-top: 5px solid #4CAF50;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            .progress-container {
+                width: 100%;
+                max-width: 400px;
+                margin: 20px auto 0;
+            }
+            .progress {
+                height: 8px;
+                background-color: #e9ecef;
+                border-radius: 4px;
+                overflow: hidden;
+                margin-bottom: 5px;
+            }
+            .progress-bar {
+                height: 100%;
+                background-color: #4CAF50;
+                transition: width 0.3s ease;
+            }
+            .progress-percentage {
+                text-align: right;
+                font-size: 14px;
+                color: #6c757d;
+            }
+            .success-message {
+                text-align: center;
+                padding: 20px;
+            }
+            .success-message i {
+                font-size: 48px;
+                color: #28a745;
+                margin-bottom: 15px;
+                display: block;
+            }
+            .success-message h3 {
+                color: #28a745;
+                margin-bottom: 10px;
+            }
+            .success-message p {
+                color: #6c757d;
+                margin: 0;
+            }
+        </style>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools to simplify your digital life.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="merge-pdf.html">Merge PDF</a></li>
+                        <li><a href="split-pdf.html">Split PDF</a></li>
+                        <li><a href="compress-pdf.html">Compress PDF</a></li>
+                        <li><a href="pdf-to-word.html">PDF to Word</a></li>
+                        <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PDF-lib for PDF manipulation -->
+    <script src="https://unpkg.com/pdf-lib@^1.16.0/dist/pdf-lib.min.js"></script>
+    <!-- JSZip for creating zip archives -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+    <!-- PDF.js for rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script>
+        // Set the worker source for PDF.js
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js';
+        }
+    </script>
+    <script src="js/script.js"></script>
+    <script src="js/split-pdf.js"></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Compound Interest Calculator. Calculate how your investments can grow over time with compound interest. Plan your savings, investments, and financial goals effectively.">
+    <meta name="keywords" content="compound interest calculator, interest calculator, investment calculator, savings calculator, financial calculator, compound interest formula, calculate interest, investment growth calculator, retirement calculator, SIP calculator">
+    <title>Compound Interest Calculator | Calculate Investment Growth | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/compound-interest-calculator.html" />
+    <meta property="og:title" content="Compound Interest Calculator | Calculate Investment Growth">
+    <meta property="og:description" content="Calculate how your investments can grow over time with our advanced compound interest calculator. Plan your financial future with accurate projections.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/compound-interest-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/compound-interest-calculator.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="loan-emi-calculator.html">Loan EMI Calculator</a></li>
+                    <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                    <li><a href="compound-interest-calculator.html" class="active">Compound Interest</a></li>
+                    <li><a href="gst-calculator.html">GST Calculator</a></li>
+                    <li><a href="discount-calculator.html">Discount Calculator</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="compound-interest-calculator">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Compound Interest Calculator</h1>
+                <p class="subtitle">See how your money can grow with the power of compound interest</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <span>Compound Interest Calculator</span>
+                </div>
+            </div>
+
+            <div class="calculator-container">
+                <div class="calculator-grid">
+                    <!-- Input Section -->
+                    <div class="calculator-inputs">
+                        <h2><i class="fas fa-calculator"></i> Input Parameters</h2>
+                        
+                        <div class="input-group">
+                            <label for="principal">Principal Amount (₹)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                                <input type="number" id="principal" class="form-control" placeholder="10,000" min="0" step="1000">
+                            </div>
+                            <div class="input-range">
+                                <input type="range" id="principalRange" min="1000" max="10000000" step="1000" value="10000">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="monthlyContribution">Monthly Contribution (₹)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-wallet"></i>
+                                <input type="number" id="monthlyContribution" class="form-control" placeholder="1,000" min="0" step="100">
+                            </div>
+                            <div class="input-range">
+                                <input type="range" id="contributionRange" min="0" max="100000" step="100" value="1000">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="years">Time Period (Years)</label>
+                            <div class="input-with-icon">
+                                <i class="far fa-calendar-alt"></i>
+                                <input type="number" id="years" class="form-control" placeholder="10" min="1" max="100">
+                            </div>
+                            <div class="input-range">
+                                <input type="range" id="yearsRange" min="1" max="50" value="10">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="rate">Annual Interest Rate (%)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-percentage"></i>
+                                <input type="number" id="rate" class="form-control" placeholder="8" min="0.1" max="30" step="0.1">
+                            </div>
+                            <div class="input-range">
+                                <input type="range" id="rateRange" min="0.1" max="30" step="0.1" value="8">
+                            </div>
+                        </div>
+
+                        <!-- Advanced Options Toggle -->
+                        <div class="advanced-options">
+                            <button type="button" class="btn-advance" id="toggleAdvanced">
+                                <i class="fas fa-cog"></i> Advanced Options
+                            </button>
+                            
+                            <div class="advanced-panel" id="advancedPanel">
+                                <div class="input-group">
+                                    <label for="compounding">Compounding Frequency</label>
+                                    <select id="compounding" class="form-control">
+                                        <option value="1">Annually</option>
+                                        <option value="2">Semi-Annually</option>
+                                        <option value="4" selected>Quarterly</option>
+                                        <option value="12">Monthly</option>
+                                        <option value="365">Daily</option>
+                                        <option value="0">Continuous</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="inflationRate">Inflation Rate (%)</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                        <input type="number" id="inflationRate" class="form-control" placeholder="6" min="0" max="20" step="0.1" value="6">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="taxRate">Tax Rate on Interest (%)</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-receipt"></i>
+                                        <input type="number" id="taxRate" class="form-control" placeholder="10" min="0" max="50" step="0.1" value="10">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>
+                                        <input type="checkbox" id="adjustForInflation" checked>
+                                        Adjust for Inflation
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" id="includeTax" checked>
+                                        Include Tax
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="button" class="btn-calculate" id="calculate">
+                                <i class="fas fa-calculator"></i> Calculate
+                            </button>
+                            <button type="button" class="btn-reset" id="reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="calculator-results">
+                        <h2><i class="fas fa-chart-pie"></i> Results Summary</h2>
+                        
+                        <div class="result-summary">
+                            <div class="result-card">
+                                <div class="result-icon">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <div class="result-content">
+                                    <div class="result-label">Total Investment</div>
+                                    <div class="result-value" id="totalInvestment">₹0</div>
+                                </div>
+                            </div>
+
+                            <div class="result-card">
+                                <div class="result-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="result-content">
+                                    <div class="result-label">Total Interest</div>
+                                    <div class="result-value" id="totalInterest">₹0</div>
+                                </div>
+                            </div>
+
+                            <div class="result-card">
+                                <div class="result-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div class="result-content">
+                                    <div class="result-label">Final Amount</div>
+                                    <div class="result-value" id="finalAmount">₹0</div>
+                                </div>
+                            </div>
+
+                            <div class="result-card">
+                                <div class="result-icon">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                                <div class="result-content">
+                                    <div class="result-label">Real Value (Inflation Adjusted)</div>
+                                    <div class="result-value" id="realValue">₹0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart Section -->
+                        <div class="chart-container">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+
+                        <!-- Detailed Results -->
+                        <div class="detailed-results">
+                            <div class="result-row">
+                                <span class="result-label">Annual Return:</span>
+                                <span class="result-amount" id="annualReturn">₹0</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Monthly Return:</span>
+                                <span class="result-amount" id="monthlyReturn">₹0</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Total Tax:</span>
+                                <span class="result-amount" id="totalTax">₹0</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">After Tax Amount:</span>
+                                <span class="result-amount" id="afterTaxAmount">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yearly Breakdown -->
+                <div class="yearly-breakdown">
+                    <h2><i class="fas fa-table"></i> Yearly Breakdown</h2>
+                    <div class="table-responsive">
+                        <table id="breakdownTable">
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Start Balance</th>
+                                    <th>Interest</th>
+                                    <th>Contributions</th>
+                                    <th>End Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="breakdownBody">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="export-buttons">
+                        <button class="btn-export" id="exportPdf">
+                            <i class="fas fa-file-pdf"></i> Export as PDF
+                        </button>
+                        <button class="btn-export" id="exportExcel">
+                            <i class="fas fa-file-excel"></i> Export as Excel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unique Features Section -->
+            <div class="unique-features">
+                <h2>Why Use Our Compound Interest Calculator?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Visual Growth Projection</h3>
+                        <p>See your investment growth through interactive charts and detailed year-by-year breakdowns.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Advanced Calculations</h3>
+                        <p>Account for inflation, taxes, and different compounding frequencies for precise results.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Fully responsive design that works perfectly on all devices, from mobile to desktop.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Private & Secure</h3>
+                        <p>All calculations are done in your browser. Your data never leaves your device.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO Content -->
+            <article class="seo-content">
+                <h2>How to Use the Compound Interest Calculator</h2>
+                <p>Our Compound Interest Calculator helps you understand how your investments can grow over time. Here's how to use it:</p>
+                
+                <h3>1. Enter Your Investment Details</h3>
+                <p>Start by entering your principal amount, monthly contributions, investment period, and expected annual return rate. The calculator will show you how your investment could grow over time.</p>
+                
+                <h3>2. Adjust Advanced Settings</h3>
+                <p>Click on "Advanced Options" to customize your calculation:</p>
+                <ul>
+                    <li><strong>Compounding Frequency:</strong> Choose how often interest is compounded (annually, quarterly, monthly, or daily)</li>
+                    <li><strong>Inflation Rate:</strong> See the real value of your investment by accounting for inflation</li>
+                    <li><strong>Tax Rate:</strong> Calculate after-tax returns based on your tax bracket</li>
+                </ul>
+                
+                <h3>3. Review Your Results</h3>
+                <p>The calculator will show you:</p>
+                <ul>
+                    <li>Total amount invested</li>
+                    <li>Total interest earned</li>
+                    <li>Final investment value</li>
+                    <li>Purchasing power after inflation</li>
+                    <li>Detailed year-by-year breakdown</li>
+                </ul>
+                
+                <h2>Understanding Compound Interest</h2>
+                <p>Compound interest is the interest on a loan or deposit calculated based on both the initial principal and the accumulated interest from previous periods. It's often referred to as "interest on interest" and can help your money grow faster than simple interest, which is calculated only on the principal amount.</p>
+                
+                <h3>The Power of Compounding</h3>
+                <p>The key to building wealth through compound interest is time. The longer your money is invested, the more time it has to grow. Even small, regular contributions can lead to significant growth over long periods.</p>
+                
+                <h3>Factors Affecting Compound Interest</h3>
+                <ul>
+                    <li><strong>Principal Amount:</strong> The initial amount of money you invest</li>
+                    <li><strong>Interest Rate:</strong> The rate at which your investment grows</li>
+                    <li><strong>Time:</strong> The length of time your money is invested</li>
+                    <li><strong>Compounding Frequency:</strong> How often interest is calculated and added to your principal</li>
+                    <li><strong>Additional Contributions:</strong> Regular investments can significantly boost your returns</li>
+                </ul>
+                
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <h3>What's the difference between simple and compound interest? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Simple interest is calculated only on the original principal amount, while compound interest is calculated on the principal amount plus any accumulated interest. This means that with compound interest, you earn interest on your interest, leading to exponential growth over time.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>How often should interest be compounded? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>The more frequently interest is compounded, the more you'll earn. Daily compounding will yield slightly more than monthly, which yields more than quarterly, and so on. However, the difference becomes more significant over longer periods and with larger balances.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>How does inflation affect my investment? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Inflation reduces the purchasing power of money over time. Even if your investment grows in nominal terms, its real value (purchasing power) might be less if the growth rate doesn't outpace inflation. Our calculator shows both nominal and inflation-adjusted returns.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Should I include taxes in my calculation? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Yes, considering taxes gives you a more accurate picture of your actual returns. Interest income is typically taxable, so accounting for taxes helps you understand your net returns. The tax rate depends on your income bracket and the type of investment.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>How can I maximize my compound interest returns? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>To maximize compound interest:</p>
+                        <ul>
+                            <li>Start investing as early as possible</li>
+                            <li>Invest regularly and consistently</li>
+                            <li>Reinvest your earnings</li>
+                            <li>Look for higher interest rates (within your risk tolerance)</li>
+                            <li>Minimize fees and taxes where possible</li>
+                            <li>Be patient and maintain a long-term perspective</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools and calculators to simplify your financial planning and daily tasks.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="loan-emi-calculator.html">Loan EMI Calculator</a></li>
+                        <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li>
+                        <li><a href="gst-calculator.html">GST Calculator</a></li>
+                        <li><a href="discount-calculator.html">Discount Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/compound-interest-calculator.js"></script>
+    <script>
+        // Update current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav').classList.toggle('active');
+        });
+        
+        // FAQ accordion
+        document.querySelectorAll('.faq-item h3').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Toggle answer visibility
+                if (answer.style.maxHeight) {
+                    answer.style.maxHeight = null;
+                    answer.style.padding = '0 15px';
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    answer.style.padding = '15px';
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

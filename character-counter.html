@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online character counter tool. Count characters, words, sentences, and paragraphs in real-time. Perfect for social media, essays, and content creation.">
+    <meta name="keywords" content="character counter, character count, online character counter, text length checker, social media counter, tweet counter, character limit checker">
+    <title>Free Online Character Counter | Count Characters & Words | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/character-counter.html" />
+    <meta property="og:title" content="Free Online Character Counter | Count Characters & Words">
+    <meta property="og:description" content="Accurate character and word counter tool. Perfect for social media posts, essays, and content creation. Get detailed text analysis instantly.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/character-counter.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/character-counter.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="#" class="active">Character Counter</a></li>
+                    <li><a href="grammar-checker.html">Grammar Checker</a></li>
+                    <li><a href="remove-extra-space.html">Space Remover</a></li>
+                    <li><a href="#">PDF Tools</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="character-counter-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Free Online Character Counter Tool</h1>
+                <p class="subtitle">Count characters, words, sentences, and paragraphs in real-time. Perfect for social media, essays, and content creation.</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="#">Writing Tools</a> &gt; <span>Character Counter</span>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <div class="character-counter-container">
+                    <div class="input-section">
+                        <div class="toolbar">
+                            <button id="clearBtn" class="btn" title="Clear Text"><i class="fas fa-eraser"></i> Clear</button>
+                            <button id="pasteBtn" class="btn" title="Paste Text"><i class="fas fa-paste"></i> Paste</button>
+                            <div class="file-upload">
+                                <input type="file" id="fileInput" accept=".txt,.doc,.docx,.pdf">
+                                <button class="btn" id="uploadBtn"><i class="fas fa-upload"></i> Upload File</button>
+                            </div>
+                        </div>
+                        
+                        <div class="text-input-container">
+                            <textarea id="textInput" placeholder="Type or paste your text here to count characters..." rows="10"></textarea>
+                            <div class="character-limit-container">
+                                <div class="character-limit">
+                                    <label for="charLimit">Set character limit:</label>
+                                    <input type="number" id="charLimit" min="1" value="280" placeholder="Enter limit">
+                                    <button id="applyLimitBtn" class="btn btn-small">Apply</button>
+                                </div>
+                                <div class="common-limits">
+                                    <span>Common limits:</span>
+                                    <button class="btn-tiny" data-limit="140">Tweet (140)</button>
+                                    <button class="btn-tiny" data-limit="280">Tweet (280)</button>
+                                    <button class="btn-tiny" data-limit="5000">Facebook (5,000)</button>
+                                    <button class="btn-tiny" data-limit="2200">Instagram (2,200)</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="copyBtn" class="btn" title="Copy to Clipboard"><i class="far fa-copy"></i> Copy Text</button>
+                            <button id="downloadBtn" class="btn" title="Download Text"><i class="fas fa-download"></i> Download</button>
+                            <button id="shareBtn" class="btn" title="Share"><i class="fas fa-share-alt"></i> Share</button>
+                        </div>
+                    </div>
+                    
+                    <div class="results-section">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-value" id="charCount">0</div>
+                                <div class="stat-label">Characters</div>
+                                <div class="stat-detail" id="charCountDetail">
+                                    <span id="charWithSpaces">0 with spaces</span>
+                                    <span id="charWithoutSpaces">0 without spaces</span>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="wordCount">0</div>
+                                <div class="stat-label">Words</div>
+                                <div class="stat-detail" id="wordCountDetail">
+                                    <span id="uniqueWords">0 unique</span>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="sentenceCount">0</div>
+                                <div class="stat-label">Sentences</div>
+                                <div class="stat-detail" id="sentenceDetail">
+                                    <span id="avgSentenceLength">0 words/sentence</span>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="paragraphCount">0</div>
+                                <div class="stat-label">Paragraphs</div>
+                                <div class="stat-detail" id="paragraphDetail">
+                                    <span id="avgParagraphLength">0 sentences/paragraph</span>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="readingTime">0</div>
+                                <div class="stat-label">Reading Time</div>
+                                <div class="stat-detail" id="readingTimeDetail">
+                                    <span id="speakingTime">0 min speaking</span>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="charLimitDisplay">∞</div>
+                                <div class="stat-label">Character Limit</div>
+                                <div class="stat-detail" id="limitStatus">
+                                    <span id="remainingChars">No limit set</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-labels">
+                                <span>Character Usage</span>
+                                <span id="progressText">0/∞</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" id="charProgress"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-limits">
+                            <h3>Social Media Character Limits</h3>
+                            <div class="social-grid">
+                                <div class="social-item twitter">
+                                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                                    <div class="social-info">
+                                        <div class="social-name">Twitter</div>
+                                        <div class="social-limit">280 characters</div>
+                                        <div class="social-status" id="twitterStatus">
+                                            <span class="status-text">0% used</span>
+                                            <div class="social-progress">
+                                                <div class="social-progress-bar" id="twitterProgress"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="social-item facebook">
+                                    <div class="social-icon"><i class="fab fa-facebook"></i></div>
+                                    <div class="social-info">
+                                        <div class="social-name">Facebook</div>
+                                        <div class="social-limit">63,206 characters</div>
+                                        <div class="social-status" id="facebookStatus">
+                                            <span class="status-text">0% used</span>
+                                            <div class="social-progress">
+                                                <div class="social-progress-bar" id="facebookProgress"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="social-item instagram">
+                                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                                    <div class="social-info">
+                                        <div class="social-name">Instagram</div>
+                                        <div class="social-limit">2,200 characters</div>
+                                        <div class="social-status" id="instagramStatus">
+                                            <span class="status-text">0% used</span>
+                                            <div class="social-progress">
+                                                <div class="social-progress-bar" id="instagramProgress"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="social-item linkedin">
+                                    <div class="social-icon"><i class="fab fa-linkedin"></i></div>
+                                    <div class="social-info">
+                                        <div class="social-name">LinkedIn</div>
+                                        <div class="social-limit">3,000 characters</div>
+                                        <div class="social-status" id="linkedinStatus">
+                                            <span class="status-text">0% used</span>
+                                            <div class="social-progress">
+                                                <div class="social-progress-bar" id="linkedinProgress"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SEO Content -->
+                <article class="seo-content">
+                    <h2>Why Use Our Character Counter Tool?</h2>
+                    <p>In today's digital world, character limits are everywhere - from social media posts to professional documents. Our character counter helps you stay within limits and optimize your content for maximum impact.</p>
+                    
+                    <h3>Perfect for Social Media</h3>
+                    <p>Different platforms have different character limits. Our tool helps you craft the perfect post for each platform:</p>
+                    <ul>
+                        <li><strong>Twitter:</strong> 280 characters for tweets</li>
+                        <li><strong>Facebook:</strong> 63,206 characters for posts</li>
+                        <li><strong>Instagram:</strong> 2,200 characters for captions</li>
+                        <li><strong>LinkedIn:</strong> 3,000 characters for posts</li>
+                    </ul>
+                    
+                    <h3>Ideal for Various Use Cases</h3>
+                    <div class="use-cases">
+                        <div class="use-case">
+                            <h4><i class="fas fa-hashtag"></i> Social Media Managers</h4>
+                            <p>Create optimized posts that fit perfectly within each platform's character limits while maintaining your message's impact.</p>
+                        </div>
+                        <div class="use-case">
+                            <h4><i class="fas fa-graduation-cap"></i> Students</h4>
+                            <p>Ensure your essays and assignments meet specific length requirements with precise character and word counts.</p>
+                        </div>
+                        <div class="use-case">
+                            <h4><i class="fas fa-bullhorn"></i> Marketers</h4>
+                            <p>Craft compelling ad copy and meta descriptions that stay within platform constraints.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>How to Use Our Character Counter</h3>
+                    <ol>
+                        <li>Type or paste your text into the text area above</li>
+                        <li>View real-time character, word, and sentence counts</li>
+                        <li>Set a custom character limit or choose from common presets</li>
+                        <li>Check your text against various social media platform limits</li>
+                        <li>Copy, download, or share your text as needed</li>
+                    </ol>
+                    
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq">
+                        <div class="faq-item">
+                            <h4>What's the difference between characters with and without spaces?</h4>
+                            <p>Character count with spaces includes all characters in your text, including spaces between words. Character count without spaces excludes spaces, counting only letters, numbers, and punctuation.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>How accurate is the reading time calculation?</h4>
+                            <p>Reading time is calculated based on an average reading speed of 200 words per minute. Speaking time is calculated at 125 words per minute for speech.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Can I save my text for later?</h4>
+                            <p>Your text is only stored in your browser's memory while you're using the tool. For privacy reasons, we don't store your text on our servers. You can download your text as a file to save it.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools to simplify your digital life.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="word-counter.html">Word Counter</a></li>
+                        <li><a href="character-counter.html">Character Counter</a></li>
+                        <li><a href="grammar-checker.html">Grammar Checker</a></li>
+                        <li><a href="split-pdf.html">PDF Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/character-counter.js"></script>
+</body>
+</html>

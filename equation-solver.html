@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online Equation Solver - Solve linear, quadratic, cubic, and system of equations with step-by-step solutions.">
+    <meta name="keywords" content="equation solver, math calculator, algebra solver, quadratic equation, cubic equation, system of equations, math tools">
+    <title>Advanced Equation Solver - ToolifyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.5.0/math.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@11.3.2/lib/browser/math.min.js"></script>
+    <style>
+        .equation-solver {
+            margin: 2rem 0;
+        }
+        
+        .solver-container {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .h1{
+            margin-top: 80px;
+        }
+        
+        .solver-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .solver-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-bottom: none;
+            background: none;
+            font-size: 1rem;
+            color: #555;
+            transition: all 0.3s ease;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .solver-tab.active {
+            color: #4a6cf7;
+            border-color: #eee;
+            border-bottom-color: #fff;
+            position: relative;
+            top: 1px;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus, 
+        .input-group select:focus {
+            border-color: #4a6cf7;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+        }
+        
+        .btn-solve {
+            background: #4a6cf7;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-solve:hover {
+            background: #3a5bd9;
+        }
+        
+        .result-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #4a6cf7;
+            display: none;
+        }
+        
+        .result-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .result-content {
+            line-height: 1.6;
+        }
+        
+        .equation-display {
+            font-size: 1.2rem;
+            font-family: 'KaTeX_Math', 'Times New Roman', serif;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #eee;
+            overflow-x: auto;
+        }
+        
+        .examples {
+            margin: 2rem 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .example-item {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #4a6cf7;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .example-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .example-title {
+            font-weight: 600;
+            color: #4a6cf7;
+            margin-bottom: 0.5rem;
+        }
+        
+        .graph-container {
+            margin: 2rem 0;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .graph-placeholder {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 5px;
+            color: #666;
+        }
+        
+        .common-equations {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .equation-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .equation-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .equation-formula {
+            font-family: 'KaTeX_Math', 'Times New Roman', serif;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        .equation-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .steps {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4a6cf7;
+        }
+        
+        .system-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .add-equation {
+            background: #f0f4ff;
+            color: #4a6cf7;
+            border: 1px dashed #4a6cf7;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .add-equation:hover {
+            background: #e0e8ff;
+        }
+        
+        .remove-equation {
+            background: #fff0f0;
+            color: #ff4d4f;
+            border: 1px solid #ffa39e;
+            border-radius: 4px;
+            padding: 0.25rem 0.5rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .system-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .solver-tabs {
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+            
+            .solver-tab {
+                white-space: nowrap;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">ToolifyHub</div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#" class="active">Equation Solver</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container equation-solver">
+        <h1 class="h1">Advanced Equation Solver</h1>
+        <p class="section-subtitle">Solve linear, quadratic, cubic, and system of equations with step-by-step solutions</p>
+        
+        <div class="solver-container">
+            <div class="solver-tabs">
+                <button class="solver-tab active" data-tab="linear">Linear</button>
+                <button class="solver-tab" data-tab="quadratic">Quadratic</button>
+                <button class="solver-tab" data-tab="cubic">Cubic</button>
+                <button class="solver-tab" data-tab="system">System of Equations</button>
+            </div>
+            
+            <!-- Linear Equation Solver -->
+            <div id="linear" class="tab-content active">
+                <div class="input-group">
+                    <label for="linear-equation">Enter linear equation (e.g., 2x + 3 = 7):</label>
+                    <input type="text" id="linear-equation" placeholder="e.g., 2x + 3 = 7">
+                </div>
+                <button class="btn-solve" onclick="solveLinear()">
+                    <i class="fas fa-calculator"></i> Solve
+                </button>
+                <div id="linear-result" class="result-container">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i> Solution
+                    </div>
+                    <div id="linear-solution" class="result-content"></div>
+                </div>
+            </div>
+            
+            <!-- Quadratic Equation Solver -->
+            <div id="quadratic" class="tab-content">
+                <div class="input-group">
+                    <label for="quadratic-equation">Enter quadratic equation (e.g., x^2 - 5x + 6 = 0):</label>
+                    <input type="text" id="quadratic-equation" placeholder="e.g., x^2 - 5x + 6 = 0">
+                </div>
+                <button class="btn-solve" onclick="solveQuadratic()">
+                    <i class="fas fa-calculator"></i> Solve
+                </button>
+                <div id="quadratic-result" class="result-container">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i> Solution
+                    </div>
+                    <div id="quadratic-solution" class="result-content"></div>
+                </div>
+            </div>
+            
+            <!-- Cubic Equation Solver -->
+            <div id="cubic" class="tab-content">
+                <div class="input-group">
+                    <label for="cubic-equation">Enter cubic equation (e.g., x^3 - 6x^2 + 11x - 6 = 0):</label>
+                    <input type="text" id="cubic-equation" placeholder="e.g., x^3 - 6x^2 + 11x - 6 = 0">
+                </div>
+                <button class="btn-solve" onclick="solveCubic()">
+                    <i class="fas fa-calculator"></i> Solve
+                </button>
+                <div id="cubic-result" class="result-container">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i> Solution
+                    </div>
+                    <div id="cubic-solution" class="result-content"></div>
+                </div>
+            </div>
+            
+            <!-- System of Equations Solver -->
+            <div id="system" class="tab-content">
+                <div class="input-group">
+                    <label>Enter system of equations (one per line):</label>
+                    <div id="system-equations">
+                        <div class="equation-input">
+                            <input type="text" class="system-equation" placeholder="e.g., 2x + 3y = 7">
+                        </div>
+                        <div class="equation-input">
+                            <input type="text" class="system-equation" placeholder="e.g., x - y = 1">
+                        </div>
+                    </div>
+                    <button type="button" class="add-equation" onclick="addEquation()">
+                        <i class="fas fa-plus"></i> Add Equation
+                    </button>
+                </div>
+                <div class="input-group">
+                    <label>Variables (comma separated):</label>
+                    <input type="text" id="system-variables" placeholder="e.g., x,y">
+                </div>
+                <button class="btn-solve" onclick="solveSystem()">
+                    <i class="fas fa-calculator"></i> Solve System
+                </button>
+                <div id="system-result" class="result-container">
+                    <div class="result-title">
+                        <i class="fas fa-check-circle"></i> Solution
+                    </div>
+                    <div id="system-solution" class="result-content"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="how-to-use">
+            <h2>How to Use the Equation Solver</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-title">1. Select Equation Type</div>
+                    <p>Choose the type of equation you want to solve: Linear, Quadratic, Cubic, or System of Equations.</p>
+                </div>
+                <div class="step">
+                    <div class="step-title">2. Enter Your Equation</div>
+                    <p>Type your equation using standard mathematical notation. For example:</p>
+                    <ul>
+                        <li>Linear: <code>3x + 5 = 11</code></li>
+                        <li>Quadratic: <code>x^2 - 5x + 6 = 0</code></li>
+                        <li>Cubic: <code>x^3 - 6x^2 + 11x - 6 = 0</code></li>
+                        <li>System: <code>2x + 3y = 7</code> and <code>x - y = 1</code></li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <div class="step-title">3. Click Solve</div>
+                    <p>Click the "Solve" button to get the solution with step-by-step explanations.</p>
+                </div>
+            </div>
+        </div>
+        <!-- How to Use Section -->
+        <section class="how-to-use">
+            <h2>How to Use the Equation Solver</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-title">1. Select Equation Type</div>
+                    <p>Choose from Linear, Quadratic, Cubic, or System of Equations using the tabs above.</p>
+                </div>
+                <div class="step">
+                    <div class="step-title">2. Enter Your Equation</div>
+                    <p>Type your equation using standard mathematical notation. Examples:</p>
+                    <ul>
+                        <li><strong>Linear:</strong> 2x + 5 = 13</li>
+                        <li><strong>Quadratic:</strong> x^2 - 5x + 6 = 0</li>
+                        <li><strong>Cubic:</strong> x^3 - 6x^2 + 11x - 6 = 0</li>
+                        <li><strong>System:</strong> 2x + 3y = 7 and x - y = 1</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <div class="step-title">3. View Step-by-Step Solution</div>
+                    <p>Click "Solve" to see a detailed, step-by-step solution to your equation.</p>
+                </div>
+                <div class="step">
+                    <div class="step-title">4. Explore the Graph</div>
+                    <p>For single-variable equations, view the graphical representation of the equation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Equations Reference -->
+        <section class="common-equations-section">
+            <h2>Common Equations Reference</h2>
+            <div class="common-equations">
+                <div class="equation-card">
+                    <div class="equation-title">Quadratic Formula</div>
+                    <div class="equation-formula">x = [-b ± √(b² - 4ac)] / 2a</div>
+                    <div class="equation-desc">Solves equations in the form ax² + bx + c = 0</div>
+                </div>
+                <div class="equation-card">
+                    <div class="equation-title">Distance Formula</div>
+                    <div class="equation-formula">d = √[(x₂ - x₁)² + (y₂ - y₁)²]</div>
+                    <div class="equation-desc">Finds distance between two points (x₁,y₁) and (x₂,y₂)</div>
+                </div>
+                <div class="equation-card">
+                    <div class="equation-title">Pythagorean Theorem</div>
+                    <div class="equation-formula">a² + b² = c²</div>
+                    <div class="equation-desc">For right-angled triangles, where c is the hypotenuse</div>
+                </div>
+                <div class="equation-card">
+                    <div class="equation-title">Slope of a Line</div>
+                    <div class="equation-formula">m = (y₂ - y₁) / (x₂ - x₁)</div>
+                    <div class="equation-desc">Calculates the slope between two points</div>
+                </div>
+                <div class="equation-card">
+                    <div class="equation-title">Area of Circle</div>
+                    <div class="equation-formula">A = πr²</div>
+                    <div class="equation-desc">Calculates area using radius r</div>
+                </div>
+                <div class="equation-card">
+                    <div class="equation-title">Volume of Sphere</div>
+                    <div class="equation-formula">V = (4/3)πr³</div>
+                    <div class="equation-desc">Calculates volume using radius r</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Graph Section -->
+        <section class="graph-section">
+            <h2>Graphical Representation</h2>
+            <div class="graph-container">
+                <div id="graph-placeholder" class="graph-placeholder">
+                    Graph will appear here after solving an equation
+                </div>
+                <canvas id="equationGraph" style="display: none;"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>ToolifyHub</h3>
+                    <p>Providing free online tools to make your life easier. No sign-up required.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-tools">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="equation-solver.html">Equation Solver</a></li>
+                        <li><a href="#">PDF Converter</a></li>
+                        <li><a href="#">Word Counter</a></li>
+                        <li><a href="#">Password Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Graph rendering function
+        function renderGraph(equation, solutions = []) {
+            const canvas = document.getElementById('equationGraph');
+            const placeholder = document.getElementById('graph-placeholder');
+            
+            if (!equation) {
+                canvas.style.display = 'none';
+                placeholder.style.display = 'flex';
+                return;
+            }
+            
+            try {
+                // Prepare data for plotting
+                const ctx = canvas.getContext('2d');
+                const width = canvas.width = canvas.offsetWidth;
+                const height = canvas.height = 300;
+                
+                // Clear previous graph
+                if (window.equationChart) {
+                    window.equationChart.destroy();
+                }
+                
+                // Generate data points
+                const step = 0.1;
+                const points = [];
+                const xValues = [];
+                const yValues = [];
+                
+                // Sample points from -10 to 10
+                for (let x = -10; x <= 10; x += step) {
+                    try {
+                        const y = math.evaluate(equation, { x: x });
+                        if (typeof y === 'number' && isFinite(y)) {
+                            xValues.push(x);
+                            yValues.push(y);
+                        }
+                    } catch (e) {
+                        console.error('Error evaluating at x=' + x, e);
+                    }
+                }
+                
+                // Create the chart
+                window.equationChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: xValues,
+                        datasets: [{
+                            label: 'y = ' + equation,
+                            data: yValues,
+                            borderColor: '#4a6cf7',
+                            backgroundColor: 'rgba(74, 108, 247, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'linear',
+                                position: 'center',
+                                title: {
+                                    display: true,
+                                    text: 'x-axis'
+                                },
+                                grid: {
+                                    color: 'rgba(0,0,0,0.05)'
+                                }
+                            },
+                            y: {
+                                type: 'linear',
+                                position: 'center',
+                                title: {
+                                    display: true,
+                                    text: 'y-axis'
+                                },
+                                grid: {
+                                    color: 'rgba(0,0,0,0.05)'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                            }
+                        },
+                        interaction: {
+                            mode: 'nearest',
+                            axis: 'x',
+                            intersect: false
+                        }
+                    }
+                });
+                
+                // Add solution points if any
+                if (solutions && solutions.length > 0) {
+                    solutions.forEach((sol, i) => {
+                        window.equationChart.data.datasets.push({
+                            label: `Solution ${i + 1}`,
+                            data: [{
+                                x: sol,
+                                y: 0
+                            }],
+                            type: 'scatter',
+                            backgroundColor: '#ff6b6b',
+                            borderColor: '#ff6b6b',
+                            borderWidth: 2,
+                            pointRadius: 8,
+                            pointHoverRadius: 10,
+                            showLine: false
+                        });
+                    });
+                    window.equationChart.update();
+                }
+                
+                // Show the canvas and hide placeholder
+                canvas.style.display = 'block';
+                placeholder.style.display = 'none';
+                
+            } catch (error) {
+                console.error('Error rendering graph:', error);
+                placeholder.textContent = 'Could not render graph for this equation';
+                placeholder.style.display = 'flex';
+                canvas.style.display = 'none';
+            }
+        }
+        
+        // Example equations for quick input
+        const examples = [
+            {
+                type: 'linear',
+                title: 'Simple Linear Equation',
+                equation: '2x + 3 = 7'
+            },
+            {
+                type: 'linear',
+                title: 'Linear with Fractions',
+                equation: '(1/2)x - 4 = 8'
+            },
+            {
+                type: 'quadratic',
+                title: 'Standard Quadratic',
+                equation: 'x^2 - 5x + 6 = 0'
+            },
+            {
+                type: 'quadratic',
+                title: 'Quadratic with Complex Roots',
+                equation: 'x^2 + 4x + 5 = 0'
+            },
+            {
+                type: 'cubic',
+                title: 'Simple Cubic',
+                equation: 'x^3 - 6x^2 + 11x - 6 = 0'
+            },
+            {
+                type: 'system',
+                title: '2x2 System',
+                equations: ['2x + 3y = 7', 'x - y = 1'],
+                variables: 'x,y'
+            }
+        ];
+        
+        // Load example into the form
+        function loadExample(example) {
+            // Switch to the correct tab
+            document.querySelectorAll('.solver-tab').forEach(tab => {
+                if (tab.getAttribute('data-tab') === example.type) {
+                    tab.click();
+                }
+            });
+            
+            // Set the equation
+            if (example.type === 'system') {
+                // Clear existing equations
+                const container = document.getElementById('system-equations');
+                container.innerHTML = '';
+                
+                // Add new equations
+                example.equations.forEach((eq, i) => {
+                    if (i === 0) {
+                        container.innerHTML = `
+                            <div class="equation-input">
+                                <input type="text" class="system-equation" value="${eq}">
+                            </div>
+                        `;
+                    } else {
+                        const div = document.createElement('div');
+                        div.className = 'equation-input';
+                        div.innerHTML = `
+                            <input type="text" class="system-equation" value="${eq}">
+                            <button type="button" class="remove-equation" onclick="this.parentElement.remove()">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                        `;
+                        container.appendChild(div);
+                    }
+                });
+                
+                // Set variables
+                document.getElementById('system-variables').value = example.variables;
+            } else {
+                document.getElementById(`${example.type}-equation`).value = example.equation;
+            }
+        }
+        
+        // Render examples
+        function renderExamples() {
+            const container = document.createElement('div');
+            container.className = 'examples';
+            container.innerHTML = `
+                <h3>Try these examples:</h3>
+                <div class="examples-grid">
+                    ${examples.map((ex, i) => `
+                        <div class="example-item" onclick="loadExample(${JSON.stringify(ex).replace(/"/g, '&quot;').replace(/'/g, '&#39;')})">
+                            <div class="example-title">${ex.title}</div>
+                            <div class="example-equation">${ex.equation || ex.equations.join(' and ')}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Insert after the first tab content
+            const firstTab = document.querySelector('.tab-content');
+            firstTab.parentNode.insertBefore(container, firstTab);
+        }
+        
+        // Call renderExamples when the page loads
+        document.addEventListener('DOMContentLoaded', renderExamples);
+        // Tab switching functionality
+        document.querySelectorAll('.solver-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.solver-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Add equation input field
+        function addEquation() {
+            const container = document.getElementById('system-equations');
+            const equationDiv = document.createElement('div');
+            equationDiv.className = 'equation-input';
+            equationDiv.innerHTML = `
+                <input type="text" class="system-equation" placeholder="e.g., 3x - 2y = 4">
+                <button type="button" class="remove-equation" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i> Remove
+                </button>
+            `;
+            container.appendChild(equationDiv);
+        }
+        
+        // Parse equation string to coefficients
+        function parseEquation(equation, variables) {
+            // This is a simplified parser - in a real app, you'd want a more robust solution
+            try {
+                // Remove all whitespace and convert to lowercase
+                equation = equation.replace(/\s+/g, '').toLowerCase();
+                
+                // Split into left and right hand sides
+                const [lhs, rhs] = equation.split('=');
+                
+                // Parse both sides
+                const leftExpr = math.parse(lhs || '0').compile();
+                const rightExpr = math.parse(rhs || '0').compile();
+                
+                // For each variable, calculate the coefficient
+                const coefficients = {};
+                
+                // Initialize all coefficients to 0
+                variables.forEach(v => {
+                    coefficients[v] = 0;
+                });
+                
+                // Calculate coefficients for each variable
+                variables.forEach(v => {
+                    // Evaluate the derivative with respect to the current variable
+                    try {
+                        // This is a simplified approach - a real implementation would need to properly parse
+                        // the equation and handle all mathematical operations correctly
+                        const expr = math.derivative(lhs + '-(' + rhs + ')', v).toString();
+                        // This is a very basic way to get the coefficient - would need to be more sophisticated
+                        // for a production application
+                        const match = expr.match(/([\d.]+)/);
+                        coefficients[v] = match ? parseFloat(match[1]) : 1;
+                    } catch (e) {
+                        console.error(`Error processing variable ${v}:`, e);
+                        coefficients[v] = 0;
+                    }
+                });
+                
+                // Calculate the constant term (RHS - LHS when all variables are 0)
+                const constantTerm = math.evaluate(rhs + '-(' + lhs + ')', Object.fromEntries(variables.map(v => [v, 0])));
+                
+                return {
+                    coefficients,
+                    constant: -constantTerm // Move to RHS
+                };
+            } catch (error) {
+                console.error('Error parsing equation:', error);
+                return null;
+            }
+        }
+        
+        // Show detailed solution steps for linear equation
+        function showLinearSolution(a, b, solution) {
+            const steps = [];
+            
+            // Step 1: Rewrite equation
+            steps.push({
+                title: 'Step 1: Rewrite the equation',
+                content: `${a}x + ${b} = 0`
+            });
+            
+            // Step 2: Move constant term to RHS
+            steps.push({
+                title: 'Step 2: Move constant to the right side',
+                content: `${a}x = ${-b}`
+            });
+            
+            // Step 3: Divide by coefficient
+            steps.push({
+                title: 'Step 3: Divide both sides by the coefficient of x',
+                content: `x = ${-b} / ${a} = ${solution.toFixed(4)}`
+            });
+            
+            // Step 4: Final solution
+            steps.push({
+                title: 'Solution',
+                content: `x = ${solution.toFixed(4)}`,
+                isSolution: true
+            });
+            
+            return steps;
+        }
+        
+        // Solve linear equation
+        function solveLinear() {
+            const equation = document.getElementById('linear-equation').value.trim();
+            if (!equation) {
+                alert('Please enter a linear equation');
+                return;
+            }
+            
+            try {
+                // Simple parsing for ax + b = c format
+                const [left, right] = equation.split('=').map(s => s.trim());
+                const xTerm = left.includes('x') ? left : right;
+                const constantTerm = left.includes('x') ? right : left;
+                
+                // Extract coefficient of x and constant
+                const xMatch = xTerm.match(/([-+]?\s*\d*\.?\d*)\s*\*?\s*x/);
+                const a = xMatch && xMatch[1] ? parseFloat(xMatch[1].replace(/\s+/g, '')) : 1;
+                
+                const b = parseFloat(constantTerm) || 0;
+                
+                if (a === 0) {
+                    document.getElementById('linear-solution').innerHTML = 
+                        'This is not a valid linear equation (coefficient of x cannot be zero).';
+                } else {
+                    const solution = b / a;
+                    const steps = showLinearSolution(a, b, solution);
+                let stepsHTML = `
+                    <div class="equation-display">
+                        ${equation}
+                    </div>
+                    <div class="steps">
+                `;
+                
+                steps.forEach((step, index) => {
+                    stepsHTML += `
+                        <div class="step ${step.isSolution ? 'solution-step' : ''}">
+                            <div class="step-title">${step.title}</div>
+                            <div class="step-content">${step.content}</div>
+                        </div>
+                    `;
+                });
+                
+                stepsHTML += '</div>';
+                document.getElementById('linear-solution').innerHTML = stepsHTML;
+                
+                // Render graph for the equation
+                renderGraph(`${a}*x + ${b}`, [solution]);
+                }
+                
+                document.getElementById('linear-result').style.display = 'block';
+            } catch (error) {
+                document.getElementById('linear-solution').innerHTML = 
+                    'Error: Could not solve the equation. Please check the format and try again.';
+                document.getElementById('linear-result').style.display = 'block';
+                console.error(error);
+            }
+        }
+        
+        // Solve quadratic equation
+        function solveQuadratic() {
+            const equation = document.getElementById('quadratic-equation').value.trim();
+            if (!equation) {
+                alert('Please enter a quadratic equation');
+                return;
+            }
+            
+            try {
+                // Simple parsing for ax² + bx + c = 0 format
+                const [left, right] = equation.split('=').map(s => s.trim());
+                
+                // For simplicity, we'll use math.js to parse the equation
+                // In a real app, you'd want to properly parse the equation
+                let a = 1, b = 0, c = 0;
+                
+                // This is a very simplified approach - a real implementation would need
+                // to properly parse the equation and handle all possible formats
+                const terms = left.split(/[+-]/).map(t => t.trim()).filter(t => t);
+                
+                terms.forEach(term => {
+                    if (term.includes('x^2') || term.includes('x²')) {
+                        const coeff = term.replace(/x\^2|²/g, '').trim();
+                        a = coeff ? parseFloat(coeff) : 1;
+                    } else if (term.includes('x')) {
+                        const coeff = term.replace('x', '').trim();
+                        b = coeff ? parseFloat(coeff) : 1;
+                    } else {
+                        c = parseFloat(term) || 0;
+                    }
+                });
+                
+                // Adjust for RHS
+                const rhs = parseFloat(right) || 0;
+                c -= rhs;
+                
+                // Calculate discriminant
+                const discriminant = b * b - 4 * a * c;
+                
+                let solutionHTML = `
+                    <div class="equation-display">
+                        ${equation}
+                    </div>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-title">Step 1: Rewrite in standard form</div>
+                            ${a}x² ${b >= 0 ? '+' : ''} ${b}x ${c >= 0 ? '+' : ''} ${c} = 0
+                        </div>
+                        <div class="step">
+                            <div class="step-title">Step 2: Calculate discriminant (D)</div>
+                            D = b² - 4ac = ${b}² - 4(${a})(${c}) = ${discriminant}
+                        </div>
+                `;
+                
+                if (discriminant > 0) {
+                    const x1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+                    const x2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+                    
+                    solutionHTML += `
+                        <div class="step">
+                            <div class="step-title">Step 3: Two real solutions</div>
+                            x = [${-b} ± √${discriminant}] / (2 × ${a})<br>
+                            x₁ = ${x1.toFixed(4)}<br>
+                            x₂ = ${x2.toFixed(4)}
+                        </div>
+                        <div class="step">
+                            <div class="step-title">Solutions:</div>
+                            x₁ = ${x1.toFixed(4)}<br>
+                            x₂ = ${x2.toFixed(4)}
+                        </div>
+                    `;
+                } else if (discriminant === 0) {
+                    const x = -b / (2 * a);
+                    solutionHTML += `
+                        <div class="step">
+                            <div class="step-title">Step 3: One real solution (double root)</div>
+                            x = ${-b} / (2 × ${a})<br>
+                            x = ${x.toFixed(4)}
+                        </div>
+                        <div class="step">
+                            <div class="step-title">Solution:</div>
+                            x = ${x.toFixed(4)}
+                        </div>
+                    `;
+                } else {
+                    const realPart = -b / (2 * a);
+                    const imagPart = Math.sqrt(-discriminant) / (2 * a);
+                    solutionHTML += `
+                        <div class="step">
+                            <div class="step-title">Step 3: Complex solutions</div>
+                            x = [${-b} ± √${discriminant}] / (2 × ${a})<br>
+                            x = ${realPart.toFixed(4)} ± ${Math.abs(imagPart).toFixed(4)}i
+                        </div>
+                        <div class="step">
+                            <div class="step-title">Solutions:</div>
+                            x₁ = ${realPart.toFixed(4)} + ${Math.abs(imagPart).toFixed(4)}i<br>
+                            x₂ = ${realPart.toFixed(4)} - ${Math.abs(imagPart).toFixed(4)}i
+                        </div>
+                    `;
+                }
+                
+                solutionHTML += '</div>'; // Close steps div
+                document.getElementById('quadratic-solution').innerHTML = solutionHTML;
+                document.getElementById('quadratic-result').style.display = 'block';
+                
+            } catch (error) {
+                document.getElementById('quadratic-solution').innerHTML = 
+                    'Error: Could not solve the equation. Please check the format and try again.';
+                document.getElementById('quadratic-result').style.display = 'block';
+                console.error(error);
+            }
+        }
+        
+        // Show detailed solution steps for cubic equation
+        function showCubicSolution(roots) {
+            const steps = [];
+            
+            steps.push({
+                title: 'Step 1: Identify the coefficients',
+                content: 'The cubic equation is in the form: x³ + ax² + bx + c = 0'
+            });
+            
+            steps.push({
+                title: 'Step 2: Find roots using numerical methods',
+                content: 'The equation is solved using numerical methods to find the roots.'
+            });
+            
+            if (roots.length > 0) {
+                let rootsContent = roots.map((root, i) => 
+                    `x<sub>${i+1}</sub> = ${root.toFixed(4)}`
+                ).join('<br>');
+                
+                steps.push({
+                    title: 'Solutions',
+                    content: rootsContent,
+                    isSolution: true
+                });
+            } else {
+                steps.push({
+                    title: 'No real roots found',
+                    content: 'The equation does not have real roots.',
+                    isSolution: true
+                });
+            }
+            
+            return steps;
+        }
+        
+        // Solve cubic equation
+        function solveCubic() {
+            const equation = document.getElementById('cubic-equation').value.trim();
+            if (!equation) {
+                alert('Please enter a cubic equation');
+                return;
+            }
+            
+            try {
+                // This is a simplified implementation that uses math.js to find roots
+                // A complete implementation would show the full solution steps
+                const expr = equation.replace(/=/g, '-(') + ')';
+                const roots = math.polynomialRoot(...math.rationalRoots(expr));
+                
+                let solutionHTML = `
+                    <div class="equation-display">
+                        ${equation}
+                    </div>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-title">Step 1: Rewrite in standard form</div>
+                            ${equation.replace('=0', '')} = 0
+                        </div>
+                        <div class="step">
+                            <div class="step-title">Step 2: Find roots using numerical methods</div>
+                            (This is a simplified solution. A complete solution would show all steps.)
+                        </div>
+                        <div class="step">
+                            <div class="step-title">Solutions:</div>
+                `;
+                
+                if (roots.length > 0) {
+                    roots.forEach((root, i) => {
+                        solutionHTML += `x<sub>${i+1}</sub> = ${root.toFixed(4)}<br>`;
+                    });
+                } else {
+                    solutionHTML += 'No real roots found. Try a different equation.';
+                }
+                
+                solutionHTML += `
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('cubic-solution').innerHTML = solutionHTML;
+                document.getElementById('cubic-result').style.display = 'block';
+                
+            } catch (error) {
+                document.getElementById('cubic-solution').innerHTML = 
+                    'Error: Could not solve the equation. Please check the format and try again. ' +
+                    'Make sure the equation is a valid cubic equation (degree 3).';
+                document.getElementById('cubic-result').style.display = 'block';
+                console.error(error);
+            }
+        }
+        
+        // Show detailed solution steps for system of equations
+        function showSystemSolution(equations, variables, solution) {
+            const steps = [];
+            
+            steps.push({
+                title: 'Step 1: Rewrite the system',
+                content: equations.map((eq, i) => `Equation ${i+1}: ${eq}`).join('<br>')
+            });
+            
+            steps.push({
+                title: 'Step 2: Form the coefficient matrix',
+                content: 'The system is represented in matrix form as AX = B'
+            });
+            
+            steps.push({
+                title: 'Step 3: Solve using matrix operations',
+                content: 'The system is solved using matrix operations (Gaussian elimination)'
+            });
+            
+            if (solution && solution.length > 0) {
+                let solutionContent = variables.map((v, i) => 
+                    `${v} = ${solution[i].toFixed(4)}`
+                ).join('<br>');
+                
+                steps.push({
+                    title: 'Solution',
+                    content: solutionContent,
+                    isSolution: true
+                });
+            } else {
+                steps.push({
+                    title: 'No unique solution',
+                    content: 'The system does not have a unique solution.',
+                    isSolution: true
+                });
+            }
+            
+            return steps;
+        }
+        
+        // Solve system of equations
+        function solveSystem() {
+            const equationInputs = document.querySelectorAll('.system-equation');
+            const variablesInput = document.getElementById('system-variables').value.trim();
+            
+            if (equationInputs.length === 0) {
+                alert('Please add at least one equation');
+                return;
+            }
+            
+            if (!variablesInput) {
+                alert('Please specify the variables (e.g., x,y)');
+                return;
+            }
+            
+            const variables = variablesInput.split(',').map(v => v.trim()).filter(v => v);
+            
+            if (variables.length === 0) {
+                alert('Please specify at least one variable');
+                return;
+            }
+            
+            try {
+                const equations = Array.from(equationInputs).map(input => input.value.trim()).filter(eq => eq);
+                
+                if (equations.length === 0) {
+                    alert('Please enter at least one valid equation');
+                    return;
+                }
+                
+                // Create a system of equations in the format expected by math.js
+                const system = [];
+                const values = [];
+                
+                equations.forEach(eq => {
+                    const [lhs, rhs] = eq.split('=').map(s => s.trim());
+                    if (lhs && rhs) {
+                        system.push(lhs);
+                        values.push(parseFloat(rhs) || 0);
+                    }
+                });
+                
+                // Solve the system
+                const solution = math.lusolve(
+                    system.map(eq => {
+                        const row = [];
+                        variables.forEach(v => {
+                            // This is a simplified approach - a real implementation would need
+                            // to properly parse the equation to extract coefficients
+                            const re = new RegExp(`([-+]?\s*\d*\.?\d*)\s*\*?\s*${v}(?![a-zA-Z0-9])`);
+                            const match = eq.match(re);
+                            row.push(match ? parseFloat(match[1].replace(/\s+/g, '')) || 1 : 0);
+                        });
+                        return row;
+                    }),
+                    values
+                );
+                
+                const steps = showSystemSolution(equations, variables, solution);
+                
+                let solutionHTML = `
+                    <div class="equation-display">
+                        ${equations.join('<br>')}
+                    </div>
+                    <div class="steps">
+                `;
+                
+                steps.forEach((step, index) => {
+                    solutionHTML += `
+                        <div class="step ${step.isSolution ? 'solution-step' : ''}">
+                            <div class="step-title">${step.title}</div>
+                            <div class="step-content">${step.content}</div>
+                        </div>
+                    `;
+                });
+                
+                solutionHTML += '</div>';
+                
+                // Don't render graph for systems of equations (too complex for 2D)
+                renderGraph(null);
+                
+                variables.forEach((v, i) => {
+                    solutionHTML += `${v} = ${solution.get([i, 0]).toFixed(4)}<br>`;
+                });
+                
+                solutionHTML += `
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('system-solution').innerHTML = solutionHTML;
+                document.getElementById('system-result').style.display = 'block';
+                
+            } catch (error) {
+                document.getElementById('system-solution').innerHTML = 
+                    'Error: Could not solve the system of equations. ' +
+                    'Please check the format and try again. Make sure the system has a unique solution.';
+                document.getElementById('system-result').style.display = 'block';
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

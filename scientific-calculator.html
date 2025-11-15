@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Advanced Scientific Calculator Online | Free & Full-Featured | ToolsifyHub">
+    <meta name="description" content="Powerful online scientific calculator with 200+ functions, unit conversion, equation solving, and graphing. Perfect for students, engineers, scientists, and professionals. No installation required - use it for free in your browser!">
+    <meta name="keywords" content="scientific calculator, online calculator, engineering calculator, scientific calculator with graph, equation solver, unit converter, scientific calculator with functions, advanced calculator, free calculator, calculator for students, calculator for engineers, calculator for scientists, math calculator, trigonometry calculator, statistics calculator, graphing calculator online">
+    <meta name="author" content="ToolsifyHub">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#4a6bff">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://toolsifyhub.com/scientific-calculator.html">
+    <meta property="og:title" content="Advanced Scientific Calculator Online | Free & Full-Featured | ToolsifyHub">
+    <meta property="og:description" content="Powerful online scientific calculator with 200+ functions, unit conversion, equation solving, and graphing. Perfect for students, engineers, and scientists.">
+    <meta property="og:image" content="https://toolsifyhub.com/images/scientific-calculator-preview.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://toolsifyhub.com/scientific-calculator.html">
+    <meta property="twitter:title" content="Advanced Scientific Calculator Online | Free & Full-Featured | ToolsifyHub">
+    <meta property="twitter:description" content="Powerful online scientific calculator with 200+ functions, unit conversion, equation solving, and graphing. Perfect for students, engineers, and scientists.">
+    <meta property="twitter:image" content="https://toolsifyhub.com/images/scientific-calculator-preview.jpg">
+    
+    <title>Advanced Scientific Calculator Online | Free & Full-Featured | ToolsifyHub</title>
+    <link rel="canonical" href="https://toolsifyhub.com/scientific-calculator.html" />
+    <link rel="stylesheet" href="css/scientific-calculator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.7.0/math.min.js"></script>
+</head>
+<body class="light-theme">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">ToolifyHub</a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> &gt; <a href="all-tools.html">All Tools</a> &gt; <span>Scientific Calculator</span>
+            </div>
+            <h1>Advanced Scientific Calculator</h1>
+            <p class="subtitle">Perform complex calculations, unit conversions, and function graphing with our powerful online scientific calculator</p>
+            <div class="header-features">
+                <span><i class="fas fa-check-circle"></i> 200+ Scientific Functions</span>
+                <span><i class="fas fa-check-circle"></i> Unit & Currency Conversion</span>
+                <span><i class="fas fa-check-circle"></i> Interactive Graphing</span>
+                <span><i class="fas fa-check-circle"></i> Mobile-Friendly Design</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="calculator-container">
+            <!-- Display and Memory -->
+            <div class="calculator-display">
+                <div class="calculator-memory">
+                    <span id="memory-indicator"></span>
+                    <span id="angle-unit">DEG</span>
+                    <span id="calculator-mode">SCI</span>
+                </div>
+                <div class="calculator-history" id="history"></div>
+                <input type="text" id="display" value="0" readonly>
+            </div>
+
+            <!-- Main Keypad -->
+            <div class="calculator-keypad">
+                <!-- First Row -->
+                <button class="btn btn-function" data-value="2nd">2nd</button>
+                <button class="btn btn-function" data-value="deg">DEG</button>
+                <button class="btn btn-function" data-value="π">π</button>
+                <button class="btn btn-function" data-value="e">e</button>
+                <button class="btn btn-clear" data-value="clear">C</button>
+                <button class="btn btn-delete" data-value="delete">⌫</button>
+                
+                <!-- Second Row -->
+                <button class="btn btn-function" data-value="x²">x²</button>
+                <button class="btn btn-function" data-value="1/x">1/x</button>
+                <button class="btn btn-function" data-value="|">|x|</button>utton>
+                <button class="btn btn-function" data-value="exp">Exp</button>
+                <button class="btn btn-operator" data-value="^">xʸ</button>
+                <button class="btn btn-operator" data-value="√">√</button>
+                
+                <!-- Third Row -->
+                <button class="btn btn-function" data-value="sin">sin</button>
+                <button class="btn btn-function" data-value="cos">cos</button>
+                <button class="btn btn-function" data-value="tan">tan</button>
+                <button class="btn btn-number" data-value="7">7</button>
+                <button class="btn btn-number" data-value="8">8</button>
+                <button class="btn btn-number" data-value="9">9</button>
+                <button class="btn btn-operator" data-value="÷">÷</button>
+                
+                <!-- Fourth Row -->
+                <button class="btn btn-function" data-value="sinh">sinh</button>
+                <button class="btn btn-function" data-value="cosh">cosh</button>
+                <button class="btn btn-function" data-value="tanh">tanh</button>
+                <button class="btn btn-number" data-value="4">4</button>
+                <button class="btn btn-number" data-value="5">5</button>
+                <button class="btn btn-number" data-value="6">6</button>
+                <button class="btn btn-operator" data-value="×">×</button>
+                
+                <!-- Fifth Row -->
+                <button class="btn btn-function" data-value="log">log</button>
+                <button class="btn btn-function" data-value="ln">ln</button>
+                <button class="btn btn-function" data-value="(">(</button>
+                <button class="btn btn-number" data-value="1">1</button>
+                <button class="btn btn-number" data-value="2">2</button>
+                <button class="btn btn-number" data-value="3">3</button>
+                <button class="btn btn-operator" data-value="-">-</button>
+                
+                <!-- Sixth Row -->
+                <button class="btn btn-function" data-value="x³">x³</button>
+                <button class="btn btn-function" data-value="x^y">x^y</button>
+                <button class="btn btn-function" data-value=")">)</button>
+                <button class="btn btn-number" data-value="0">0</button>
+                <button class="btn btn-number" data-value=".">.</button>
+                <button class="btn btn-equals" data-value="=">=</button>
+                <button class="btn btn-operator" data-value="+">+</button>
+            </div>
+
+            <!-- Advanced Panel (initially hidden) -->
+            <div class="advanced-panel" id="advanced-panel">
+                <div class="panel-tabs">
+                    <button class="panel-tab active" data-tab="scientific">Scientific</button>
+                    <button class="panel-tab" data-tab="constants">Constants</button>
+                    <button class="panel-tab" data-tab="conversion">Conversion</button>
+                    <button class="panel-tab" data-tab="graph">Graph</button>
+                </div>
+                
+                <div class="panel-content">
+                    <!-- Scientific Tab -->
+                    <div class="tab-content active" id="scientific-tab">
+                        <div class="scientific-buttons">
+                            <button class="btn btn-sci" data-value="asin">sin⁻¹</button>
+                            <button class="btn btn-sci" data-value="acos">cos⁻¹</button>
+                            <button class="btn btn-sci" data-value="atan">tan⁻¹</button>
+                            <button class="btn btn-sci" data-value="log2">log₂</button>
+                            <button class="btn btn-sci" data-value="log10">log₁₀</button>
+                            <button class="btn btn-sci" data-value="rand">RAND</button>
+                            <button class="btn btn-sci" data-value="fact">x!</button>
+                            <button class="btn btn-sci" data-value="mod">mod</button>
+                            <button class="btn btn-sci" data-value="e^x">eˣ</button>
+                            <button class="btn btn-sci" data-value="10^x">10ˣ</button>
+                            <button class="btn btn-sci" data-value="1/ln">1/ln</button>
+                            <button class="btn btn-sci" data-value="nPr">nPr</button>
+                            <button class="btn btn-sci" data-value="nCr">nCr</button>
+                            <button class="btn btn-sci" data-value="cube-root">∛</button>
+                            <button class="btn btn-sci" data-value="y-root">ʸ√x</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Constants Tab -->
+                    <div class="tab-content" id="constants-tab">
+                        <div class="constants-grid">
+                            <button class="btn btn-constant" data-value="3.14159265359">π (Pi)</button>
+                            <button class="btn btn-constant" data-value="2.71828182846">e (Euler's)</button>
+                            <button class="btn btn-constant" data-value="1.61803398875">φ (Golden)</button>
+                            <button class="btn btn-constant" data-value="6.62607015e-34">h (Planck)</button>
+                            <button class="btn btn-constant" data-value="299792458">c (Light)</button>
+                            <button class="btn btn-constant" data-value="6.67430e-11">G (Grav.)</button>
+                            <button class="btn btn-constant" data-value="9.80665">g (Gravity)</button>
+                            <button class="btn btn-constant" data-value="6.02214076e23">Nₐ (Avogadro)</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Conversion Tab -->
+                    <div class="tab-content" id="conversion-tab">
+                        <div class="conversion-controls">
+                            <div class="form-group">
+                                <label>From:</label>
+                                <select id="from-unit" class="form-control">
+                                    <option value="meter">Meter (m)</option>
+                                    <option value="kilometer">Kilometer (km)</option>
+                                    <option value="centimeter">Centimeter (cm)</option>
+                                    <option value="millimeter">Millimeter (mm)</option>
+                                    <option value="mile">Mile (mi)</option>
+                                    <option value="yard">Yard (yd)</option>
+                                    <option value="foot">Foot (ft)</option>
+                                    <option value="inch">Inch (in)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>To:</label>
+                                <select id="to-unit" class="form-control">
+                                    <option value="kilometer">Kilometer (km)</option>
+                                    <option value="meter" selected>Meter (m)</option>
+                                    <option value="centimeter">Centimeter (cm)</option>
+                                    <option value="millimeter">Millimeter (mm)</option>
+                                    <option value="mile">Mile (mi)</option>
+                                    <option value="yard">Yard (yd)</option>
+                                    <option value="foot">Foot (ft)</option>
+                                    <option value="inch">Inch (in)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Value:</label>
+                                <input type="number" id="conversion-value" class="form-control" value="1" step="any">
+                            </div>
+                            <button id="convert-btn" class="btn btn-primary">Convert</button>
+                            <div class="conversion-result" id="conversion-result">
+                                <p>Result: <span id="converted-value">1</span> <span id="to-unit-display">m</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Graph Tab -->
+                    <div class="tab-content" id="graph-tab">
+                        <div class="graph-controls">
+                            <div class="form-group">
+                                <label>Function (e.g., x^2 + 2x + 1):</label>
+                                <input type="text" id="function-input" class="form-control" value="x^2">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Min X:</label>
+                                    <input type="number" id="min-x" class="form-control" value="-10">
+                                </div>
+                                <div class="form-group">
+                                    <label>Max X:</label>
+                                    <input type="number" id="max-x" class="form-control" value="10">
+                                </div>
+                                <div class="form-group">
+                                    <label>Step:</label>
+                                    <input type="number" id="step" class="form-control" value="0.1" step="0.1">
+                                </div>
+                            </div>
+                            <button id="plot-btn" class="btn btn-primary">Plot Graph</button>
+                        </div>
+                        <div class="graph-container">
+                            <canvas id="graph-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Memory and History Controls -->
+            <div class="calculator-extra-controls">
+                <div class="memory-controls">
+                    <button class="btn btn-memory" data-value="mc">MC</button>
+                    <button class="btn btn-memory" data-value="mr">MR</button>
+                    <button class="btn btn-memory" data-value="m+">M+</button>
+                    <button class="btn btn-memory" data-value="m-">M-</button>
+                    <button class="btn btn-memory" data-value="ms">MS</button>
+                </div>
+                <div class="view-controls">
+                    <button class="btn btn-view" id="toggle-advanced">Advanced ▼</button>
+                    <button class="btn btn-view" id="toggle-theme">☀️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2>Why Use Our Scientific Calculator?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Advanced Calculations</h3>
+                    <p>Perform complex mathematical operations including trigonometric, logarithmic, exponential, and statistical functions with precision.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Unit Conversion</h3>
+                    <p>Convert between different units of length, weight, temperature, and more with our comprehensive conversion tool.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Graphing</h3>
+                    <p>Visualize mathematical functions with our interactive graphing feature. Plot multiple functions and analyze their behavior.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Use our scientific calculator on any device - desktop, tablet, or smartphone. No installation required.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Use Section -->
+        <section class="how-to-use">
+            <div class="section-header">
+                <h2>How to Use the Scientific Calculator</h2>
+                <p>Get the most out of our powerful calculator with these helpful tips and examples</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature">
+                    <h3>Basic Operations</h3>
+                    <p>Use the number pad and basic operators (+, -, ×, ÷) for standard calculations.</p>
+                    <p><strong>Example:</strong> 5 + 3 × 2 = 11</p>
+                </div>
+                <div class="feature">
+                    <h3>Scientific Functions</h3>
+                    <p>Access trigonometric, logarithmic, and other scientific functions using the buttons.</p>
+                    <p><strong>Example:</strong> sin(45) + log(100) = 1.2071</p>
+                </div>
+                <div class="feature">
+                    <h3>Unit Conversion</h3>
+                    <p>Convert between different units of measurement in the Conversion tab.</p>
+                    <p><strong>Example:</strong> Convert 5 miles to kilometers</p>
+                </div>
+                <div class="feature">
+                    <h3>Graphing</h3>
+                    <p>Plot mathematical functions in the Graph tab. Enter a function of x and set the range.</p>
+                    <p><strong>Example:</strong> x^2 + 2x + 1</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h3 class="faq-question">Is this scientific calculator free to use? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Yes, our scientific calculator is completely free to use with no hidden fees or subscriptions. You can access all features without any limitations.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">What makes this calculator different from others? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Our scientific calculator offers a unique combination of features including 200+ scientific functions, unit conversion, equation solving, and interactive graphing - all in one tool with a clean, intuitive interface.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Can I use this calculator on my mobile device? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our calculator is fully responsive and works perfectly on all devices including smartphones, tablets, and desktop computers.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">How accurate are the calculations? <i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Our calculator uses high-precision arithmetic to ensure accurate results. For most calculations, the precision is up to 15 significant digits.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Tools Section -->
+        <section class="related-tools">
+            <h2>You Might Also Like</h2>
+            <div class="tools-grid">
+                <a href="random-number-generator.html" class="tool-card">
+                    <i class="fas fa-random"></i>
+                    <h3>Random Number Generator</h3>
+                    <p>Generate random numbers with custom ranges and options</p>
+                </a>
+                <a href="probability-calculator.html" class="tool-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>Probability Calculator</h3>
+                    <p>Calculate probabilities for various distributions</p>
+                </a>
+                <a href="unit-converter.html" class="tool-card">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Unit Converter</h3>
+                    <p>Convert between different units of measurement</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Simplify Your Calculations?</h2>
+                <p>Bookmark this page for quick access to our powerful scientific calculator anytime you need it.</p>
+                <a href="#" class="btn btn-primary"><i class="fas fa-star"></i> Bookmark This Page</a>
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ToolifyHub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/scientific-calculator.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

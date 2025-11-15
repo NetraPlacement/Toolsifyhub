@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Probability Calculator. Calculate probabilities for various distributions including binomial, normal, and Poisson. Perfect for students and professionals.">
+    <meta name="keywords" content="probability calculator, statistics calculator, binomial distribution, normal distribution, poisson distribution, probability calculator online">
+    <meta name="author" content="ToolsifyHub">
+    <title>Probability Calculator - ToolsifyHub</title>
+    <link rel="stylesheet" href="css/probability-calculator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">ToolifyHub</a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <header style="margin-top: 70px;">
+        <div class="container">
+            <h1>Probability Calculator</h1>
+            <p style="font-size: 1.2rem; color: #6c757d;">Calculate probabilities for various distributions with advanced options</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="calculator-grid">
+            <!-- Distribution Selector -->
+            <div class="calculator-card">
+                <div class="card-header">
+                    <h2>Select Distribution</h2>
+                </div>
+                <div class="card-body">
+                    <div class="distribution-buttons">
+                        <button class="distribution-btn active" data-distribution="binomial">
+                            <i class="fas fa-chart-bar"></i> Binomial
+                        </button>
+                        <button class="distribution-btn" data-distribution="normal">
+                            <i class="fas fa-bell"></i> Normal
+                        </button>
+                        <button class="distribution-btn" data-distribution="poisson">
+                            <i class="fas fa-chart-line"></i> Poisson
+                        </button>
+                        <button class="distribution-btn" data-distribution="geometric">
+                            <i class="fas fa-project-diagram"></i> Geometric
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Parameters -->
+            <div class="calculator-card" id="input-parameters">
+                <div class="card-header">
+                    <h2>Parameters</h2>
+                </div>
+                <div class="card-body">
+                    <div id="binomial-params" class="distribution-params active">
+                        <div class="form-group">
+                            <label for="trials">Number of Trials (n):</label>
+                            <input type="number" id="trials" min="1" class="form-control" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="probability">Probability of Success (p):</label>
+                            <div class="input-group">
+                                <input type="number" id="probability" min="0" max="1" step="0.01" class="form-control" value="0.5">
+                                <span class="input-group-text">(0 to 1)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="normal-params" class="distribution-params">
+                        <div class="form-group">
+                            <label for="mean">Mean (μ):</label>
+                            <input type="number" id="mean" class="form-control" value="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="stddev">Standard Deviation (σ):</label>
+                            <input type="number" id="stddev" min="0.01" class="form-control" value="1" step="0.01">
+                        </div>
+                    </div>
+
+                    <div id="poisson-params" class="distribution-params">
+                        <div class="form-group">
+                            <label for="lambda">Average Rate (λ):</label>
+                            <input type="number" id="lambda" min="0.01" class="form-control" value="3" step="0.1">
+                        </div>
+                    </div>
+
+                    <div id="geometric-params" class="distribution-params">
+                        <div class="form-group">
+                            <label for="success-prob">Probability of Success (p):</label>
+                            <div class="input-group">
+                                <input type="number" id="success-prob" min="0.01" max="0.99" step="0.01" class="form-control" value="0.5">
+                                <span class="input-group-text">(0 to 1)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Probability Type -->
+            <div class="calculator-card">
+                <div class="card-header">
+                    <h2>Probability Type</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="radio" id="prob-type1" name="prob-type" class="form-check-input" value="less" checked>
+                            <label for="prob-type1" class="form-check-label">P(X ≤ x)</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="radio" id="prob-type2" name="prob-type" class="form-check-input" value="greater">
+                            <label for="prob-type2" class="form-check-label">P(X ≥ x)</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="radio" id="prob-type3" name="prob-type" class="form-check-input" value="equal">
+                            <label for="prob-type3" class="form-check-label">P(X = x)</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="radio" id="prob-type4" name="prob-type" class="form-check-input" value="between">
+                            <label for="prob-type4" class="form-check-label">P(a ≤ X ≤ b)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="x-value-group">
+                        <label for="x-value">x =</label>
+                        <input type="number" id="x-value" class="form-control" value="5" min="0" step="1">
+                    </div>
+                    
+                    <div class="form-group d-none" id="x2-value-group">
+                        <label for="x2-value">b =</label>
+                        <input type="number" id="x2-value" class="form-control" value="10" min="0" step="1">
+                    </div>
+                    
+                    <button id="calculate" class="btn btn-primary w-100">
+                        <i class="fas fa-calculator"></i> Calculate Probability
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="calculator-card">
+                <div class="card-header">
+                    <h2>Results</h2>
+                </div>
+                <div class="card-body">
+                    <div id="result" class="text-center">
+                        <div class="result-placeholder">
+                            <i class="fas fa-calculator fa-3x text-muted mb-3"></i>
+                            <p>Enter parameters and click "Calculate" to see results</p>
+                        </div>
+                        <div id="result-content" class="d-none">
+                            <div class="result-value">
+                                <span id="probability-result">0.0000</span>
+                                <span class="result-percent" id="probability-percent">0.00%</span>
+                            </div>
+                            <div class="result-formula" id="formula-display"></div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <canvas id="probabilityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Use Section -->
+        <section class="how-to-use">
+            <h2>How to Use the Probability Calculator</h2>
+            <div class="accordion" id="instructionsAccordion">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            Binomial Distribution
+                        </button>
+                    </h3>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#instructionsAccordion">
+                        <div class="accordion-body">
+                            <p>The binomial distribution describes the number of successes in a fixed number of independent trials, each with the same probability of success.</p>
+                            <p><strong>Example:</strong> If you flip a coin 10 times, what's the probability of getting exactly 5 heads?</p>
+                            <ul>
+                                <li>Number of trials (n): 10</li>
+                                <li>Probability of success (p): 0.5</li>
+                                <li>Select P(X = x) and enter x = 5</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            Normal Distribution
+                        </button>
+                    </h3>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#instructionsAccordion">
+                        <div class="accordion-body">
+                            <p>The normal distribution is a continuous probability distribution that is symmetric and bell-shaped.</p>
+                            <p><strong>Example:</strong> What's the probability that a value is less than 1 standard deviation above the mean?</p>
+                            <ul>
+                                <li>Mean (μ): 0</li>
+                                <li>Standard Deviation (σ): 1</li>
+                                <li>Select P(X ≤ x) and enter x = 1</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            Poisson Distribution
+                        </button>
+                    </h3>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#instructionsAccordion">
+                        <div class="accordion-body">
+                            <p>The Poisson distribution gives the probability of a given number of events occurring in a fixed interval of time or space.</p>
+                            <p><strong>Example:</strong> If calls come in at an average rate of 3 per hour, what's the probability of getting exactly 5 calls in an hour?</p>
+                            <ul>
+                                <li>Average Rate (λ): 3</li>
+                                <li>Select P(X = x) and enter x = 5</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ToolifyHub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/probability-calculator.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

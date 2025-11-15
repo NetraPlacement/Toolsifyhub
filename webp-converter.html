@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebP Converter - Convert Any Image to WebP | ToolsifyHub</title>
+    <meta name="description" content="Free online tool to convert JPG, PNG, GIF, and other image formats to WebP format. Fast, secure, and works in your browser.">
+    <meta name="keywords" content="webp converter, convert to webp, image converter, jpg to webp, png to webp, gif to webp, image optimization">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.ico">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/all-tools.css">
+    <link rel="stylesheet" href="css/webp-converter.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Toolsify<span>Hub</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-tools.html">All Tools</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="tool-header">
+            <h1>WebP Converter</h1>
+            <p>Convert JPG, PNG, GIF, and other images to WebP format for better web performance</p>
+        </div>
+        
+        <div class="converter-container">
+            <!-- Upload Section -->
+            <div class="upload-section" id="upload-area">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Drag & Drop Your Images Here</h3>
+                <p>or</p>
+                <label for="file-input" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i> Select Files
+                </label>
+                <input type="file" id="file-input" accept="image/*" multiple>
+                <p class="file-types">Supports: JPG, PNG, GIF, BMP, TIFF, WEBP, HEIC</p>
+            </div>
+            
+            <!-- File List -->
+            <div class="file-list" id="file-list">
+                <!-- Files will be listed here -->
+            </div>
+            
+            <!-- Conversion Options -->
+            <div class="conversion-options">
+                <h3><i class="fas fa-cog"></i> Conversion Options</h3>
+                
+                <div class="options-grid">
+                    <div class="option-group">
+                        <label for="quality">Quality: <span id="quality-value">80</span>%</label>
+                        <input type="range" id="quality" min="1" max="100" value="80">
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="lossless">
+                            <input type="checkbox" id="lossless">
+                            <span>Lossless Compression</span>
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="metadata">
+                            <input type="checkbox" id="metadata" checked>
+                            <span>Keep Metadata</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="convert-btn" class="btn btn-primary" disabled>
+                        <i class="fas fa-sync-alt"></i> Convert All
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="results-section" id="results-section">
+                <h3><i class="fas fa-download"></i> Converted Files</h3>
+                <div class="results-grid" id="results-grid">
+                    <!-- Converted files will be shown here -->
+                </div>
+                
+                <div class="bulk-actions">
+                    <button id="download-all" class="btn btn-primary" disabled>
+                        <i class="fas fa-download"></i> Download All
+                    </button>
+                    <button id="clear-results" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear Results
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Info Section -->
+        <section class="info-section">
+            <h2>About WebP Format</h2>
+            <p>WebP is a modern image format that provides superior lossless and lossy compression for images on the web. Using WebP, webmasters and web developers can create smaller, richer images that make the web faster.</p>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Faster Loading</h3>
+                    <p>WebP images are typically 25-35% smaller than JPEG images at equivalent quality, resulting in faster page loads.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Perfect for mobile websites where bandwidth and loading speed are crucial for user experience.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>High Quality</h3>
+                    <p>Maintains high visual quality while significantly reducing file size compared to other formats.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Privacy Focused</h3>
+                    <p>All conversions happen in your browser. Your images are never uploaded to any server.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What is WebP format?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>WebP is a modern image format developed by Google that provides superior lossless and lossy compression for images on the web. It creates smaller, richer images that help web pages load faster.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Is WebP better than JPEG or PNG?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>WebP generally provides better compression than JPEG and PNG, resulting in smaller file sizes with similar or better quality. It supports both lossy and lossless compression, transparency (like PNG), and animation (like GIF).</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Is it safe to convert my images to WebP?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, it's completely safe. Our converter works entirely in your browser - your images are never uploaded to any server. The conversion happens locally on your device.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Which browsers support WebP?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>WebP is supported by all modern browsers including Chrome, Firefox, Edge, Safari, and Opera. For older browsers, you can provide fallback images using the &lt;picture&gt; element.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What's the difference between lossy and lossless WebP?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Lossy WebP provides better compression by removing some image data, similar to JPEG. It's great for photographs. Lossless WebP preserves all image data, similar to PNG, and is better for images that require perfect quality, like logos or graphics with text.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ToolsifyHub</h3>
+                    <p>Your one-stop destination for free online tools to make your digital life easier. We provide simple, fast, and secure tools that work right in your browser.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="all-tools.html">All Tools</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="webp-converter.html">WebP Converter</a></li>
+                        <li><a href="jpg-to-png-converter.html">JPG to PNG</a></li>
+                        <li><a href="png-to-jpg-converter.html">PNG to JPG</a></li>
+                        <li><a href="heic-to-jpg-png-converter.html">HEIC Converter</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolsifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="js/webp-converter.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.main-nav ul').classList.toggle('show');
+        });
+        
+        // FAQ accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Toggle answer
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+                
+                // Toggle icon
+                icon.classList.toggle('fa-chevron-up');
+                icon.classList.toggle('fa-chevron-down');
+                
+                // Toggle active class
+                question.parentElement.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online grammar checker tool. Check your text for grammar, spelling, and punctuation errors. Improve your writing with our advanced grammar checker.">
+    <meta name="keywords" content="grammar checker, spell check, grammar check, punctuation checker, writing assistant, proofreading, grammar tool, online editor">
+    <title>Free Online Grammar Checker | Check Grammar & Spelling | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/grammar-checker.html" />
+    <meta property="og:title" content="Free Online Grammar Checker | Check Grammar & Spelling">
+    <meta property="og:description" content="Advanced grammar and spell checker tool. Improve your writing with instant grammar, spelling, and punctuation suggestions.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/grammar-checker.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/grammar-checker.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="character-counter.html">Character Counter</a></li>
+                    <li><a href="#" class="active">Grammar Checker</a></li>
+                    <li><a href="remove-extra-space.html">Space Remover</a></li>
+                    <li><a href="#">PDF Tools</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="grammar-checker-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Free Online Grammar Checker</h1>
+                <p class="subtitle">Check your text for grammar, spelling, and punctuation errors. Improve your writing with our advanced grammar checker.</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="#">Writing Tools</a> &gt; <span>Grammar Checker</span>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <div class="grammar-checker-container">
+                    <div class="editor-section">
+                        <div class="toolbar">
+                            <div class="toolbar-group">
+                                <button id="checkGrammarBtn" class="btn btn-primary">
+                                    <i class="fas fa-spell-check"></i> Check Grammar
+                                </button>
+                                <button id="clearBtn" class="btn" title="Clear Text">
+                                    <i class="fas fa-eraser"></i> Clear
+                                </button>
+                                <button id="pasteBtn" class="btn" title="Paste Text">
+                                    <i class="fas fa-paste"></i> Paste
+                                </button>
+                                <div class="file-upload">
+                                    <input type="file" id="fileInput" accept=".txt,.doc,.docx,.pdf">
+                                    <button class="btn" id="uploadBtn">
+                                        <i class="fas fa-upload"></i> Upload File
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="toolbar-group">
+                                <div class="word-count">
+                                    <span id="wordCount">0</span> words
+                                </div>
+                                <div class="char-count">
+                                    <span id="charCount">0</span> characters
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="editor-container">
+                            <textarea id="editor" placeholder="Type or paste your text here to check for grammar and spelling mistakes..."></textarea>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="copyBtn" class="btn" title="Copy to Clipboard">
+                                <i class="far fa-copy"></i> Copy Text
+                            </button>
+                            <button id="downloadBtn" class="btn" title="Download Text">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button id="printBtn" class="btn" title="Print">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="results-section">
+                        <div class="results-header">
+                            <h3>Writing Analysis</h3>
+                            <div class="score-container">
+                                <div class="score">
+                                    <span id="scoreValue">-</span>
+                                    <small>SCORE</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="criticalIssues">0</div>
+                                    <div class="stat-label">Critical Issues</div>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="warnings">0</div>
+                                    <div class="stat-label">Warnings</div>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="suggestions">0</div>
+                                    <div class="stat-label">Suggestions</div>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="readabilityScore">-</div>
+                                    <div class="stat-label">Readability</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="issues-container">
+                            <div class="issues-tabs">
+                                <button class="tab-btn active" data-tab="all">All Issues (<span id="allIssuesCount">0</span>)</button>
+                                <button class="tab-btn" data-tab="critical">Critical (<span id="criticalTabCount">0</span>)</button>
+                                <button class="tab-btn" data-tab="warnings">Warnings (<span id="warningsTabCount">0</span>)</button>
+                                <button class="tab-btn" data-tab="suggestions">Suggestions (<span id="suggestionsTabCount">0</span>)</button>
+                            </div>
+                            
+                            <div class="issues-list" id="issuesList">
+                                <div class="no-issues">
+                                    <i class="fas fa-check-circle"></i>
+                                    <p>Your text looks good! No issues found.</p>
+                                    <small>Enter text and click "Check Grammar" to analyze your writing.</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="enhancement-suggestions">
+                            <h4>Enhance Your Writing</h4>
+                            <div class="enhancement-grid" id="enhancementGrid">
+                                <div class="enhancement-item">
+                                    <i class="fas fa-magic"></i>
+                                    <div class="enhancement-content">
+                                        <h5>Vocabulary Enhancement</h5>
+                                        <p>Click to find more sophisticated word choices.</p>
+                                    </div>
+                                </div>
+                                <div class="enhancement-item">
+                                    <i class="fas fa-bolt"></i>
+                                    <div class="enhancement-content">
+                                        <h5>Conciseness</h5>
+                                        <p>Make your writing more direct and impactful.</p>
+                                    </div>
+                                </div>
+                                <div class="enhancement-item">
+                                    <i class="fas fa-chart-pie"></i>
+                                    <div class="enhancement-content">
+                                        <h5>Readability</h5>
+                                        <p>Improve sentence structure and flow.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SEO Content -->
+                <article class="seo-content">
+                    <h2>Why Use Our Grammar Checker?</h2>
+                    <p>A grammar checker is an essential tool for anyone who writes, whether you're a student, professional, or casual writer. Our advanced grammar checker goes beyond simple spell checking to help you improve your writing style, clarity, and overall quality.</p>
+                    
+                    <h3>Comprehensive Writing Analysis</h3>
+                    <p>Our grammar checker provides in-depth analysis of your text, including:</p>
+                    <ul>
+                        <li><strong>Grammar & Spelling:</strong> Catch and correct grammatical errors and typos</li>
+                        <li><strong>Punctuation:</strong> Fix incorrect or missing punctuation marks</li>
+                        <li><strong>Style & Clarity:</strong> Improve sentence structure and word choice</li>
+                        <li><strong>Conciseness:</strong> Eliminate wordiness and redundancy</li>
+                        <li><strong>Readability:</strong> Ensure your text is easy to read and understand</li>
+                    </ul>
+                    
+                    <h3>Perfect for All Types of Writing</h3>
+                    <div class="use-cases">
+                        <div class="use-case">
+                            <h4><i class="fas fa-graduation-cap"></i> Students</h4>
+                            <p>Improve your essays, research papers, and assignments with proper grammar and academic style.</p>
+                        </div>
+                        <div class="use-case">
+                            <h4><i class="fas fa-briefcase"></i> Professionals</h4>
+                            <p>Create error-free reports, emails, and business documents that make a great impression.</p>
+                        </div>
+                        <div class="use-case">
+                            <h4><i class="fas fa-pen-fancy"></i> Writers & Bloggers</h4>
+                            <p>Enhance your content with clear, engaging, and grammatically correct writing.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>How to Use Our Grammar Checker</h3>
+                    <ol>
+                        <li>Type or paste your text into the editor</li>
+                        <li>Click the "Check Grammar" button to analyze your text</li>
+                        <li>Review the highlighted issues and suggestions</li>
+                        <li>Click on suggestions to apply them to your text</li>
+                        <li>Use the enhancement tools to further improve your writing</li>
+                        <li>Copy, download, or print your corrected text</li>
+                    </ol>
+                    
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq">
+                        <div class="faq-item">
+                            <h4>Is the grammar checker free to use?</h4>
+                            <p>Yes, our grammar checker is completely free to use with no word limits or hidden fees.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Is my text stored or saved on your servers?</h4>
+                            <p>No, all text processing happens in your browser. We don't store or save your text on our servers.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>What languages does the grammar checker support?</h4>
+                            <p>Currently, our grammar checker supports English. We plan to add more languages in the future.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Your one-stop destination for free online tools to simplify your digital life.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Tools</h4>
+                    <ul>
+                        <li><a href="word-counter.html">Word Counter</a></li>
+                        <li><a href="character-counter.html">Character Counter</a></li>
+                        <li><a href="grammar-checker.html">Grammar Checker</a></li>
+                        <li><a href="split-pdf.html">PDF Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load our custom script -->
+    <script src="js/grammar-checker.js"></script>
+</body>
+</html>

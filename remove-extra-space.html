@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8465918396459763"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online tool to remove extra spaces from text. Clean up your content by removing multiple spaces, line breaks, and unnecessary whitespace instantly.">
+    <meta name="keywords" content="remove extra spaces, space remover, text cleaner, whitespace remover, space remover online, clean text, format text, remove line breaks">
+    <title>Remove Extra Spaces Online | Clean & Format Text | ToolifyHub</title>
+    <link rel="canonical" href="https://www.toolsifyhub.com/remove-extra-space.html" />
+    <meta property="og:title" content="Free Online Extra Space Remover | Clean & Format Text">
+    <meta property="og:description" content="Remove extra spaces, line breaks, and clean up your text with our free online tool. Perfect for writers, developers, and content creators.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.toolsifyhub.com/remove-extra-space.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Space Remover Specific Styles */
+        .space-remover-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+        }
+        
+        .input-section, .output-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0; /* Fix for flexbox overflow */
+        }
+        
+        .text-box {
+            width: 100%;
+            min-height: 300px;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            resize: vertical;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            color: #2d3748;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+        
+        .text-box:focus {
+            border-color: #4a6cf7;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
+            outline: none;
+        }
+        
+        .options-panel {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .options-panel h3 {
+            margin-top: 0;
+            color: #1a202c;
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .options-panel h3 i {
+            color: #4a6cf7;
+        }
+        
+        .option-group {
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+        
+        .option-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .option-group h4 {
+            margin: 0 0 12px 0;
+            color: #2d3748;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .option-group h4 i {
+            color: #4a6cf7;
+            font-size: 14px;
+        }
+        
+        .option-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            padding: 6px 0;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+            padding-left: 5px;
+        }
+        
+        .option-item:hover {
+            background: rgba(74, 108, 247, 0.05);
+        }
+        
+        .option-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #4a6cf7;
+        }
+        
+        .option-item label {
+            cursor: pointer;
+            font-size: 14px;
+            color: #4a5568;
+            user-select: none;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 22px;
+            background: #4a6cf7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 5px rgba(74, 108, 247, 0.2);
+        }
+        
+        .btn i {
+            font-size: 15px;
+        }
+        
+        .btn:hover {
+            background: #3a5bd9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(74, 108, 247, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(74, 108, 247, 0.2);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            box-shadow: 0 2px 5px rgba(108, 117, 125, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #f1f5f9;
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-weight: 500;
+        }
+        
+        .stat-item i {
+            color: #4a6cf7;
+            font-size: 15px;
+        }
+        
+        @media (max-width: 992px) {
+            .space-remover-container {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .input-section, .output-section {
+                width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: row;
+            }
+            
+            .btn {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+        
+        /* SEO Content Styles */
+        .seo-content {
+            margin-top: 50px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+        }
+        
+        .seo-content-inner {
+            padding: 35px 40px;
+        }
+        
+        .seo-content h2 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .seo-content h2 i {
+            color: #4a6cf7;
+            font-size: 1.2em;
+        }
+        
+        .seo-intro {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+        
+        .seo-content h3 {
+            color: #2d3748;
+            font-size: 22px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .seo-content h3 i {
+            color: #4a6cf7;
+            font-size: 1em;
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+            border-color: #dbe4ff;
+        }
+        
+        .feature-icon {
+            background: rgba(74, 108, 247, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #4a6cf7;
+            font-size: 16px;
+        }
+        
+        .feature-content h4 {
+            margin: 0 0 5px 0;
+            color: #2d3748;
+            font-size: 16px;
+        }
+        
+        .feature-content p {
+            margin: 0;
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* Perfect For Section */
+        .perfect-for-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .perfect-for-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            transition: all 0.2s ease;
+        }
+        
+        .perfect-for-item:hover {
+            background: #f1f5ff;
+            border-color: #d0d9ff;
+        }
+        
+        .perfect-for-item i {
+            color: #4a6cf7;
+            font-size: 14px;
+            background: rgba(74, 108, 247, 0.1);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .perfect-for-item span {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+            
+            .perfect-for-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .seo-content-inner {
+                padding: 25px;
+            }
+            
+            .seo-content h2 {
+                font-size: 24px;
+            }
+            
+            .seo-content h3 {
+                font-size: 20px;
+                margin: 30px 0 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .space-remover-container {
+                padding: 15px;
+            }
+            
+            .options-panel {
+                padding: 18px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .seo-content-inner {
+                padding: 20px 15px;
+            }
+            
+            .seo-content h2 {
+                font-size: 22px;
+            }
+            
+            .seo-intro {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ToolifyHub</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="character-counter.html">Character Counter</a></li>
+                    <li><a href="grammar-checker.html">Grammar Checker</a></li>
+                    <li><a href="#" class="active">Space Remover</a></li>
+                    <li><a href="#">PDF Tools</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="tool-page">
+        <div class="container">
+            <div class="tool-header">
+                <h1>Remove Extra Spaces Online</h1>
+                <p class="subtitle">Clean up your text by removing extra spaces, line breaks, and unnecessary whitespace with our free online tool.</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &gt; <a href="#">Text Tools</a> &gt; <span>Space Remover</span>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <div class="space-remover-container">
+                    <div class="input-section">
+                        <div class="options-panel">
+                            <h3>Cleanup Options</h3>
+                            <div class="option-group">
+                                <h4>Space Options</h4>
+                                <div class="option-item">
+                                    <input type="checkbox" id="removeMultipleSpaces" checked>
+                                    <label for="removeMultipleSpaces">Remove multiple spaces</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="trimSpaces" checked>
+                                    <label for="trimSpaces">Trim leading/trailing spaces</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="removeSpaceBetweenPunctuation" checked>
+                                    <label for="removeSpaceBetweenPunctuation">Remove spaces before punctuation</label>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <h4>Line Break Options</h4>
+                                <div class="option-item">
+                                    <input type="checkbox" id="removeEmptyLines" checked>
+                                    <label for="removeEmptyLines">Remove empty lines</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="convertLineBreaks">
+                                    <label for="convertLineBreaks">Convert line breaks to spaces</label>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <h4>Special Characters</h4>
+                                <div class="option-item">
+                                    <input type="checkbox" id="removeNonBreakingSpaces" checked>
+                                    <label for="removeNonBreakingSpaces">Remove non-breaking spaces</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="normalizeQuotes">
+                                    <label for="normalizeQuotes">Normalize quotes</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <textarea id="inputText" class="text-box" placeholder="Paste your text here..."></textarea>
+                        
+                        <div class="action-buttons">
+                            <button id="processBtn" class="btn"><i class="fas fa-magic"></i> Clean Text</button>
+                            <button id="clearBtn" class="btn btn-secondary"><i class="fas fa-eraser"></i> Clear</button>
+                            <button id="pasteBtn" class="btn btn-secondary"><i class="fas fa-paste"></i> Paste</button>
+                            <button id="copyBtn" class="btn btn-secondary"><i class="far fa-copy"></i> Copy</button>
+                        </div>
+                    </div>
+                    
+                    <div class="output-section">
+                        <div class="stats-bar">
+                            <div class="stat-item">
+                                <i class="fas fa-font"></i>
+                                <span id="charCount">0</span> characters
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-arrows-alt-h"></i>
+                                <span id="spaceCount">0</span> spaces removed
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-compress-arrows-alt"></i>
+                                <span id="reduction">0%</span> reduction
+                            </div>
+                        </div>
+                        
+                        <textarea id="outputText" class="text-box" placeholder="Your cleaned text will appear here..." readonly></textarea>
+                        
+                        <div class="action-buttons">
+                            <button id="downloadBtn" class="btn"><i class="fas fa-download"></i> Download</button>
+                            <button id="shareBtn" class="btn btn-secondary"><i class="fas fa-share-alt"></i> Share</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SEO Content -->
+                <article class="seo-content">
+                    <div class="seo-content-inner">
+                        <h2><i class="fas fa-question-circle"></i> Why Use Our Space Remover Tool?</h2>
+                        <div class="seo-intro">
+                            <p>Our free online space remover tool helps you clean up text by removing unnecessary spaces, tabs, and line breaks. Whether you're a writer, developer, or content creator, this tool will help you format your text perfectly for any platform or purpose.</p>
+                            
+                            <p>In today's digital world, clean and well-formatted text is essential for professional communication. Extra spaces and inconsistent formatting can make your content appear unprofessional and difficult to read. Our advanced space remover tool ensures your text looks polished and professional by automatically detecting and removing extra spaces, tabs, and unwanted line breaks. It's particularly useful for preparing content for websites, blogs, social media, and professional documents where clean formatting is crucial for readability and user experience.</p>
+                            
+                            <p>Beyond basic space removal, our tool offers intelligent formatting options that go beyond simple find-and-replace functions. It can handle complex text cleaning tasks like normalizing spaces around punctuation, fixing inconsistent line breaks, and removing non-breaking spaces that often cause formatting issues. The real-time statistics help you understand the impact of your text cleaning, showing exactly how many spaces and line breaks have been removed. This makes it an invaluable tool for anyone working with text regularly, from students formatting academic papers to developers cleaning up code or data.</p>
+                            
+                            <p>What sets our space remover apart is its user-friendly interface and powerful features. Unlike basic text editors, our tool provides granular control over the cleaning process, allowing you to choose exactly which elements to modify. The clean, intuitive design ensures that anyone can achieve professional results without needing technical expertise. Plus, with the ability to process large amounts of text quickly, it's perfect for both quick fixes and large-scale document formatting projects.</p>
+                        </div>
+                        
+                        <div class="features-section">
+                            <h3><i class="fas fa-star"></i> Key Features</h3>
+                            <div class="features-grid">
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-arrows-alt-h"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Remove Multiple Spaces</h4>
+                                        <p>Clean up text with multiple spaces between words</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-cut"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Trim Whitespace</h4>
+                                        <p>Remove leading and trailing spaces from your text</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-align-left"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Clean Line Breaks</h4>
+                                        <p>Remove or convert line breaks as needed</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-quote-right"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Smart Punctuation</h4>
+                                        <p>Fix spaces around punctuation marks</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Real-time Stats</h4>
+                                        <p>See detailed statistics of your text cleanup</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="perfect-for">
+                            <h3><i class="fas fa-check-circle"></i> Perfect For</h3>
+                            <div class="perfect-for-grid">
+                                <div class="perfect-for-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Writers and bloggers cleaning up drafts</span>
+                                </div>
+                                <div class="perfect-for-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Developers formatting code or data</span>
+                                </div>
+                                <div class="perfect-for-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Students preparing essays and papers</span>
+                                </div>
+                                <div class="perfect-for-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Content creators optimizing for web</span>
+                                </div>
+                                <div class="perfect-for-item">
+                                    <i class="fas fa-check"></i>
+                                    <span>Anyone who works with text regularly</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ToolifyHub</h3>
+                    <p>Free online tools to make your work easier and more productive.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="word-counter.html">Word Counter</a></li>
+                        <li><a href="character-counter.html">Character Counter</a></li>
+                        <li><a href="grammar-checker.html">Grammar Checker</a></li>
+                        <li><a href="remove-extra-space.html">Space Remover</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ToolifyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputText = document.getElementById('inputText');
+            const outputText = document.getElementById('outputText');
+            const processBtn = document.getElementById('processBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const pasteBtn = document.getElementById('pasteBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            
+            // Stats elements
+            const charCountEl = document.getElementById('charCount');
+            const spaceCountEl = document.getElementById('spaceCount');
+            const reductionEl = document.getElementById('reduction');
+            
+            // Process text function
+            function processText() {
+                let text = inputText.value;
+                const originalLength = text.length;
+                
+                // Get options
+                const removeMultipleSpaces = document.getElementById('removeMultipleSpaces').checked;
+                const trimSpaces = document.getElementById('trimSpaces').checked;
+                const removeEmptyLines = document.getElementById('removeEmptyLines').checked;
+                const convertLineBreaks = document.getElementById('convertLineBreaks').checked;
+                const removeSpaceBetweenPunctuation = document.getElementById('removeSpaceBetweenPunctuation').checked;
+                const removeNonBreakingSpaces = document.getElementById('removeNonBreakingSpaces').checked;
+                const normalizeQuotes = document.getElementById('normalizeQuotes').checked;
+                
+                // Apply transformations based on options
+                if (removeNonBreakingSpaces) {
+                    text = text.replace(/\u00A0/g, ' '); // Replace non-breaking spaces with regular spaces
+                }
+                
+                if (normalizeQuotes) {
+                    text = text.replace(/[\u2018\u2019]/g, "'") // Replace smart single quotes
+                              .replace(/[\u201C\u201D]/g, '"'); // Replace smart double quotes
+                }
+                
+                if (removeSpaceBetweenPunctuation) {
+                    // Remove spaces before punctuation
+                    text = text.replace(/\s+([.,!?;:])/g, '$1')
+                               .replace(/([({])\s+/g, '$1')
+                               .replace(/\s+([)}\]])/g, '$1');
+                    // Add space after punctuation if missing
+                    text = text.replace(/([.,!?;:])(?=[^\s])/g, '$1 ');
+                }
+                
+                if (convertLineBreaks) {
+                    text = text.replace(/\r?\n|\r/g, ' ');
+                } else if (removeEmptyLines) {
+                    text = text.replace(/^\s*\n/gm, '');
+                }
+                
+                if (removeMultipleSpaces) {
+                    text = text.replace(/\s+/g, ' ');
+                }
+                
+                if (trimSpaces) {
+                    text = text.trim();
+                }
+                
+                // Calculate stats
+                const newLength = text.length;
+                const spacesRemoved = originalLength - newLength;
+                const reduction = originalLength > 0 ? Math.round((spacesRemoved / originalLength) * 100) : 0;
+                
+                // Update output and stats
+                outputText.value = text;
+                charCountEl.textContent = newLength.toLocaleString();
+                spaceCountEl.textContent = spacesRemoved.toLocaleString();
+                reductionEl.textContent = reduction + '%';
+            }
+            
+            // Event Listeners
+            processBtn.addEventListener('click', processText);
+            
+            clearBtn.addEventListener('click', function() {
+                inputText.value = '';
+                outputText.value = '';
+                charCountEl.textContent = '0';
+                spaceCountEl.textContent = '0';
+                reductionEl.textContent = '0%';
+            });
+            
+            pasteBtn.addEventListener('click', async function() {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    inputText.value = text;
+                    processText();
+                } catch (err) {
+                    console.error('Failed to read clipboard contents: ', err);
+                    alert('Failed to access clipboard. Please paste manually.');
+                }
+            });
+            
+            copyBtn.addEventListener('click', function() {
+                if (!outputText.value) return;
+                
+                outputText.select();
+                document.execCommand('copy');
+                
+                // Show feedback
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            });
+            
+            downloadBtn.addEventListener('click', function() {
+                if (!outputText.value) return;
+                
+                const blob = new Blob([outputText.value], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'cleaned-text.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+            
+            shareBtn.addEventListener('click', async function() {
+                if (!outputText.value) return;
+                
+                try {
+                    if (navigator.share) {
+                        await navigator.share({
+                            title: 'Cleaned Text',
+                            text: outputText.value.substring(0, 100) + (outputText.value.length > 100 ? '...' : ''),
+                            url: window.location.href
+                        });
+                    } else {
+                        // Fallback for browsers that don't support Web Share API
+                        await navigator.clipboard.writeText(window.location.href);
+                        alert('Link copied to clipboard!');
+                    }
+                } catch (err) {
+                    console.error('Error sharing:', err);
+                }
+            });
+            
+            // Process on input change with debounce
+            let timeoutId;
+            inputText.addEventListener('input', function() {
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(processText, 500);
+            });
+            
+            // Process on option changes
+            document.querySelectorAll('.option-item input').forEach(option => {
+                option.addEventListener('change', processText);
+            });
+            
+            // Initialize with empty state
+            charCountEl.textContent = '0';
+            spaceCountEl.textContent = '0';
+            reductionEl.textContent = '0%';
+        });
+    </script>
+</body>
+</html>
